@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>遗物志 · 装备设计课</title>
+<style>
+:root{--ink:#222e2a;--gold:#edcb90;--paper:#f6f1e7;--edge:#d6cbb8;--red:#873d27;--serif:"Songti SC","STSong","SimSun",serif;--side:clamp(246px,20vw,294px)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font:15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+button{color:inherit;background:transparent;font:inherit;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #d88d53;outline-offset:-2px}
+button:disabled{opacity:.33;cursor:default}
+#book{height:100vh;height:100dvh;display:flex}
+aside{background:#1c2c28;color:#f8edda;width:var(--side);flex-shrink:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:#6e7a71 #1c2c28;z-index:5}
+.logo{display:flex;align-items:center;gap:12px;padding:22px 18px 18px;border-bottom:1px solid #ded1ac37}
+.logo strong{display:block;font:600 26px var(--serif);letter-spacing:.15em}
+.logo small{font-size:12px;letter-spacing:.15em;color:#c9beaa}
+.logo svg{width:40px;color:var(--gold)}
+.index{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 9px;color:#c9c7b5;letter-spacing:.1em;font-size:12px}
+.index em{font:13px Georgia;letter-spacing:.04em}
+nav{padding:0 10px 14px}
+.course{display:flex;align-items:center;width:100%;text-align:left;gap:11px;padding:11px 9px;border-radius:6px;margin-top:4px}
+.course .thumb{width:43px;height:55px;border-radius:4px;background-color:#8a7a65;background-repeat:no-repeat;flex-shrink:0;box-shadow:0 0 0 1px #d8be863b}
+.course .meta{font-size:12px;color:#ccb996;letter-spacing:.055em;display:block;margin-bottom:3px}
+.course b{font-size:15px;font-weight:500;line-height:1.45;display:block}
+.course:hover,.section:hover{background:#ffffff0d}
+.course[aria-current=true]{color:#fff6e7;background:#385047;box-shadow:inset 3px 0 #edcb90}
+.course[aria-current=true] .meta{color:var(--gold)}
+.sub{padding:5px 0 5px 29px;position:relative}
+.sub:before{content:'';position:absolute;width:1px;left:30px;top:7px;bottom:7px;background:#e7dbc032}
+.section{position:relative;display:block;text-align:left;width:100%;border-radius:3px;padding:7px 6px 7px 22px;font-size:14px;color:#cbd1c8;line-height:1.48}
+.section i{font:italic 14px Georgia;color:#9fac9f;display:inline-block;width:26px}
+.section[aria-current=step],.section[aria-current=step] i{color:#f5d39c}
+.section[aria-current=step]:before{content:'';display:block;width:7px;height:7px;transform:rotate(45deg);background:var(--gold);position:absolute;left:-2px;top:calc(50% - 4px)}
+.bottom{margin-top:auto;border-top:1px solid #ded1ac37;color:#b5bfb5;font-size:12px;line-height:1.8;padding:15px 19px 18px}
+.bottom b{display:block;font-weight:500;color:#e9dec8;font-size:13px;margin-bottom:3px}
+main{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0}
+header{display:flex;align-items:center;gap:10px;padding:9px 2.6vw 9px 1.8vw;min-height:62px;border-bottom:1px solid var(--edge);flex-shrink:0;background:#f0e9db}
+#open,#close,.arr{min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px}
+#open:hover,.arr:hover:not(:disabled){background:#ded4c3}
+#close{display:none;margin-left:auto}
+#crumb{display:flex;align-items:center;gap:12px;flex:1;min-width:0;font-size:14px}
+#crumb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chapter{font-weight:bold;color:var(--red)}
+#topic{color:#504c42}
+#where{font-size:14px;color:#665a4c}
+#actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.arr{border:1px solid #cfc1ab;padding:0 12px;font-size:14px;gap:7px}
+#right:not(:disabled){background:var(--ink);color:#fff5df;border-color:var(--ink)}
+#right:hover:not(:disabled){background:#3c5047}
+#holder{flex:1;position:relative;min-height:0}
+iframe{width:100%;height:100%;border:0;display:block;background:var(--paper)}
+#cover{display:none}
+[hidden]{display:none!important}
+.shrunk aside{display:none}
+#open span{display:none}
+@media(max-height:810px) and (min-width:801px){
+.logo{padding-block:13px}.index{padding-block:10px 3px}.course{padding-block:7px}.section{padding-block:5px}.bottom{padding-block:9px}.course .thumb{height:48px}}
+@media(max-width:1120px){.arr span,#topic,#divider{display:none}.arr{padding:0 7px}}
+@media(max-width:800px){
+#open span{display:inline;margin-left:6px}
+#close{display:inline-flex}
+aside{display:none;position:fixed;inset:0 auto 0 0;width:min(306px,89vw);box-shadow:6px 0 22px #1816123d}
+.drawer aside{display:flex}
+.drawer #cover{display:block;position:fixed;inset:0;background:#111a1866;z-index:4}
+.section{padding-block:11px}
+header{min-height:53px;padding:6px 3vw;gap:10px}
+#crumb{justify-content:center}#chapter{font-size:14px}
+#where{display:none}
+#actions{gap:5px}
+#open{padding-right:4px;font-size:14px}
+}
+@media(max-width:475px){#chapter .long{display:none}#crumb{gap:4px}#actions{gap:4px}.arr{min-width:36px;padding:0 5px}header{gap:5px}}
+</style></head><body>
+<div id="book">
+<aside id="sidebar" aria-label="装备设计课程目录">
+<div class="logo"><svg viewBox="0 0 48 57" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M24 2L44 10V27Q42 42 24 54Q6 42 4 27V10Z"/><path d="M24 9L38 15V26Q38 36 24 46Q10 36 10 26V15Z" opacity=".48"/><path d="M24 10L28 24L39 26L28 29L24 44L20 29L9 26L20 24Z" fill="currentColor" stroke="none"/><circle cx="24" cy="26.5" r="3.5" fill="#1c2c28"/></svg>
+<div><strong>遗物志</strong><small>装备设计课</small></div>
+<button id="close" aria-label="关闭目录"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6"><path d="M4 4L16 16M16 4L4 16"/></svg></button></div>
+<div class="index"><span>课程目录</span><em>08 课　/　48 节</em></div>
+<nav aria-label="选择课程和小节" id="menu"></nav>
+<div class="bottom"><b>离线学习</b><span id="tip">切课会保留本次练习。关闭或刷新前，请在每课末节导出作业。</span></div>
+</aside>
+<button id="cover" aria-label="收起目录" tabindex="-1"></button>
+<main>
+<header><button id="open" aria-controls="sidebar" aria-label="切换课程目录" title="切换课程目录"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M9 4V20"/></svg><span>目录</span></button>
+<div id="crumb" aria-live="polite"><span id="chapter"></span><span id="divider">/</span><span id="topic"></span></div>
+<div id="actions"><span id="where"></span><button class="arr" id="left" aria-label="上一节"><svg width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M11 2L5 8L11 14"/></svg><span>上一节</span></button><button class="arr" id="right" aria-label="下一节"><span>下一节</span><svg width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M5 2L11 8L5 14"/></svg></button></div>
+</header>
+<div id="holder"></div>
+</main>
+</div>
+<noscript>请使用支持 JavaScript 的浏览器打开本地课程。</noscript>
+<script>
+const data=@@DATA;
+const art=@@ART;
+const $=s=>document.querySelector(s);
+let current=-1,at=Array(data.length).fill(0),frames=[],last=4;
+const key='relic-study-position-v1', narrow=matchMedia('(max-width:800px)');
+const num=i=>['一','二','三','四','五','六','七','八'][i],two=n=>String(n).padStart(2,'0');
+try{const x=JSON.parse(localStorage.getItem(key));if(x&&Array.isArray(x.at)&&x.at.length<=data.length&&x.at.every(a=>Number.isInteger(a)&&a>=0&&a<6)&&Number.isInteger(x.current)&&x.current>=0&&x.current<x.at.length){at.splice(0,x.at.length,...x.at);last=x.current}}catch{}
+function mark(){
+ try{localStorage.setItem(key,JSON.stringify({current,at}))}catch{}
+}
+function toggle(flag){
+ const phone=narrow.matches;
+ document.body.classList.toggle('drawer',phone&&flag);
+ document.body.classList.toggle('shrunk',!phone&&!flag);
+ $('#open').setAttribute('aria-expanded',flag?'true':'false');
+ $('main').inert=phone&&flag;
+ if(flag&&phone){$('#close').focus();if(current>=0)$('#sub'+current+' .section[aria-current=step]').scrollIntoView({block:'center'})}
+}
+$('#open').onclick=()=>toggle($('#open').getAttribute('aria-expanded')!=='true');
+$('#cover').onclick=$('#close').onclick=()=>{toggle(false);$('#open').focus()};
+narrow.addEventListener('change',()=>toggle(!narrow.matches));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('drawer'))$('#close').click()});
+toggle(!narrow.matches);
+data.forEach((c,i)=>{
+ const b=document.createElement('button');b.className='course';b.id='course'+i;b.setAttribute('aria-controls','sub'+i);
+ b.innerHTML='<span class="thumb" aria-hidden="true"></span><span><span class="meta">第'+num(i)+'课　·　'+c.time+' 分钟</span><b>'+c.title+'</b></span>';
+ const [n,z,x,y]=c.pic;
+ Object.assign(b.firstChild.style,{backgroundImage:'url('+art[n]+')',backgroundSize:z+'% auto',backgroundPosition:x+'% '+y+'%'});
+ b.onclick=()=>select(i,at[i]);
+ const sub=document.createElement('div');sub.className='sub';sub.id='sub'+i;sub.hidden=true;
+ c.steps.forEach((name,j)=>{let link=document.createElement('button');link.className='section';link.innerHTML='<i>'+two(j+1)+'</i>'+name;link.onclick=()=>select(i,j);sub.append(link)});
+ $('#menu').append(b,sub)
+});
+function sync(){
+ data.forEach((c,i)=>{
+ const active=i===current;
+ $('#course'+i).setAttribute('aria-current',active?'true':'false');$('#course'+i).setAttribute('aria-expanded',String(active));const sub=$('#sub'+i);sub.hidden=!active;
+ Array.from(sub.children).forEach((b,j)=>b.setAttribute('aria-current',j===at[i]?'step':'false'))
+ });
+ const c=data[current],j=at[current];
+ $('#chapter').innerHTML='第'+num(current)+'课<span class="long">　'+c.short+'</span>';$('#topic').textContent=c.steps[j];
+ $('#where').textContent=two(j+1)+' / 06　';
+ $('#left').disabled=current===0&&j===0;$('#right').disabled=current===data.length-1&&j===5;
+ for(const [id,label] of [['left',j===0&&current?'上一课':'上一节'],['right',j===5&&current<data.length-1?'下一课':'下一节']]){
+ const el=$('#'+id);el.querySelector('span').textContent=label;el.setAttribute('aria-label',label);el.title=label}
+ document.title='遗物志 · 第'+num(current)+'课 · '+c.steps[j];mark()
+}
+function move(d){
+ const next=current*6+at[current]+d;
+ if(next>=0&&next<data.length*6)select(Math.floor(next/6),next%6)
+}
+$('#left').onclick=()=>move(-1);$('#right').onclick=()=>move(1);
+function turn(i,j){
+ const f=frames[i];
+ if(!f?.ready)return;
+ const w=f.contentWindow;
+ if(f.page!==j){w.go(j);f.page=j}
+}
+function attach(i){
+ const f=document.createElement('iframe');frames[i]=f;f.page=0;f.title=data[i].title;f.hidden=i!==current;
+ f.onload=()=>{
+  const w=f.contentWindow,d=f.contentDocument;
+  if(!d.querySelector('nav')||typeof w.go!=='function')return;
+  f.ready=true;
+  const nav=d.querySelector('nav');
+  const announce=()=>{
+   const sel=Array.from(nav.children).findIndex(b=>b.getAttribute('aria-current')==='step');
+   if(sel<0)return;
+   f.page=sel;at[i]=sel;
+   if(current===i){sync();if(!narrow.matches)$('#sub'+i+' .section[aria-current=step]').scrollIntoView({block:'nearest'})}
+   const next=d.getElementById('next');
+   if(next&&sel===5)next.textContent=i<data.length-1?'下一课 →':'回到本课开头';
+  };
+  new MutationObserver(announce).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+  d.getElementById('next').addEventListener('click',e=>{if(f.page===5&&i<data.length-1){e.stopImmediatePropagation();select(i+1,0)}},true);
+  turn(i,at[i]);announce()
+ };
+ f.srcdoc=data[i].page.replaceAll(/__PIC(\d+)__/g,(_,n)=>art[n]);
+ $('#holder').append(f)
+}
+function select(i,j){
+ if(narrow.matches)toggle(false);
+ const old=current;
+ if(old!==i&&old!==-1){
+  const f=frames[old];
+  if(f.ready){f.y=f.contentWindow.scrollY;if(old===2)f.contentWindow.stopBeats()}
+  f.hidden=true
+ }
+ current=i;at[i]=j;sync();
+ if(!frames[i])attach(i);
+ else{
+  const f=frames[i],same=f.page===j;f.hidden=false;turn(i,j);
+  if(f.ready&&old!==i&&same)f.contentWindow.scrollTo(0,f.y||0);
+  else if(f.ready&&old===i&&same)f.contentWindow.scrollTo(0,0)
+ }
+ if(!narrow.matches)$('#sub'+i+' .section[aria-current=step]').scrollIntoView({block:'nearest'})
+}
+select(last,at[last]);
+</script></body></html>

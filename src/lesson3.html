@@ -1,0 +1,257 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>第三课 · 大中小形、疏密与节奏</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box}
+:root{--pine:#203a34;--light:#d3e6db;--ink:#272c27;--red:#93452d;--paper:#f6f2e9;--line:#d7cdbc;--muted:#605e53;--serif:"Songti SC","STSong","SimSun",serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}
+main,.bar{max-width:1380px;margin:auto;padding:0 4vw}header{background:var(--pine);color:#fffbef}
+.bar,.row,footer,.spread{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.bar,footer,.spread{justify-content:space-between}
+.bar{padding-block:18px}.brand{font:600 clamp(20px,2.2vw,27px) var(--serif);letter-spacing:.04em}.tag{color:#eccea0;font:normal 14px/1.8 Georgia,"Microsoft YaHei";letter-spacing:.09em;margin-right:12px}
+button,input,select,textarea{color:inherit;font:inherit;max-width:100%;border:1px solid #acaa9d;border-radius:5px;background:transparent}
+button,select{padding:7px 13px;font-size:15px;min-height:43px;cursor:pointer}
+input,textarea{padding:10px 12px;background:#fffdf8;width:100%;line-height:1.75}textarea{resize:vertical;display:block;min-height:100px;margin:7px 0 12px}
+select{background:#fffef8}
+button:hover{background:#e9e2d4}header button:hover{background:#34554b}
+button[aria-pressed=true],button.primary{color:white;background:var(--pine);border-color:var(--pine)}
+header button.primary{background:#f5e8cf;color:#27382e}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+*:focus-visible{outline:3px solid #b87c37;outline-offset:2px}
+h1,h2,h3{line-height:1.42;font-family:var(--serif);margin:0 0 .48em}h1{font-size:clamp(27px,3vw,39px)}h2{font-size:24px}h3{font-size:20px}
+p{margin:6px 0 15px}small,.note,figcaption{font-size:14px;line-height:1.7;color:var(--muted)}figcaption{margin-top:8px}
+.kicker{font-size:14px;font-weight:bold;letter-spacing:.09em;color:var(--red);margin-bottom:8px}
+nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 24px}
+nav button{border:0;border-radius:0;flex:1;min-height:56px;padding:5px 2px;border-bottom:3px solid transparent}
+nav button[aria-current=step]{color:var(--red);font-weight:bold;border-color:var(--red);background:transparent}
+nav i{font:italic 16px Georgia;margin-right:7px}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,3vw,55px);align-items:start}
+.two>*{min-width:0}
+.panel{border-left:3px solid var(--red);background:#ece4d4;padding:14px 18px;margin:15px 0;overflow-wrap:anywhere}
+.panel p:last-child{margin-bottom:0}
+summary{cursor:pointer;color:var(--red);padding:12px 0;font-weight:bold}
+details,footer{border-top:1px solid var(--line)}
+footer{padding:18px 0;margin-top:22px}
+figure{margin:0}strong{color:#793522}
+label{display:block;font-weight:bold}
+@media(max-width:900px){.two{grid-template-columns:1fr}.bar{padding-block:13px}nav button{flex:1 1 33%;min-height:44px;font-size:14px}.row{gap:6px}button,select{padding:7px 10px}nav{margin-bottom:16px}}
+@media(max-width:490px){.tag{font-size:12px}nav i{margin-right:3px;font-size:13px}button,select{font-size:14px}body{font-size:16px}.brand{font-size:21px}}
+@media(max-width:375px){nav button{flex-basis:50%}}
+
+
+main,.bar{max-width:1340px}
+h1{margin:0 0 .22em}.intro{color:var(--muted);margin-bottom:20px}
+.two{grid-template-columns:1.28fr 1fr}
+#left{position:sticky;top:8px}
+#canvas{display:flex;align-items:center;justify-content:center;gap:6px;background:radial-gradient(ellipse at 48% 41%,#f5e6c8,#d4b894);padding:12px 0;min-height:264px}
+#canvas figure{flex:1;min-width:0;text-align:center}
+#canvas svg{width:100%;height:auto;max-height:48vh;display:block;margin:auto}
+#canvas figcaption{font-weight:600;color:#4a392b;margin:0 0 8px}
+#canvas.pair{min-height:0;padding-top:22px}#canvas.small svg{width:68px;height:68px}#canvas.small{min-height:166px}
+#canvas.grey svg{filter:grayscale(1)}
+#canvas.dark{background:#2b2c29}#canvas.dark figcaption{color:#ffe7c0}
+#left>.row{margin:10px 0}.option{margin-bottom:11px}.option .row{margin-top:4px}.option b{font-size:15px;font-weight:600}
+button{padding:6px 12px}.choice{width:100%;text-align:left;margin-bottom:9px}
+#strip{margin:14px 0 6px}#strip button{margin-top:8px}#pulse{margin-left:12px;color:var(--red)}.option{display:flex;align-items:center;flex-wrap:wrap;gap:10px}#canvas:not(.pair):not(.photo) svg{max-height:42vh}#canvas:not(.pair):not(.photo).small svg{height:68px}#strip svg{width:100%;display:block;height:auto}
+#photo{width:min(100%,292px);aspect-ratio:535/1024;background:url(__PIC5__) top left/auto 100% no-repeat;position:relative}
+#photo svg{position:absolute;max-height:none;inset:0;height:100%;width:100%}
+#canvas.photo{background:#e2d5bf;padding:0}#canvas.photo.small #photo{width:78px}#canvas.photo.small #photo svg{height:100%;width:100%}
+#canvas.photo.grey #photo{filter:grayscale(1)}
+#check{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+#check figure{background:#e9dac1;text-align:center}
+#check svg{display:block;width:100%;max-height:170px}
+#check figcaption{margin:0 0 4px}
+#answers{padding-top:14px}#tip{font-size:14px;margin:10px 0;color:#863c26}
+#goal{font-size:16px;width:100%;margin:6px 0 14px}
+@media(max-width:900px){.two{grid-template-columns:1fr}#left{position:static}#canvas svg{max-height:36vh}#canvas{min-height:0}#canvas.pair{gap:0}#canvas.pair figcaption{font-size:13px}.two{gap:15px}#photo{max-width:213px}#canvas.dark.photo{background:#e2d5bf}}
+</style><style>
+ header,nav{display:none!important}
+ @media screen{
+ body{background:#f6f1e7}
+ main,main.wrap{padding:clamp(17px,2vw,30px) clamp(18px,3vw,50px) 0}
+ #title,h1{font-size:clamp(25px,3.25vw,38px)}
+ .two,.split{gap:clamp(22px,3vw,42px)}
+ .intro{padding-top:0}
+ #studio{position:static}
+ @media(max-width:900px){
+  main,main.wrap{padding:18px 4vw 0}
+  .two,.split{gap:12px}
+ }
+ @media(min-width:901px) and (max-width:1100px){
+  .two,.split{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  #fields b{min-width:3em}
+ }
+ }
+ </style></head>
+<body><header><div class="bar"><div class="brand"><span class="tag">遗物志　/　第三课</span>大中小形、疏密与节奏</div><span class="tag">蚀日盾　·　约 20 分钟</span></div></header>
+<main><nav aria-label="课程章节"></nav>
+<h1 id="heading"></h1><p class="intro" id="lead"></p>
+<div class="two">
+<div id="left">
+<div id="canvas"></div>
+<div id="views" class="row"><button id="small" aria-pressed="false">缩到 68 像素</button><button id="grey" aria-pressed="false">只看明暗</button><button id="dark" aria-pressed="false">深色背景</button><button id="reset">恢复初始图</button></div>
+<div id="params"></div>
+<div id="strip"></div>
+<div class="note" id="hint"></div>
+</div>
+<div id="right"></div></div>
+<footer><button id="back">← 上一节</button><span class="note" id="page"></span><button class="primary" id="next">下一节 →</button></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const fresh=()=>({rays:1,ring:1,marks:1,spacing:1,jewel:0,metal:1});
+const settings={
+ rays:['中形 · 日芒',['去掉','四长四短','八支等长','上方最长']],
+ ring:['大形 · 内盘',['收窄','常规','扩张']],
+ marks:['小形 · 铆钉',['去掉','24 枚']],
+ spacing:['铆钉的排列',['等距','八组三连','四组六连','疏密渐变']],
+ jewel:['盾心 · 光色',['暗红','炽红','冷白']],
+ metal:['日芒 · 明暗',['暗铜','亮金']]
+};
+const circle=(r,fill,stroke='none',sw=0)=>'<circle r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+const path=(d,f,s='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+const rot=(a,s)=>'<g transform="rotate('+a+')">'+s+'</g>';
+const line=(r,t,shade)=>circle(r,'none',shade,t);
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function angles(k){
+ return Array.from({length:24},(_,i)=>k===0?i*15:k===1?Math.floor(i/3)*45+((i%3)-1)*7:k===2?Math.floor(i/6)*90+(i%6-2.5)*7:i*15-29*Math.sin(i*Math.PI/12))
+}
+let uid=0;
+function shield(o){
+ const id='z'+(++uid),ref=s=>'url(#'+id+s+')';
+ const grad=(name,stops,rad=false)=>{let tag=rad?'radialGradient':'linearGradient';return '<'+tag+' id="'+id+name+'" '+(rad?'cx="38%" cy="25%" r="83%"':'x1="10%" y1="0%" x2="86%" y2="100%"')+'>'+stops.map((col,i)=>'<stop offset="'+i/(stops.length-1)+'" stop-color="'+col+'"/>').join('')+'</'+tag+'>'};
+ const steel=ref('s'),gold=ref('g'),shadow='#1b1a18',high='#ebc780',bronze='#896043';
+ let r=[71,91,116][o.ring];
+ let out='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="蚀日盾正面设计图" viewBox="-205 -205 410 410"><defs>'+grad('s',['#59655f','#344443','#283835','#1a2929','#172426'],true)+grad('g',['#704423','#fad791','#af7642','#755036','#e0b476','#76452e'])+grad('b',['#927050','#64482e','#37291f'])+grad('c',[['#cf815b','#823226','#4e171a','#210f14'],['#fff4ce','#ffad64','#f64324','#831522'],['#ffffff','#e5fffd','#c6eceb','#72acbb']][o.jewel],true)+'</defs>';
+ out+=circle(188,ref('b'),shadow,3)+circle(183,steel,gold,5)+line(179,1,'#c59d60')+line(156,2,shadow)+line(154,3,gold)+line(149,1,'#8a6345');
+ out+=rep(8,i=>rot(45*i,path('M0 -147 Q28 -143 55 -136 L0 0Z','#b3c8ab0e')+path('M0 -146 V-87','none','#141f20',1.4)));
+ out+=circle(r,ref('b'),shadow,4)+line(r-2,3,gold)+circle(r-9,steel,shadow,2)+line(r-13,1,bronze);
+ if(o.rays)out+=rep(8,i=>{
+ let h=o.rays===2?132:o.rays===3?(i===0?152:99):i%2?101:148;
+ let w=h>110?20:14;
+ let a=o.metal?gold:ref('b'),hl=o.metal?'#eed098':'#997146';
+ return rot(i*45,path('M0 -'+h+' L'+w+' -72 L11 -45H-11L-'+w+' -72Z',a,shadow,2)+path('M0 -'+(h-7)+'V-51L-'+(w-4)+' -72Z',hl)+path('M0 -'+(h-10)+'L'+(w-4)+' -72L0 -57Z','#35231e')+path('M0 -'+(h-20)+'L'+(w-7)+' -72L0 -67Z',o.metal?'#b07442':'#493428')+path('M0 -78L5 -70L0 -62L-5 -70Z','#201c19',hl,1))
+ });
+ out+=circle(59,ref('b'),shadow,3)+line(54,4,gold)+line(48,1,high)+circle(42,'#161c1b','#201712',2);
+ out+=rep(8,i=>rot(45*i+22.5,path('M0 -58L5 -51L0 -44L-5 -51Z',gold,shadow,1)));
+ out+=circle(36,ref('c'),gold,2.5)+rep(8,i=>rot(45*i,path('M0 -35L25 -25L14 -14L0 -20Z',i%2?'#1207272e':'#fff3d729')))+path('M-22 -16L-4 -30L11 -27L-11 -20Z','#fff2d690');
+ if(o.marks)out+=angles(o.spacing).map(a=>rot(a,'<g transform="translate(0 -168)">'+circle(5.7,shadow,'#ad8450',1)+circle(4.5,gold)+path('M-3 0L0 -3L3 0L0 1Z','#f9dbaa')+'</g>')).join('');
+ return out+'</svg>'
+}
+const stages=[
+['先判断','同一面盾，哪一面更像太阳？','骑士刚挣脱禁锢。玩家在背包里要把他的日轮盾和普通圆盾分开。先看缩略图，再看大图。'],
+['拆形体','拿掉哪一层，损失最大？','先猜结果，再动手。看着同一件物品，从整体退到局部，比较轮廓、身份和工艺分别靠什么传达。'],
+['听节奏','铆钉一个没少，为什么有些地方安静了？','把盾缘想成一圈鼓点。二十四次敲击，改变停顿的位置，试着让它听起来像列队，再像四次重击。'],
+['找反例','最小的一块，能不能抢走第一眼？','假设玩法改变了。玩家已认得盾，现在要一眼看出盾心的能量是否充满。你会怎么重新安排主次？'],
+['读原画','观星者身上，哪里应该留得最简单？','把盾上的经验带回第一批装备。先凭原图作答，再看另一种解释。'],
+['做取舍','用同一面盾，完成两份不同的委托。','甲版用于背包，让人认出太阳。乙版用于战斗提示，让人先认出盾心蓄满能量。两版只允许改一项。']];
+let index=0,mini=true,gray=false,dark=false,o=fresh(),answers={},versions=[null,null],memo=['','',''],snapshots=[],mark=0;
+const press=(b,v)=>b.setAttribute('aria-pressed',String(v));
+const labels=['甲','乙'];
+const fig=(v,t)=>'<figure>'+shield(v)+'<figcaption>'+t+'</figcaption></figure>';
+let sound,beats=[],frame=0,playing=false;
+function stopBeats(){
+ cancelAnimationFrame(frame);beats.forEach(b=>{try{b.stop()}catch{}});beats=[];playing=false;
+ if($('#play')){$('#play').textContent='试听这一圈';$('#pulse').textContent='';$('#needle').setAttribute('visibility','hidden')}
+}
+async function playBeats(a){
+ if(playing){stopBeats();return}
+ try{
+ sound??=new (window.AudioContext||window.webkitAudioContext)();
+ await sound.resume();if(window.frameElement?.hidden||index!==2||!$('#play'))return;
+ playing=true;$('#play').textContent='停止试听';
+ const start=sound.currentTime+.06,period=5.6;
+ a.forEach(d=>{
+ const t=start+period*d/360,os=sound.createOscillator(),g=sound.createGain();
+ os.type='sine';os.frequency.setValueAtTime(940,t);os.frequency.exponentialRampToValueAtTime(520,t+.044);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.095,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.082);
+ os.connect(g);g.connect(sound.destination);os.start(t);os.stop(t+.09);beats.push(os)
+ });
+ function move(){
+ if(!playing)return;
+ let degree=Math.max(0,(sound.currentTime-start)*360/period);
+ if(degree>=360){stopBeats();return}
+ let x=8+degree*1.5;$('#needle').setAttribute('visibility','visible');$('#needle').setAttribute('x',x);
+ $('#pulse').textContent=a.filter(v=>v<=degree).length+' / 24';frame=requestAnimationFrame(move)
+ } move()
+ }catch{stopBeats();$('#pulse').textContent='此浏览器无法试听，可看下方间隔。'}
+}
+function draw(){
+ stopBeats();
+ let canvas=$('#canvas');canvas.className=[mini?'small':'',gray?'grey':'',dark?'dark':'',index===0?'pair':'',index===4?'photo':''].join(' ');
+ if(index===0)canvas.innerHTML=fig({...fresh(),rays:0},'甲')+fig(fresh(),'乙');
+ else if(index===4){
+ let circles=['','<circle cx="284" cy="91" r="81"/><ellipse cx="98" cy="111" rx="74" ry="86"/>','<path d="M228 214L326 178L344 293L258 314Z"/><ellipse cx="253" cy="426" rx="84" ry="59"/>','<path d="M356 366L405 433L486 816L402 874L347 803L381 730L333 619Z"/>'][mark];
+ canvas.innerHTML='<div id="photo" role="img" aria-label="蚀日观星者"><svg viewBox="0 0 535 1024"><g fill="#efd99f" fill-opacity=".12" stroke="#fff0b4" stroke-width="5" stroke-dasharray="11 5">'+circles+'</g></svg></div>'
+ } else canvas.innerHTML=shield(o);
+ $('#small').textContent=mini?'恢复大图':(index===4?'缩小人物':'缩到 68 像素');
+ $('#dark').hidden=index===4;
+ for(let [k,v] of [['small',mini],['grey',gray],['dark',dark]])press($('#'+k),v);
+ all('[data-param]').forEach(b=>press(b,+b.dataset.value===(b.dataset.param==='mark'?mark:o[b.dataset.param])));
+ if(index===2){
+ let a=angles(o.spacing).map(x=>(x+382.5)%360).sort((x,y)=>x-y);
+ $('#strip').innerHTML='<svg viewBox="0 0 560 55" role="img" aria-label="圆周展开的间距示意"><path d="M8 27H552" stroke="#928261"/>'+a.map(x=>'<rect x="'+(6+x*1.5)+'" y="10" width="5" height="34" fill="#753d29" rx="2"/>').join('')+'<rect id="needle" width="4" height="54" fill="#18795c" visibility="hidden"/></svg><button id="play">试听这一圈</button><span id="pulse"></span>';
+ $('#play').onclick=()=>playBeats(a);
+ $('#hint').textContent='盾缘展开后，每道竖线对应一枚铆钉。每圈 5.6 秒，音高和力度相同。'+['间隔相同，单颗之间没有明显分组。','每组三颗，组与组间留下一段较长空白。','每组六颗，形成四段长音。','从紧到松再回到紧。把圆周首尾接起来看。'][o.spacing]
+ }
+ if(index===5)compare()
+}
+function param(k){let [title,opts]=k==='mark'?['原图标记',['不标记','头部与杖顶','胸甲与腰间','大块紫布']]:settings[k];
+ return '<div class="option"><b>'+title+'</b><div class="row">'+opts.map((s,i)=>'<button data-param="'+k+'" data-value="'+i+'">'+s+'</button>').join('')+'</div></div>'}
+const quiz=(q,options)=>'<h3>'+q+'</h3>'+options.map((s,i)=>'<button class="choice" data-answer="'+i+'">'+s+'</button>').join('')+'<div id="response" role="status"></div>';
+const responses={
+0:['甲的完整圆形很像一轮暗日。你的读法需要观众已经知道“日蚀”这个背景。若还可能被认作普通盾，你愿意加哪一个暗示？','乙的长短尖角带来辐射方向，即使看不清铆钉，日芒也可能留下。接下来把图变大，判断它改变了外轮廓没有。','两版都保留圆盘、盾心、铆钉。若你觉得更像车轮或罗盘，这个分歧很有用。你会先改射线的尖端，还是它们的朝向？'],
+3:['这是先加强正面信号。切换灰度，看看变亮后的盾心是否还突出。若体积太小，放到暗背景再检查。','这是削弱竞争。太阳的辨识度可能下降。可以用两种方法分别试一次，再决定哪种代价能接受。','扩大内盘会改变分区和日芒背后的明暗，发光的宝石本身仍然一样大。试试只改内盘，检查效果够不够。'],
+4:['头后圆盘和杖顶是两处相近的圆。两处都很亮可能互相竞争。若要先读出日蚀，我会保留黑盘的完整面积，只在边缘画一线光。','胸口的小星点、腰间的盘和细链，近看能交代工艺，远看会合并成亮斑。为腰带加密可能有助于近景叙事，却可能把视线从面部带走。','大块紫布给细金线提供了背景。如果把全身星纹一直铺到袍角，可能更显富丽，同时也可能让杖顶不再突出。给谁看、在哪里看，决定要留多少。']};
+const explanation=[
+'<div class="kicker">01　先保留自己的读法</div>'+quiz('在这个任务下，你会留下哪面？',['甲。更像一轮被遮住的暗日','乙。外放的形状提示太阳','两面都可能被认错'])+'<details><summary>揭晓唯一改动</summary><p>乙增加了八支日芒。两面的最外圈、盾心、铆钉都一样。哪怕剪影完全相同，内部的形状仍然能改变物品身份。</p><p>这也给第二课加了一个限制条件。要是两件道具必须共用圆形碰撞范围，我们还能利用内部的分区传达差异。</p></details><div class="panel">记住你刚才是依据什么选的。到第四节，我们会换一项任务，再看这条依据还管不管用。</div>',
+'<div class="kicker">02　大小取决于比较对象</div><h2>先认出盾，再认出日轮。</h2><p><strong>大形</strong>定下整体占地和主要分区。圆盾与内盘的比例决定还有多少空间可以分配。</p><p><strong>中形</strong>把大块分出方向与身份。这里的长短日芒和盾心是中形。先去掉日芒，再去掉铆钉。哪一步更影响你把它认成太阳？</p><p><strong>小形</strong>让你靠近后读出制作方式和材质。铆钉一颗很小，连成一圈却能组成一条新的边。</p><details><summary>试试只改内盘的大小</summary><p>内盘扩大后，你可能感觉日芒变短了。核对尖端与外圈的距离，实际长度没有变。变的是日芒有多少落在内盘之外。判断比例要明确在跟谁比。</p></details><div class="panel">看整名骑士时，一面盾可以算中形。单看盾面时，盾体就是大形。别把分类固定在物件名上。</div>',
+'<div class="kicker">03　疏密与节奏</div><h2>试着拍出你看到的排列。</h2><p>先听等距，再听八组三连。试听按钮在盾面下方。读成“哒哒哒，停，哒哒哒，停”。铆钉的数量、大小和材质都没变。</p><p><strong>疏密</strong>看某一段里挤了多少东西。<strong>节奏</strong>看你沿着一个方向读过去，间隔、重复和变化怎样接续。</p><p>试试“四组六连”。四组正好压在四支长芒的轴线上。把日芒改成八支等长，看看外圈是否还在强调四个方向。</p><details><summary>是不是越不规则越好？</summary><p>声音有固定的播放方向，眼睛却可以从任何一点开始，甚至跳着读。试听帮你发现分组，不保证视线会按同样顺序移动。</p><p>假如这是制式军盾，等距铆钉能暗示统一的加工标准。祭仪盾想让人想到四个方位，分四组可能更合适。铆钉如果承担固定结构的任务，还要让位置与背面的连接点对得上。</p></details><div class="panel">缩小再看。单颗钉不清楚时，几颗聚在一起仍可能变成一个小亮块。观察它与日芒到底是呼应，还是在抢位置。</div>',
+'<div class="kicker">04　大小和显眼程度分开看</div>'+quiz('盾心必须被先看到，你想先动哪里？',['把盾心变亮','把日芒压暗','扩大内盘'])+'<p>先用暗红配亮金，再换成冷白配亮金。最后保持冷白，只把日芒换成暗铜。每次移开视线两秒再看，记下第一个落点。</p><details><summary>这里最容易骗过自己的地方</summary><p>“暗红换冷白”同时改变了颜色和明暗，不能据此说单靠色相起了作用。切换灰度后若仍出现差异，明暗可能参与了引导。知道任务的人也会主动去找盾心。真正验证要请没看过题目的人观察。</p><p>如果必须让玩家区分充满与未充满，还可以让宝石周围的环闭合，给颜色辨认困难的玩家另一条读法。</p></details>',
+'<div class="kicker">05　从图案回到整个人</div>'+quiz('假设你只准在一处做减法。你会选哪里？',['头部与杖顶','胸甲与腰间','右侧大块紫布'])+'<p>现在点选图下方标记，找到一处大块、一组重复的小形、一段相对安静的区域。缩小后，它们还有几组能单独看清？</p><details><summary>为什么肩甲比一圈铆钉更难判断？</summary><p>肩部的金属弧既分割了紫布，也伸入角色的外轮廓。减少一层有可能减轻挤压感，也可能让头后圆盘失去呼应。若要试，我会保留外侧轮廓，只先去掉中间一根金弧。</p><p>我会把观星者的袍身当大形，成组肩弧和杖顶当中形，星点与扣环当小形。若画面用于展示法杖，分法就会跟着变。</p></details>',
+'<div class="kicker">06　独立作业</div><h2>让一个决定承担两种后果。</h2><div class="row"><button id="saveA">存为甲版</button><button id="saveB">存为乙版</button></div><div id="check"></div><div id="diff" role="status"></div><div id="answers"></div><button id="export" class="primary">导出两面盾与我的判断</button><p role="status" id="tip"></p><details><summary>写完再看我的方案</summary><p>我会让两面盾都有相同的八支日芒。甲版用暗红盾心，乙版只换成炽红。如此能保留武器身份。若灰度小图下仍很难判断状态，我愿意放弃只改一项的限制，再补一圈闭合的亮环。</p><p>另一个合理方案是让盾心从一开始就亮，乙版只把日芒压暗。它更容易减弱日轮的存在感。重点是你愿意为哪条信息让路。</p></details><p class="note">关闭前请导出。文件含两张矢量图、参数和你的答案。你的练习不会自动写进手册。</p>'
+];
+
+const qs=['甲版和乙版各想让人先看到什么？我实际先看到了什么？','我改了哪一项？哪处原来清楚的信息可能变弱？','缩小或切换灰度后有什么变化？出现什么结果，我会推翻原判断？'];
+function compare(){
+ $('#check').innerHTML=versions.map((s,i)=>s?fig(s,labels[i]+'版'):'<figure>'+labels[i]+'版待保存</figure>').join('');
+ let [a,b]=versions,changed=(a&&b)?Object.keys(settings).filter(k=>a[k]!==b[k]):[];
+ $('#diff').textContent=(!a||!b)?'先保存两个方案。':changed.length===0?'两版相同，试着只改一处。':changed.length===1&&changed[0]==='spacing'&&!a.marks?'铆钉被隐藏了，改变排列对图面没有影响。':(changed.length===1?'只改了一项。':'同时改了多项。试着隔离最重要的一项。')+changed.map(k=>settings[k][0]+'从'+settings[k][1][a[k]]+'改为'+settings[k][1][b[k]]).join('，');
+}
+function esc(s){let d=document.createElement('span');d.textContent=s;return d.innerHTML}
+function submit(){
+ if(versions.includes(null)){$('#tip').textContent='请先保存甲、乙两版。';return}
+ let contents='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>蚀日盾 · 我的讨论稿</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:860px;margin:auto;padding:3%;font:16px/1.75 sans-serif;background:#f7f2e7;color:#203a34}article{display:flex;background:#e2d6be}figure{margin:0;width:50%;text-align:center}svg{width:100%;display:block}p{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>第三课 · 两面蚀日盾</h1><p>甲版强调日轮身份，乙版强调能量充满。下方为标准色稿。</p><article>'+$('#check').innerHTML+'</article><p>'+esc($('#diff').textContent)+'</p>'+versions.map((s,i)=>'<p>'+labels[i]+'版　'+Object.keys(settings).map(k=>settings[k][1][s[k]]).join(' / ')+'</p>').join('')+qs.map((q,i)=>'<h3>'+q+'</h3><p>'+esc(memo[i]||'待讨论')+'</p>').join('')+'<hr>请对照两图与我的分析，指出一项取舍、一个反例和一个下一步实验。';
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([contents],{type:'text/html;charset=utf-8'}));a.download='第三课-我的蚀日盾讨论稿.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('#tip').textContent='讨论稿已生成。把它发到对话，就能对照两版讨论。';
+}
+function reply(k){
+ answers[index]=k;
+ manyChoice(k);
+ $('#response').className='panel';$('#response').textContent=responses[index][k];
+ if(index===4){mark=k+1;draw()}
+}
+function manyChoice(k){all('[data-answer]').forEach(b=>press(b,+b.dataset.answer===k))}
+function go(n,reset=false){
+ stopBeats();
+ if(!reset&&$('#heading').textContent)snapshots[index]={...o};
+ index=n;mini=(n===0);dark=gray=false;mark=0;
+ o=(!reset&&snapshots[n])?{...snapshots[n]}:{...fresh(),spacing:n===2?0:1};
+ if(reset)delete answers[n];
+ $('#heading').textContent=stages[n][1];$('#lead').textContent=stages[n][2];$('#right').innerHTML=explanation[n];$('#strip').textContent='';
+ const fields=[[],['rays','marks','ring'],['spacing','rays'],['jewel','metal','ring'],['mark'],['rays','ring','spacing','jewel','metal']];
+ $('#params').innerHTML=fields[n].map(param).join('');
+ $('#hint').textContent=['只比较甲和乙。近看以后可再次缩小。','形状分类取决于观察的范围。','', '颜色、材质与明度会互相影响。灰度是辅助检查。','标记仅用于定位。明暗与尺寸判断请先关掉标记。','存入的是当前造型和配色，灰度、背景和缩放只用于查看。'][n];
+ all('[data-param]').forEach(b=>b.onclick=()=>{let k=b.dataset.param;if(k==='mark')mark=+b.dataset.value;else o[k]=+b.dataset.value;draw()});
+ all('[data-answer]').forEach(b=>b.onclick=()=>reply(+b.dataset.answer));
+ if(answers[n]!==undefined)reply(answers[n]);
+ if(n===5){
+  qs.forEach((q,i)=>{let l=document.createElement('label'),t=document.createElement('textarea');l.textContent=q;t.value=memo[i];t.rows=3;t.oninput=()=>memo[i]=t.value;l.append(t);$('#answers').append(l)});
+  ['A','B'].forEach((a,i)=>$('#save'+a).onclick=()=>{versions[i]={...o};compare()});$('#export').onclick=submit
+ }
+ all('nav button').forEach((b,i)=>b.setAttribute('aria-current',i===n?'step':'false'));
+ $('#page').textContent='0'+(n+1)+' / 06';$('#back').disabled=n===0;$('#next').textContent=n===5?'回第一节':'下一节 →';
+ draw();if(!reset)window.scrollTo(0,0)
+}
+stages.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<i>0'+(i+1)+'</i>'+s[0];b.onclick=()=>go(i);$('nav').append(b)});
+$('#next').onclick=()=>go((index+1)%6);$('#back').onclick=()=>go(index-1);$('#reset').onclick=()=>go(index,true);
+$('#small').onclick=()=>{mini=!mini;draw()};$('#grey').onclick=()=>{gray=!gray;draw()};$('#dark').onclick=()=>{dark=!dark;draw()};
+go(0);
+</script></body></html>
+

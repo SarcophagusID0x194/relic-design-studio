@@ -1,0 +1,173 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第二课 · 大形、轮廓与正负形</title><style>*{box-sizing:border-box}
+:root{--pine:#203a34;--light:#d3e6db;--ink:#272c27;--red:#93452d;--paper:#f6f2e9;--line:#d7cdbc;--muted:#605e53;--serif:"Songti SC","STSong","SimSun",serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}
+main,.bar{max-width:1380px;margin:auto;padding:0 4vw}header{background:var(--pine);color:#fffbef}
+.bar,.row,footer,.spread{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.bar,footer,.spread{justify-content:space-between}
+.bar{padding-block:18px}.brand{font:600 clamp(20px,2.2vw,27px) var(--serif);letter-spacing:.04em}.tag{color:#eccea0;font:normal 14px/1.8 Georgia,"Microsoft YaHei";letter-spacing:.09em;margin-right:12px}
+button,input,select,textarea{color:inherit;font:inherit;max-width:100%;border:1px solid #acaa9d;border-radius:5px;background:transparent}
+button,select{padding:7px 13px;font-size:15px;min-height:43px;cursor:pointer}
+input,textarea{padding:10px 12px;background:#fffdf8;width:100%;line-height:1.75}textarea{resize:vertical;display:block;min-height:100px;margin:7px 0 12px}
+select{background:#fffef8}
+button:hover{background:#e9e2d4}header button:hover{background:#34554b}
+button[aria-pressed=true],button.primary{color:white;background:var(--pine);border-color:var(--pine)}
+header button.primary{background:#f5e8cf;color:#27382e}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+*:focus-visible{outline:3px solid #b87c37;outline-offset:2px}
+h1,h2,h3{line-height:1.42;font-family:var(--serif);margin:0 0 .48em}h1{font-size:clamp(27px,3vw,39px)}h2{font-size:24px}h3{font-size:20px}
+p{margin:6px 0 15px}small,.note,figcaption{font-size:14px;line-height:1.7;color:var(--muted)}figcaption{margin-top:8px}
+.kicker{font-size:14px;font-weight:bold;letter-spacing:.09em;color:var(--red);margin-bottom:8px}
+nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 24px}
+nav button{border:0;border-radius:0;flex:1;min-height:56px;padding:5px 2px;border-bottom:3px solid transparent}
+nav button[aria-current=step]{color:var(--red);font-weight:bold;border-color:var(--red);background:transparent}
+nav i{font:italic 16px Georgia;margin-right:7px}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,3vw,55px);align-items:start}
+.two>*{min-width:0}
+.panel{border-left:3px solid var(--red);background:#ece4d4;padding:14px 18px;margin:15px 0;overflow-wrap:anywhere}
+.panel p:last-child{margin-bottom:0}
+summary{cursor:pointer;color:var(--red);padding:12px 0;font-weight:bold}
+details,footer{border-top:1px solid var(--line)}
+footer{padding:18px 0;margin-top:22px}
+figure{margin:0}strong{color:#793522}
+label{display:block;font-weight:bold}
+@media(max-width:900px){.two{grid-template-columns:1fr}.bar{padding-block:13px}nav button{flex:1 1 33%;min-height:44px;font-size:14px}.row{gap:6px}button,select{padding:7px 10px}nav{margin-bottom:16px}}
+@media(max-width:490px){.tag{font-size:12px}nav i{margin-right:3px;font-size:13px}button,select{font-size:14px}body{font-size:16px}.brand{font-size:21px}}
+@media(max-width:375px){nav button{flex-basis:50%}}
+
+
+main,.bar{max-width:1280px}
+.intro{padding:0 0 15px}.intro p{margin:0;color:var(--muted)}
+#plate{background:#e4dac5;position:relative;overflow:hidden;padding:12px 0 0}
+#plate svg{width:100%;height:clamp(345px,53vh,535px);display:block}
+#plate.small svg{height:148px}
+#plate.small{min-height:180px}
+#controls{margin:14px 0}#controls button{margin-right:8px}
+.scale{display:flex;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+.scale label{flex:1 0 125px;font-size:15px}output{font-weight:bold;color:var(--red)}
+input[type=range]{accent-color:var(--pine);flex:1 1 150px;border:0;background:transparent;padding:0;width:auto;min-height:30px;min-width:86px}
+#visual{position:sticky;top:10px}
+.q{padding:13px 0 5px;border-top:1px solid var(--line);margin-top:16px}
+.choice{display:block;width:100%;text-align:left;margin-bottom:8px}
+#memory{display:flex;justify-content:center;gap:10px}#memory figure{width:50%;text-align:center}#memory svg{height:210px;width:100%;background:#e4dac5}
+#reference{aspect-ratio:540/1024;width:100% ;background:url(__PIC0__) left top/auto 100% no-repeat}
+#side{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px}
+#overlay{width:100%;height:100%;opacity:.88}
+#side svg{height:auto}
+#side #portrait svg{max-height:460px}
+#output{white-space:pre-wrap}
+#state{font-size:14px;color:var(--red);margin-top:12px}
+@media(max-width:900px){#visual{position:static}#plate svg{height:clamp(256px,40vh,400px)}.two{gap:7px}.intro{padding-bottom:12px}#side{max-width:455px;margin:auto}.scale{gap:5px}.scale label{flex:0 0 100px}#memory svg{height:165px}nav button{flex-basis:33%} }
+</style><style>
+ header,nav{display:none!important}
+ @media screen{
+ body{background:#f6f1e7}
+ main,main.wrap{padding:clamp(17px,2vw,30px) clamp(18px,3vw,50px) 0}
+ #title,h1{font-size:clamp(25px,3.25vw,38px)}
+ .two,.split{gap:clamp(22px,3vw,42px)}
+ .intro{padding-top:0}
+ #studio{position:static}
+ @media(max-width:900px){
+  main,main.wrap{padding:18px 4vw 0}
+  .two,.split{gap:12px}
+ }
+ @media(min-width:901px) and (max-width:1100px){
+  .two,.split{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  #fields b{min-width:3em}
+ }
+ }
+ </style></head><body>
+<header><div class="bar"><div class="brand"><span class="tag">遗物志　/　第二课</span>大形、轮廓与正负形</div><span class="tag">约 20 分钟　·　讨论稿</span></div></header>
+<main><nav aria-label="练习顺序"></nav>
+<div class="intro"><h1 id="headline"></h1><p id="subtitle"></p></div>
+<div class="two">
+<div id="visual">
+<div id="plate"></div>
+<div id="side" hidden><figure><div id="reference" role="img" aria-label="熔钟守誓者原画人物区域"><svg id="overlay" viewBox="0 0 540 1024" xmlns="http://www.w3.org/2000/svg"><g fill="#7e331a" fill-opacity=".4" stroke="#ffdd90" stroke-width="5" stroke-linejoin="round"><path d="M110 210L175 109L425 110L508 211L374 360L217 360Z"/><path d="M204 360H375L465 890L98 890Z"/><path d="M39 65L210 20L238 133L50 158Z"/><path d="M250 127L273 23L343 17L376 124Z"/></g></svg></div><figcaption>熔钟守誓者</figcaption></figure><figure id="portrait"></figure></div>
+<div id="controls"></div>
+<div class="row" id="views"><button id="ink" aria-pressed="true">剪影</button><button id="parts" aria-pressed="false">看分块</button><button id="shrink" aria-pressed="false">缩小</button><button id="reset">重置本实验</button></div>
+<p class="note" id="caption"></p></div>
+<div id="lesson"></div></div>
+<footer><button id="back">← 上一节</button><span class="note" id="progress"></span><button id="next" class="primary">下一节 →</button></footer></main>
+<script>
+const $=s=>document.querySelector(s),many=s=>Array.from(document.querySelectorAll(s));
+const steps=[
+['先看大形','给你三秒，哪一块最占地方？','沿用课后讨论中的囚徒骑士。先把细节拿掉，只看头、肩胸、下身和铁环各占多大面积。'],
+['改肩宽','头盔没变，为什么显得小了？','只调整肩甲向两边伸出的距离。先猜哪一档更像扛得住一击的人，再拖动滑杆。'],
+['找空隙','什么都没加，为什么手臂更清楚了？','把手臂从身侧慢慢打开。盯住肘部和腰之间那一小片背景，试着找出刚好能辨认手臂的位置。'],
+['变姿势','站着看得清，举臂以后呢？','保持同一身盔甲，观察前臂和铁链随姿势移动。试一次正常大小，再缩小比较。'],
+['换载体','同一个圆，为什么意思会变？','把圆环从颈侧移向头后，留意它与身体的接触。只移动位置，不改颜色和尺寸。'],
+['独立设计','让他刚刚挣脱，却还背着过去的重量。','只靠形状设计一个囚徒骑士。保存甲、乙两版，尽量只变一个参数，然后写下判断。']];
+const defaults=()=>({wide:44,arm:9,pose:0,ring:0,breaks:0});
+let n=0,v=defaults(),paint='ink',mini=false,overlay=true,gaps=false,side=false,states=[],answers={},versions=[null,null],notes=['','',''],sampleShown=false;
+const press=(b,x)=>b.setAttribute('aria-pressed',String(x));
+function knight(o,style='ink',highlight=false){
+ const {wide:w,arm:a,pose:t,ring:r,breaks:cut}=o;
+ const ink=style==='ink',dark='#222f2c',main=ink?dark:'#425e55',side=ink?dark:'#283c38',light=ink?dark:'#ae5a39',warm=ink?dark:'#865630',cloth=ink?dark:'#787264',edge=ink?dark:'#f0ddad';
+ const shoulder=82+w,top=198-r*1.43;
+ const mirror=fn=>[1,-1].map(s=>'<g transform="scale('+s+' 1)">'+fn(s)+'</g>').join('');
+ let armAngle=a,fore=t,rad=Math.PI/180;
+ let x=82+87*Math.sin(a*rad)+87*Math.sin((a+t)*rad), y=202+87*Math.cos(a*rad)+87*Math.cos((a+t)*rad);
+ function limb(sign){
+ let chain=Array.from({length:sign===1?4:3},(_,j)=>'<rect x="-8" y="'+(j*18)+'" rx="7" width="'+(j%2?10:16)+'" height="25" fill="none" stroke="'+warm+'" stroke-width="6" transform="translate('+(j%2?3:0)+' 0)"/>').join('');
+ return '<g transform="translate(82 202) rotate('+(-armAngle)+')"><path d="M-27 -24L21 -22L26 46L18 93L-18 94L-24 66Z" fill="'+main+'"/><circle cy="87" r="23" fill="'+side+'"/><g transform="translate(0 87) rotate('+(-fore)+')"><path fill="'+main+'" d="M-24 -11L29 -12L18 66L-18 66Z"/><path fill="'+warm+'" d="M-28 48H27V72H-27Z"/><path fill="'+side+'" d="M-18 71L12 70L19 96L7 105L-13 102L-22 88Z"/></g></g><g transform="translate('+(x-26*Math.sin((a+t)*rad))+' '+(y-26*Math.cos((a+t)*rad)+12)+')">'+chain+'</g>'
+ }
+ function legs(){return '<path d="M11 351L65 352L87 443L82 488L99 562L113 582L109 600L47 600L42 560L31 494L26 454L6 431Z" fill="'+main+'"/><path d="M27 472L51 453L88 459L89 488L63 513L39 500Z" fill="'+side+'"/><path fill="'+side+'" d="M43 542L93 531L98 557L116 577L112 600L41 600Z"/>'}
+ function paul(){return '<path d="M29 176L'+(shoulder-40)+' 148L'+(shoulder-8)+' 170L'+(shoulder+6)+' 214L'+(shoulder-1)+' 233L75 249L35 228Z" fill="'+main+'"/><path d="M45 183L'+(shoulder-40)+' 148L'+(shoulder-9)+' 169L'+(shoulder+6)+' 201L'+(shoulder-53)+' 189Z" fill="'+light+'"/>'}
+ let ring='<g transform="translate(0 '+top+')" fill="none" stroke="'+warm+'" stroke-width="17">'+(cut?'<path d="M-28 -60 A66 66 0 1 0 28 -60"/>':'<circle r="66"/>')+'</g>';
+ let gap=highlight?mirror(()=>'<path d="M52 256 Q60 289 51 317 L65 364 L'+(x-21)+' '+(y-8)+' L'+(82+87*Math.sin(a*rad)-21)+' '+(202+87*Math.cos(a*rad))+' L'+(82+54*Math.sin(a*rad)-21)+' 256 Z" fill="#d3884c"/>'):'';
+ return '<svg viewBox="-305 0 610 630" role="img" aria-label="囚徒骑士正面造型实验" xmlns="http://www.w3.org/2000/svg">'+gap+ring+mirror(legs)+'<path d="M-57 318L-99 429L-55 467L-26 446L-5 480L30 454L62 466L96 437L59 313Z" fill="'+cloth+'"/>'+mirror(limb)+'<path d="M-38 156L-87 199L-50 302L-64 345H65L50 302L87 199L38 156Z" fill="'+main+'"/>'+mirror(paul)+'<path d="M-75 197L0 217L75 197L52 262L0 302L-52 262Z" fill="'+side+'"/><path fill="'+warm+'" d="M-59 310H59L65 337L0 350L-65 337Z"/><path fill="'+light+'" d="M-33 108L0 89L33 108L38 151L24 177L0 188L-24 177L-38 151Z"/><path fill="'+side+'" d="M-34 124L0 136L34 124L30 146L0 171L-30 146Z"/><path fill="'+edge+'" d="M-31 132L-5 139L0 147L6 139L31 132L21 142L0 151L-21 142Z"/></svg>'
+}
+const notesHtml=[
+'<div class="kicker">01　学会删信息</div><h2>大形是你愿意保留下来的几块。</h2><p>把骑士想成一张剪纸。忽略铆钉、花纹和裂缝，剩下的宽肩、收腰、下摆、伸出的双臂，已经在分配身体的重量。这里的重量指看起来有多重。</p><p>点“对照旧作”。试着只用手指在空中画四笔，圈出熔钟守誓者的锤头、头盔、肩胸、下摆。再点“显示概括”比一比。</p><details><summary>我的分法为什么可以不同？</summary><p>锤头虽然只占一小块，却独自伸到身体外面，影响了整个人物的外边界。我把它单独算。大形是一种分析办法，分几块取决于你想解决的问题。图中的色块只是近似概括。</p></details><div class="panel">大形说的是主要体块及比例。轮廓说的是最外边的线。人物内部换一块胸甲颜色，主次可能变了，外轮廓仍可完全相同。</div>',
+'<div class="kicker">02　比例是相互比较的结果</div><h2>同一个头，放在不同肩宽上。</h2><p>试试肩甲最窄和最宽两端。观察头、肩和脚底的相对宽度。再切到分块确认，头盔的大小始终没有变。</p><div id="quiz" class="q"><h3>哪一项是你能直接确认的？</h3><button class="choice">甲　骑士的防御力提高了</button><button class="choice">乙　肩部在整个轮廓中占得更宽</button><button class="choice">丙　整个人的身体变矮了</button><div id="result" role="status"></div></div><details><summary>肩甲加宽的代价</summary><p>上身可能更显强壮，也可能把头压得像缩了进去。宽肩遮住抬臂路径时，还要检查关节。若任务是表现刚挣脱后的虚弱感，你可能反而会收肩。形状的意思取决于组合。</p></details>',
+'<div class="kicker">03　观察身体旁边的背景</div><h2>负形也能让人认出手臂。</h2><p>把张角降到最小，再慢慢增大。靠近腰的背景从细缝变成明显的楔形。人物占的区域叫正形，周围和部件之间露出来的背景叫负形。空隙可以连向画面外部。</p><p>点“标出空隙”，看暖色区域。点“看分块”辨认手腕。先找刚能分开的角度，再退一点，看看哪部分最先和身体粘在一起。</p><details><summary>缝隙越大越好吗？</summary><p>手臂张大能看清腕铐，却也可能像在迎接人群。刚越狱的骑士可能想护住胸腹。试着停在能认出腕铐、又保留紧张感的位置。没有所有角色通用的固定角度。</p></details><div class="panel">一条涂在甲面上的黑线可以像空隙。换背景或换角度，真的空隙会露出后面的环境。</div>',
+'<div class="kicker">04　把静止的判断放进姿势里</div><h2>肘部是一处会变化的连接。</h2><p>先看垂手，再换成屈臂。前臂向外，链条仍向下。看看手、链、肩甲之间露出的背景。最先消失的是链孔、轮廓上的折角，还是手臂与腰之间的空隙？</p><p>试着先换动作，再换大小。一次只比较一个变化。想让锁链显眼，可以增大链孔，也可以把它留在背景干净的位置。</p><details><summary>怎样把这一步用到真实游戏？</summary><p>这里是分段转动的正面示意，链条只标了重力方向。实战还需检查待机、发力、收势三个时刻，换成实际俯视镜头和战斗背景，确认武器是否挡脸，链条是否穿过前臂。攻击时暂时重叠很正常，关键是玩家需要判断的那一刻能不能看懂。</p></details>',
+'<div class="kicker">05　一个形状，两种读法</div><h2>它是禁锢，还是庇护？</h2><p>先把环放低，看看它有多少被肩甲遮住。再把它抬到头后。从贴着脖子到离开身体，同样的圆可能让人从项圈联想到光环。</p><p>现在保持高度不变，只切换开口。一个有缺口的环，可以是挣断的枷锁，也可能是残缺的神性。先写下你的读法，问自己需要哪一条额外线索。</p><details><summary>为什么我没有直接画上圣光？</summary><p>如果位置、发光和颜色同时改变，我们就分不清是谁促成了联想。只移动铁环得到的答案也许含糊，但这个含糊能告诉我们下一笔值得画在哪里。若想强调刚刚挣脱，我会先试断口旁的半截链扣。</p></details>',
+'<div class="kicker">06　独立评图</div><h2>哪一版适合放在越狱后的第一幕？</h2><p>先做甲版，再只改一个你认为关键的地方，存为乙版。小图统一为剪影。它们不会随滑杆改变，除非再次存入。</p><div class="row"><button id="keepA">存为甲版</button><button id="keepB">存为乙版</button></div><div id="memory"></div><p id="diff" class="note" role="status"></p><div id="fields"></div><details><summary>先完成，再看我的取舍</summary><p>我会先把环放到刚露出断口的位置，肩宽和站姿保持不动。甲版闭环，乙版开口。开口能暗示破坏，却可能让人看成断角。假如两版都被看成圣骑士，我会把下一次实验留给腕铐，让它替背景故事多说一句。</p></details><button class="primary" id="download">导出讨论稿与两版剪影</button><p id="state" role="status"></p><p class="note">导出的是可离线阅读的单份 HTML。把它发回对话，我们核对你的判断、适用条件和反例。练习数据只保留到关闭页面，课程不会自动改写手册。</p>'
+];
+function slider(k,name,min,max,unit){return '<div class="scale"><label for="'+k+'">'+name+'</label><input type="range" min="'+min+'" max="'+max+'" id="'+k+'" value="'+v[k]+'"><output for="'+k+'" id="v'+k+'">'+v[k]+unit+'</output></div>'}
+const slide={wide:()=>slider('wide','肩甲外伸',12,82,' 格'),arm:()=>slider('arm','双臂张角',0,32,'°'),pose:()=>slider('pose','前臂转角',0,88,'°'),ring:()=>slider('ring','铁环高度',0,82,' 格')};
+const switcher=(id,text)=>'<button id="'+id+'">'+text+'</button>';
+const cutButton=()=>switcher('cut','打开圆环');
+function update(){
+ $('#plate').innerHTML=knight(v,paint,gaps);
+ if(n===0){$('#plate').hidden=side;$('#side').hidden=!side;$('#portrait').innerHTML=knight(v,paint).replace('-305 0 610 630','-173 0 346 630')+'<figcaption>囚徒骑士</figcaption>';$('#overlay').style.visibility=overlay?'visible':'hidden';$('#toggle').textContent=side?'回到骑士':'对照旧作';$('#mask').hidden=!side;$('#mask').textContent=overlay?'隐藏概括':'显示概括'}
+ if($('#gap')){$('#gap').textContent=gaps?'取消标记':'标出空隙';press($('#gap'),gaps)}
+ if($('#cut')){$('#cut').textContent=v.breaks?'合上圆环':'打开圆环';press($('#cut'),v.breaks)}
+ $('#plate').classList.toggle('small',mini);press($('#ink'),paint==='ink');press($('#parts'),paint==='parts');press($('#shrink'),mini);$('#shrink').textContent=mini?'恢复大小':'缩小';$('#shrink').hidden=side;
+ $('#caption').textContent=['旧作上的色块是分析标记，骑士用简化几何造型示意。','格数只用于比较图内的位置，肩甲改变时，头盔、脚和站姿保持不变。','暖色只提示腰侧负形的大致位置。最窄处可能被护腕或腰甲遮挡。','正面姿势示意。没有模拟三维透视、链条惯性或真实关节约束。','铁环只在人物背后上下移动。头盔遮挡了圆的一部分。','保存前先问自己，改的是哪一项？打算保留什么？'][n];
+}
+function quiz(i){answers[1]=i;many('.choice').forEach((b,k)=>press(b,i===k));$('#result').textContent=['防御力属于游戏数值。你看到的只是更宽的肩甲。','对。相对头盔和双脚，肩宽增加了。“更有压迫感”是由此产生的一种解读。','脚底和盔顶都没动。宽度增加后，身材可能显得更矮壮。'][i]}
+function go(i,reset=false){
+ if(!reset&&$('#plate').innerHTML)states[n]={...v};
+ n=i;v=reset?defaults():{...(states[n]||defaults())};if(!states[n]||reset){if(i===2)v.arm=0;if(i===3)v.arm=16;if(i===5)v.ring=57}
+ side=gaps=mini=overlay=false;paint='ink';$('#side').hidden=true;$('#plate').hidden=false;
+ $('#lesson').innerHTML=notesHtml[n];$('#headline').textContent=steps[n][1];$('#subtitle').textContent=steps[n][2];
+ $('#controls').innerHTML=[switcher('toggle','对照旧作')+switcher('mask','显示概括'),slide.wide(),slide.arm()+switcher('gap','标出空隙'),slide.pose(),slide.ring()+cutButton(),slide.wide()+slide.arm()+slide.pose()+slide.ring()+cutButton()][n];
+ many('nav button').forEach((b,k)=>b.setAttribute('aria-current',k===n?'step':'false'));
+ $('#back').disabled=n===0;$('#next').textContent=n===5?'回到第一节':'下一节 →';$('#progress').textContent='0'+(n+1)+' / 06';
+ many('input[type=range]').forEach(el=>el.oninput=()=>{v[el.id]=+el.value;$('#v'+el.id).textContent=el.value+(['arm','pose'].includes(el.id)?'°':' 格');update()});
+ if(n===0){$('#toggle').onclick=()=>{side=!side;update()};$('#mask').onclick=()=>{overlay=!overlay;update()}}
+ if(n===1){many('.choice').forEach((b,k)=>b.onclick=()=>quiz(k));if(answers[1]!==undefined)quiz(answers[1])}
+ if(n===2)$('#gap').onclick=()=>{gaps=!gaps;update()};
+ if($('#cut'))$('#cut').onclick=()=>{v.breaks=1-v.breaks;update()};
+ if(n===5)exercise();update();if(!reset)window.scrollTo(0,0)
+}
+const names={wide:'肩甲外伸',arm:'双臂张角',pose:'前臂转角',ring:'铁环高度',breaks:'断口'};
+const questions=['我选哪一版？具体哪块形或哪处空隙让我这样选？','换成小图或另一种姿势，我的判断会变吗？有什么代价？','我想带进手册的一条经验是什么？在什么情况下它可能不成立？'];
+function diff(){
+ $('#memory').innerHTML=versions.map((o,i)=>'<figure>'+(o?knight(o):'')+'<figcaption>'+('甲乙'[i])+(o?'版':'版待保存')+'</figcaption></figure>').join('');
+ const [a,b]=versions;if(!a||!b)return;
+ let list=Object.keys(names).filter(k=>a[k]!==b[k]);$('#diff').textContent=list.length===0?'两个版本相同。试着改一个参数。':(list.length>1?'你同时改了多项，较难判断是哪项起作用。':'只改变了一项。')+list.map(k=>names[k]+' '+a[k]+' → '+b[k]).join('，')
+}
+function exercise(){diff();$('#keepA').onclick=()=>{versions[0]={...v};diff()};$('#keepB').onclick=()=>{versions[1]={...v};diff()};
+ questions.forEach((q,i)=>{let l=document.createElement('label');l.textContent=q;let t=document.createElement('textarea');t.rows=3;t.value=notes[i];t.oninput=()=>notes[i]=t.value;l.append(t);$('#fields').append(l)});$('#download').onclick=exportWork}
+function safe(t){let e=document.createElement('div');e.textContent=t;return e.innerHTML}
+function exportWork(){if(versions.some(x=>!x)){$('#state').textContent='请先分别存入甲、乙两个版本。';return}
+ const doc='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>骑士造型讨论稿</title><style>body{max-width:800px;margin:30px auto;padding:0 5%;background:#f6f2e9;color:#203a34;font:17px/1.8 sans-serif}article{display:flex;gap:8px}figure{width:49%;margin:0;text-align:center}svg{background:#e4dac5;width:100%}p{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>囚徒骑士 · 第二课讨论稿</h1><p>目标　让人读到刚刚挣脱，却还背着过去的重量。</p><article>'+$('#memory').innerHTML+'</article><p>'+safe($('#diff').textContent)+'</p>'+versions.map((o,i)=>'甲乙'[i]+'　'+Object.entries(o).map(([k,v])=>names[k]+' '+v).join(' · ')+'<br>').join('')+'<small>角度用度数，长度用格，断口 1 表示打开。</small>'+questions.map((q,i)=>'<h3>'+q+'</h3><p>'+safe(notes[i]||'待讨论')+'</p>').join('')+'<hr>请先分析视觉证据和可能的另一种解读，再与我讨论哪些内容值得写入手册和评图工具。';
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'}));a.download='第二课-我的造型讨论稿.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('#state').textContent='已生成讨论稿，请保留下载的文件。'
+}
+steps.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<i>0'+(i+1)+'</i>'+s[0];b.onclick=()=>go(i);$('nav').append(b)});
+$('#ink').onclick=()=>{paint='ink';update()};$('#parts').onclick=()=>{paint='parts';update()};$('#shrink').onclick=()=>{mini=!mini;update()};$('#reset').onclick=()=>go(n,true);
+$('#back').onclick=()=>go(n-1);$('#next').onclick=()=>go((n+1)%6);go(0)
+</script></body></html>

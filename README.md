@@ -4,9 +4,9 @@
 
 ## 在另一台设备上学习
 
-1. 登录有权限的 GitHub 账号。打开 [index.html](./index.html)，点击文件右上方的 **Download raw file** 下载原文件，约 28 MB。GitHub 网页内无法运行这套互动课。
-2. 用浏览器打开下载的 HTML。左侧目录可以切换 8 课 48 节，窄屏点左上角「目录」。新设备默认进入第五课，初学者可以从第一课开始。
-3. 也可以在仓库首页选择 **Code → Download ZIP**，解压后打开根目录的 `index.html`。这份完整包还包括手册、评图工具、画廊和课程源文件。
+1. 登录 GitHub 并[下载完整学习包](https://github.com/SarcophagusID0x194/relic-design-studio/archive/refs/heads/main.zip)，也可以在仓库首页选择 **Code → Download ZIP**。
+2. 将整个 ZIP 解压到同一文件夹，保留其中的 gallery 原画目录。用浏览器打开根目录的 **index.html**。GitHub 的文件预览页面无法运行课程。
+3. 左侧目录可以切换 8 课 48 节，窄屏点左上角「目录」。新设备默认进入第五课，初学者可以从第一课开始。
 
 课程无需联网。部分手机的文件预览器无法运行脚本，可用支持本地 HTML 和 JavaScript 的浏览器打开。学习位置保存在当前浏览器可用的本地存储里。换设备时请手动选课。练习内容只在本次打开期间保留，刷新或关闭前，记得在末节导出讨论稿。
 

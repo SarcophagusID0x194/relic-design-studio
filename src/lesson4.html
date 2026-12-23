@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归队之前 · 第四课 形状语言与角色辨认</title>
+<style>*{box-sizing:border-box}
+:root{--pine:#203a34;--light:#d3e6db;--ink:#272c27;--red:#93452d;--paper:#f6f2e9;--line:#d7cdbc;--muted:#605e53;--serif:"Songti SC","STSong","SimSun",serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}
+main,.bar{max-width:1380px;margin:auto;padding:0 4vw}header{background:var(--pine);color:#fffbef}
+.bar,.row,footer,.spread{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.bar,footer,.spread{justify-content:space-between}
+.bar{padding-block:18px}.brand{font:600 clamp(20px,2.2vw,27px) var(--serif);letter-spacing:.04em}.tag{color:#eccea0;font:normal 14px/1.8 Georgia,"Microsoft YaHei";letter-spacing:.09em;margin-right:12px}
+button,input,select,textarea{color:inherit;font:inherit;max-width:100%;border:1px solid #acaa9d;border-radius:5px;background:transparent}
+button,select{padding:7px 13px;font-size:15px;min-height:43px;cursor:pointer}
+input,textarea{padding:10px 12px;background:#fffdf8;width:100%;line-height:1.75}textarea{resize:vertical;display:block;min-height:100px;margin:7px 0 12px}
+select{background:#fffef8}
+button:hover{background:#e9e2d4}header button:hover{background:#34554b}
+button[aria-pressed=true],button.primary{color:white;background:var(--pine);border-color:var(--pine)}
+header button.primary{background:#f5e8cf;color:#27382e}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+*:focus-visible{outline:3px solid #b87c37;outline-offset:2px}
+h1,h2,h3{line-height:1.42;font-family:var(--serif);margin:0 0 .48em}h1{font-size:clamp(27px,3vw,39px)}h2{font-size:24px}h3{font-size:20px}
+p{margin:6px 0 15px}small,.note,figcaption{font-size:14px;line-height:1.7;color:var(--muted)}figcaption{margin-top:8px}
+.kicker{font-size:14px;font-weight:bold;letter-spacing:.09em;color:var(--red);margin-bottom:8px}
+nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 24px}
+nav button{border:0;border-radius:0;flex:1;min-height:56px;padding:5px 2px;border-bottom:3px solid transparent}
+nav button[aria-current=step]{color:var(--red);font-weight:bold;border-color:var(--red);background:transparent}
+nav i{font:italic 16px Georgia;margin-right:7px}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,3vw,55px);align-items:start}
+.two>*{min-width:0}
+.panel{border-left:3px solid var(--red);background:#ece4d4;padding:14px 18px;margin:15px 0;overflow-wrap:anywhere}
+.panel p:last-child{margin-bottom:0}
+summary{cursor:pointer;color:var(--red);padding:12px 0;font-weight:bold}
+details,footer{border-top:1px solid var(--line)}
+footer{padding:18px 0;margin-top:22px}
+figure{margin:0}strong{color:#793522}
+label{display:block;font-weight:bold}
+@media(max-width:900px){.two{grid-template-columns:1fr}.bar{padding-block:13px}nav button{flex:1 1 33%;min-height:44px;font-size:14px}.row{gap:6px}button,select{padding:7px 10px}nav{margin-bottom:16px}}
+@media(max-width:490px){.tag{font-size:12px}nav i{margin-right:3px;font-size:13px}button,select{font-size:14px}body{font-size:16px}.brand{font-size:21px}}
+@media(max-width:375px){nav button{flex-basis:50%}}
+
+
+:root{--pine:#312e2b;--red:#863728;--paper:#f6f0e5}
+main,.bar{max-width:1420px}
+.bar{padding-block:16px}
+nav{margin-bottom:20px}
+.tag{letter-spacing:.16em}
+h1{font-size:clamp(26px,2.65vw,38px);margin:0 0 5px}
+#lead{margin:5px 0 20px;color:#655e51}
+.two{grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:clamp(23px,3.1vw,50px)}
+#studio{position:sticky;top:10px}
+#stage{background:#ded0b8;position:relative}
+.paper{background:radial-gradient(ellipse at 48% 40%,#eee3ce,#d1bea2);padding:12px 6px}
+#stage.grey .art,#stage.grey svg{filter:grayscale(1)}
+.art{background-image:url(__PIC6__);background-repeat:no-repeat;width:100%}
+#stage.small .paint{max-width:225px;margin:auto}
+#stage.small .study svg{max-height:118px}
+#stage.small{padding-block:16px}
+#stage .paint{margin:auto}
+#stage.covered .art{background-image:none!important}
+.cover{position:absolute;inset:0;background:#38332d;color:#f4e1c1;display:grid;place-items:center;padding:10px;text-align:center}
+#options{margin:12px 0}
+#options button,.switches button{padding:6px 10px;min-height:40px;font-size:14px}
+#caption{margin:6px 0 13px}
+#reader{min-width:0}
+#reader h2{font-size:22px}
+.cards{display:grid;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards figure{min-width:0}
+.cards figcaption,.under span{text-align:center;font-size:15px;font-weight:600}
+.cards figcaption{padding:6px 0;margin:0;color:#5f3c2d}
+.under{display:grid;grid-template-columns:repeat(3,1fr);background:#e7dcca}
+.under span{padding-block:5px}
+.under span.selected{background:#743225;color:#fff}
+.row{gap:6px}
+.choice{display:block;text-align:left;width:100%;margin-bottom:8px}
+#fields .row{padding:6px 0}
+#fields b{min-width:4.5em;font-size:14px}
+.study{display:flex;justify-content:center;align-items:center;gap:4px}
+.study figure{flex:1;min-width:0;text-align:center}
+.study svg{display:block;width:100%;max-height:44vh}
+.study figcaption{margin-top:2px;font-weight:600;color:#654129}
+.switches{border-top:1px solid var(--line);margin-top:9px}
+.panel{margin:12px 0}
+.empty:empty{display:none}
+#response{margin:10px 0}
+textarea{rows:3;min-height:86px}
+#cta{text-align:left}
+footer{margin-top:25px}
+small,.note{font-size:14px}
+#labels{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);padding:12px 0}
+#labels span{padding:0 8px;text-align:center;border-right:1px solid var(--line)}
+#labels span:last-child{border:0}
+#labels b{color:var(--red);font-size:21px}
+a{color:var(--red)}
+.hot{color:var(--red);font-weight:bold}
+#status:empty{display:none}
+#status{color:var(--red);font-size:14px;margin-top:10px}
+@media(max-height:820px) and (min-width:901px){#studio{position:static}}
+@media(max-width:900px){.two{grid-template-columns:1fr;gap:12px}#studio{position:static}.paint{max-width:630px}.study svg{max-height:36vh}.tag{font-size:12px}#options{margin:8px 0}.study figcaption, .cards figcaption,.under span{font-size:13px}#lead{margin-bottom:13px}.bar{padding-block:12px}nav button{flex:1 1 33%}}
+@media(max-width:480px){#options button,.switches button{padding:6px 7px}#fields b{min-width:3em}#labels span{font-size:13px}#labels b{font-size:17px}.study{gap:2px}.study figcaption{line-height:1.45}nav button{font-size:13px}nav i{margin-right:4px}.bar{gap:1px}#caption{font-size:13px}}
+</style><style>
+ header,nav{display:none!important}
+ @media screen{
+ body{background:#f6f1e7}
+ main,main.wrap{padding:clamp(17px,2vw,30px) clamp(18px,3vw,50px) 0}
+ #title,h1{font-size:clamp(25px,3.25vw,38px)}
+ .two,.split{gap:clamp(22px,3vw,42px)}
+ .intro{padding-top:0}
+ #studio{position:static}
+ @media(max-width:900px){
+  main,main.wrap{padding:18px 4vw 0}
+  .two,.split{gap:12px}
+ }
+ @media(min-width:901px) and (max-width:1100px){
+  .two,.split{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  #fields b{min-width:3em}
+ }
+ }
+ </style></head><body>
+<header><div class="bar"><div class="brand"><span class="tag">遗物志　/　第四课</span>归队之前</div><span class="tag">形状语言与角色辨认　·　约 20 分钟</span></div></header>
+<main>
+<nav aria-label="章节"></nav>
+<h1 id="title"></h1><p id="lead"></p>
+<div class="two">
+<div id="studio">
+<div id="stage"></div>
+<div id="options" class="row"></div><div id="caption" class="note"></div>
+<div id="fields"></div>
+</div>
+<div id="reader"></div></div>
+<footer><button id="prev">← 上一节</button><span id="pos" class="note"></span><button id="next" class="primary">下一节 →</button></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),pos=(b,x)=>b.setAttribute('aria-pressed',String(x));
+const path=(d,fill,stroke='#211f1c',sw=1.6)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round"/>';
+const mirror=f=>[1,-1].map(i=>'<g transform="scale('+i+' 1)">'+f(i)+'</g>').join('');
+const circ=(x,y,r,fill,stroke='#252320',sw=1.4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+let serial=0;
+function bust(v,ink=false){
+ const uid='m'+(++serial), url=n=>'url(#'+uid+n+')';
+ const steel=url('iron'),edge='#b6b2a0',gold=url('gold'),shade='#232629',cloth=['#782d2c','#23534e','#82735f'][v.cloth],clight=['#aa5744','#4d7b6f','#a89577'][v.cloth],cdark=['#441b1b','#172f31','#4f463a'][v.cloth];
+ function grad(name,colors){return '<linearGradient id="'+uid+name+'" x1="0%" y1="6%" x2="100%" y2="66%">'+colors.map((c,i)=>'<stop offset="'+(i/(colors.length-1))+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'}
+ let a='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-153 0 306 368" role="img" aria-label="骑士造型研究图"><defs>'+grad('iron',['#272a2e','#626568','#858587','#4b5057','#353a41','#25262a'])+grad('gold',['#775331','#e8c589','#a66e39','#523321'])+
+ '<clipPath id="'+uid+'crop"><path d="M-150 0H150V289L0 359L-150 289Z"/></clipPath></defs><g clip-path="url(#'+uid+'crop)">';
+ const riv=(x,y)=>circ(x,y,2.8,gold,'#231d19',.8);
+ const seam=(d)=>path(d,'none',edge,1.25);
+ a+=path('M-53 144L-122 199L-145 367H142L122 200L53 144Z',cdark);
+ a+=mirror(sign=>path('M12 139L74 157L119 190L134 345L76 352L43 218Z',steel)+path('M82 216L131 228L136 257L109 246L73 239Z',shade)+path('M84 252L127 259L135 287L77 283Z',steel));
+ a+=path('M-66 166Q0 127 66 166L87 258L62 354L0 368L-62 354L-87 258Z',steel);
+ a+=mirror(sign=>path('M0 228L79 190L86 237L0 300Z',sign===1?'#35383c':'#777c7c')+seam('M0 301L79 248')+path('M0 329L69 279L66 313L0 360Z','#35363a')+seam('M0 330L65 283')+riv(56,267));
+ a+=path('M-53 99H53L56 145L74 167L0 205L-74 167L-52 145Z',shade)+path('M-51 119Q0 155 51 119L62 151L0 187L-62 151Z',steel);
+ a+=path('M-73 157L-50 142L-5 161L54 144L75 153L87 226L0 203L-76 221Z',cloth);
+ function shoulder(s){
+ let type=(v.wear&&s===-1)?3:v.shoulder;
+ if(type===3){
+ return path('M58 148Q113 137 129 190L141 246L122 237L113 253L90 237L67 213Z','#68533f')+rep(5,j=>path('M'+(67+j*10)+' '+(159+j*3)+'L'+(89+j*10)+' '+(223+j*4),'none','#43372d',2))+rep(4,j=>path('M'+(75+j*5)+' '+(183+j*11)+'L'+(110+j*5)+' '+(162+j*14),'none','#9a7b5a',1.3))+path('M71 166L115 189L123 209L76 184Z','#4e3527')+riv(93,186)
+ }
+ let top=['M43 173Q55 125 106 140Q142 150 142 199','M43 173L68 139L124 139L142 153L142 199','M43 173L94 118L108 140L135 157L142 199'][type];
+ let end=['Q85 171 54 210Z','L109 194L54 194Z','L115 190L93 207L75 192L54 209Z'][type];
+ let s0='';
+ for(let j=2;j>=0;j--){
+ s0+='<g transform="translate('+(-j*2)+' '+(j*21)+')">'+path(top+end,steel)+path(['M50 173Q64 133 106 145Q132 154 138 186','M49 174L71 144H122L137 156V184','M51 172L93 124L105 145L131 161L137 187'][type],'none',edge,1.5)+path(['M60 200Q83 178 137 195','M61 189H109L137 194','M58 201L75 186L93 201L113 186L137 195'][type],'none','#c5a478',1.7)+riv(123,178)+riv(66,173)+'</g>'
+ }
+ return s0
+ }
+ a+=mirror(shoulder);
+ a+=path('M-7 165Q58 141 77 152L112 207L128 333L91 347L77 266L55 219L0 196Z',cloth)+path('M5 180L73 163L109 205L68 187Z',clight,'none')+path('M23 195L79 202L107 266L70 222Z',cdark,'none')+path('M4 177L-61 149L-51 184L-69 269L-47 307L-28 209L0 201Z',cloth)+path('M-53 167L-35 179L-43 246Z',clight,'none');
+ let crown=['M-49 79C-49 5 49 5 49 79','M-49 79L-49 37L-37 25L37 25L49 37L49 79','M-49 79L-41 57L0 13L41 57L49 79'][v.head];
+ a+=path(crown+'L43 122L0 151L-43 122Z',steel);
+ a+=path(['M-43 65C-36 12 36 12 43 65','M-43 67V39L-35 31H35L43 39V67','M-43 68L-37 58L0 21L37 58L43 68'][v.head],'none',edge,1.8);
+ a+=path('M-49 72L0 79L49 72L39 120L0 149L-39 120Z',shade)+path('M-46 78L-4 85L-2 141L-39 115Z',steel)+path('M45 78L5 85L0 144L39 115Z','#313438');
+ a+=mirror(s=>path('M2 82L48 73L41 94L1 101Z','#181b1c')+seam('M5 84L42 77')+riv(38,106)+rep(4,j=>path('M'+(9+j*6)+' 106v'+(19-j*3),'none','#181b1c',2.5)));
+ a+=path('M0 77L5 83L2 138L0 147L-4 90Z',gold,'#34291f',.7);
+ if(v.wear){
+ a+=path('M-39 50L-29 55L-33 59L-19 63M-28 48L-24 51M-18 119L-13 123','none','#d3c5ab',1.5);
+ a+=path('M-95 250L72 302L68 323L-102 267Z','#543725')+path('M-42 270L-19 276L-25 297L-49 290Z','none','#c29b68',4);
+ a+=rep(5,j=>circ(-10+11*j,284+3.45*j,1.9,'#1b1c18','none'));
+ a+=path('M-128 257L-68 273L-72 290L-132 273Z',cloth)+path('M-130 266L-73 276L-71 284L-127 269Z',clight,'none');
+ }
+ let p=['M0 -22A22 22 0 1 1 -.01 -22Z','M-20 -20H20V20H-20Z','M0 -26L22 0L0 26L-22 0Z'][v.pin];
+ a+='<g transform="translate(0 185)">'+path(p,'#2e2322','#1d1813',10)+path(p,cloth,gold,6)+path('M-9 0L0 -9L9 0L0 10Z',gold,'#352413',1)+'</g></g></svg>';
+ return ink?a.replace(/fill="(?!none)[^"]+"/g,'fill="#28332f"').replace(/stroke="(?!none)[^"]+"/g,'stroke="#28332f"'):a
+}
+
+const chapters=[
+['认人','十年过去了，谁是左边那名骑士？','左边是他离开骑士团那天的模样。中间和右边，谁更像十年后的他？先挑一个，再说说哪条证据可能让你改口。'],
+['查证','你认出的是一个人，还是一个骑士团？','现在分别看头肩、佩剑和披挂。每换一次观察范围，留意你有没有改变主意。'],
+['读形','只换头盔，你对他的印象会变吗？','三件头盔用同样的面甲、眼缝和配色。先看顶部轮廓，再决定你是否愿意相信自己的第一印象。'],
+['定规则','允许改变两处，什么最值得留下？','给离团骑士换装。请在盔顶、肩甲、胸扣和披巾中改两处，另两处保持原样。先用剪影检查，再恢复颜色。'],
+['讲故事','画出贫穷之后，怎样再画出尊严？','回到你说的“不合身、不合脚”。把画功和光照固定下来，观察骑士主动做了什么，想想哪些经历仍然无法从画面确认。'],
+['交作品','给陌生人出一道认人题。','换一位新骑士。把他改成十年后归来的样子，再给同营的另一人设计一套容易混淆的军装。最后把辨认题交给一个没看过过程的人。']];
+const names=['圆拱','平顶','尖顶'],sh=['弧边','平叠','折尖'],pn=['圆扣','方扣','菱扣'],cl=['暗红','墨绿','褪色'],wear=['两侧完备','一侧换布甲'];
+const props={head:['盔顶',names],shoulder:['肩甲',sh],pin:['胸扣',pn],cloth:['披巾',cl],wear:['修补',wear]};
+const init={head:2,shoulder:2,pin:0,cloth:0,wear:0}, newHero={head:0,shoulder:1,pin:2,cloth:1,wear:0};
+let step=0,mode='color',scan=0,clock=null,hidden=false,first=-1,reads=[],group=1,comparePick=-1,hero={...init},recipient={...newHero},other={...newHero},target=0,puzzle=false,rev=false,last=[],story=0;
+const marks=['甲','乙','丙'];
+const crop=(x,y,w,h,title)=>'<div class="art" role="img" aria-label="'+title+'" style="aspect-ratio:'+w+'/'+h+';background-size:'+1536/w*100+'% auto;background-position:'+100*x/(1536-w||1)+'% '+100*y/(1024-h||1)+'%"></div>';
+const photos=[
+ [[0,0,512,1024],[512,0,512,1024],[1024,0,512,1024]],
+ [[99,0,338,290],[588,0,338,290],[1104,0,338,290]],
+ [[15,369,174,221],[495,369,174,221],[1022,369,174,221]],
+ [[124,166,311,326],[615,166,311,326],[1125,166,311,326]],
+ [[21,328,453,625],[514,328,453,625],[1027,328,453,625]]
+];
+const trails=['全身','头与肩','剑柄与护手','披巾与胸扣','腰部以下'];
+function photo(t){return '<div class="paint"><div class="cards">'+photos[t].map((r,i)=>'<figure>'+crop(...r,marks[i]+trails[t])+'<figcaption>'+marks[i]+'　'+['离队时','候选一','候选二'][i]+'</figcaption></figure>').join('')+'</div></div>'}
+function strip(arr,titles,solo=false){return '<div class="study paper">'+arr.map((o,i)=>'<figure>'+bust(o,!solo&&mode==='ink')+'<figcaption>'+titles[i]+'</figcaption></figure>').join('')+'</div>'}
+function promptButtons(a,id='pick'){return a.map((s,i)=>'<button data-'+id+'="'+i+'" class="choice">'+s+'</button>').join('')}
+function controls(keys,v){
+ return '<div class="switches">'+keys.map(k=>'<div class="row"><b>'+props[k][0]+'</b>'+props[k][1].map((t,i)=>'<button data-prop="'+k+'" data-id="'+i+'" aria-pressed="'+(v[k]===i)+'">'+t+'</button>').join('')+'</div>').join('')+'</div>'
+}
+const opt=(id,t,active=false)=>'<button id="'+id+'" aria-pressed="'+active+'">'+t+'</button>';
+const choose=(texts,now,attr='look')=>texts.map((t,i)=>'<button data-'+attr+'="'+i+'" aria-pressed="'+(now===i)+'">'+t+'</button>').join('');
+const hints=[
+'点“只看三秒”后画面会遮住。试着回忆轮廓，随后可以重新看图。',
+'局部均来自同一张原画。小图测试用的是整组三人，真正用于游戏还要检查实际视角。',
+'这是简化的形状实验。剪影去掉了图案和材质，专门看最外边的变化。',
+'左边固定，右边可改。比较轮廓时，胸扣和颜色会从剪影中消失。看不出差异也是一种结果。',
+'用画面验证你的猜测。你能确定哪里系了红布，能确定红布来自哪一件衣服吗？',
+'原型固定。分别点选“设计归来者”和“设计同伴”。导出的盲测页只显示三张图和问题，作业稿另存。'];
+const step1='<div class="kicker">01　辨认实验</div><h2>先选人，暂时别看设定。</h2>'+promptButtons(['乙　中间的人','丙　右边的人','现有证据还不足'])+'<div id="response" aria-live="polite"></div><label for="note0">什么最能让你认出他？</label><textarea rows="2" id="note0" placeholder="我记住了……如果换掉……我可能改选。"></textarea><p class="note">这一节留下一条预测。下一节再对照画面和创作设定。</p>';
+const guide2=[
+'试着只说一件三人共有的物品。它能帮助判断他们是谁，还是只能判断他们都是什么职业？',
+'甲和丙的盔顶由斜面收向一点，肩片边缘还有折角。乙的盔顶和肩甲多用平行横边。头盔可以借来穿，这条线索仍留下别的可能。',
+'甲和丙的剑首中间是空的，护手向下弯。乙的剑首是实心方块，护手像一根横杠。这两处可以一起指向同一种剑。要证明佩剑的人没变，还差一步。',
+'甲和乙都有大面积红布，更像同营。甲和丙都留有圆扣，与剑首的空环互相呼应。在这个三人组里，哪组关系更有区分力？',
+'乙保留了甲的整片红色下摆。丙的下摆碎成多层，只剩腕部和小腿上的暗红布条。若只看这个范围，你可能会作出和看佩剑时不同的选择。'];
+const step2='<div class="kicker">02　分清证据能证明什么</div><h2>同一种颜色，可能只说明同营。</h2><p id="eyeline"></p><details><summary>看这一处的讲评</summary><p id="reading"></p></details><details><summary>揭开设计设定</summary><p>我把丙设定成十年后的甲，乙是同一骑士团的另一人。你若凭红制服选了乙，就找到了我故意保留的相似之处。它能说明归属，在这道题里却不足以说明身份。</p><p>丙失去大部分红衣，保住了尖盔、单侧折角肩甲、圆扣和环首剑。多处特征相互支持，所以我倾向于认成同一人。也有人会读成接过遗物的继承者。若剧情必须讲清身份，可以让角色重复一个独特动作。</p></details><div class="panel"><strong>试着推翻自己的判断。</strong> 如果乙手里也拿着同样的环首剑，你还会把剑看得那么重要吗？线索的价值取决于你要在谁和谁之间作区分。</div><label for="note1">第二次判断</label><textarea id="note1" rows="2" placeholder="我保留或改变了选择，因为……"></textarea>';
+const step3='<div class="kicker">03　形状语言</div><h2>哪个像路口的守卫？</h2><p>想象商队走到关口。三人都没有动作，你觉得谁最像会站定拦住你的人？</p>'+promptButtons(['左边的圆拱盔','中间的平顶盔','右边的尖顶盔','差异很小，我更在意肩膀'])+'<div id="response" aria-live="polite"></div><details><summary>换一组肩甲，再看一次</summary><p>圆拱让视线沿曲面绕过头顶，平顶在顶部留下一段横向停顿，尖顶把斜线汇到一个方向。试着用指尖在屏幕上描一遍，先说线怎样走，再说它让你想到什么。</p><p>三人换上折尖肩甲，尖盔会多一处呼应。圆盔被两边的尖角夹住，也可能因差异更显眼。看同一个圆，想想它是柔和的布帽，还是封闭厚重的铁壳。</p></details><div class="panel">不要把“圆形＝善良、三角＝邪恶”背成词典。你能直接指出的是圆弧、横边和尖角。人物性格还要结合比例、材料、行为与故事。</div>';
+const step4='<div class="kicker">04　保留与变化</div><h2>把你的规则说得比“风格统一”更具体。</h2><div id="delta" aria-live="polite"></div><p>一次改一处，改完两处就停下来。扫一眼小图，再把两人变成剪影。要是差异消失了，说明你改的主要是轮廓内部。</p><details><summary>我会怎样选？</summary><p>我的一版保留盔顶和肩甲，替换披巾与胸扣。远看轮廓相近，近看穿戴变了。另一版只保留盔顶和胸扣，把一项证据留在远处、一项留在近处。</p><p>回想护腕。三枚菱形既可以重复尺寸，也可以重复角度。人物同理。可以保留具体的一件东西，也可以换掉东西，保留“头盔和肩甲都收向同一种尖角”这层关系。</p></details><details><summary>加试　把四处全换掉，还剩下什么？</summary><p>记住原型的两条斜线。点“四处全换”，再找盔顶与肩甲之间还保留着什么关系。</p><div class="row"><button id="exception">四处全换</button><button id="returnedit" disabled>回到我的改版</button></div><p id="why" class="note" role="status"></p></details><label for="note3">我的不变量</label><textarea id="note3" rows="3" placeholder="为了让人在……时认出他，我保留……。我愿意改变……，因为……"></textarea>';
+const storyText=[
+'盔顶仍然清晰，肩甲少了一侧，胸甲上多出横向绑带。这里能看出替换和固定。断言“胸甲大了一号”还需要看到内侧空余或多余的扣眼。',
+'注意手腕上的红布和剑首。剑有清楚的刃线，仍留着熟悉的护手。若要加强“被仔细照料”的意思，我会让相邻的旧铁件更暗，保留一段干净的刃光。',
+'右腿上有红布，靴子磨损而且依旧完整。红布是否从披风上撕下？鞋是否真的不合脚？原画没有交代。若要支持你的设想，可以露出靴口塞进去的布和额外的绑带。'];
+const step5='<div class="kicker">05　把你上次的答案推深一步</div><h2>落魄可以是遭遇，体面要靠选择。</h2><p>你提到不合身的护甲和鞋，再用高水平的色彩与画法托住画面。这一次，假设画师、技法和用色都已经定下。你还能提出一个小改动，让人相信这位骑士依旧在意自己的体面吗？</p><p id="spot" class="panel"></p><label for="note4">只允许增加一个痕迹</label><textarea id="note4" rows="3" placeholder="加在……，我希望它能让人推断……，也可能被误读成……"></textarea><details><summary>我的做法，以及它可能失败的原因</summary><p>我会在旧披巾缺掉的一角留下整齐的折边。布是破的，人却用针线把它收拾过。我会让针脚在披巾末端停住，避免整圈装饰线把它读成新衣服。</p><p>观众也可能觉得骑士只是怕布料继续散开。这条线索能说明有人照料衣物。至于他是否仍相信骑士精神，要看后面的行动。</p></details>';
+const prompts=['我希望别人凭哪一条线索认出归来者？哪一条专门用来误导？','如果换成灰度小图，哪一项证据最先失效？删掉什么会让两个人难以区分？','如果有人选了同伴，他的理由可能是什么？我打算保留还是修改这个歧义？'];
+const step6='<div class="kicker">06　独立练习</div><h2>同营的人要像，又不能完全一样。</h2><p>先改归来者，再改同伴。试着让一个人继承原型的穿戴习惯，另一个人继承原型的制服。允许两种读法，别靠把一个人做得特别难看来出题。</p><div id="feedback" aria-live="polite"></div><div class="row"><button id="test">预览辨认题</button><button id="share">下载盲测页</button></div><p class="note">盲测页只保存题目和三幅造型。受试者先选人、写依据，再揭开你的设定。双击下载的文件即可离线打开。</p><div id="reflection"></div><button class="primary" id="save">导出我的讨论稿</button><p id="status" role="status"></p><p class="note">讨论稿保留三幅造型、前面各节的回答和最后的判断。退出前请导出。所有内容都在本机处理。</p>';
+const html=[step1,step2,step3,step4,step5,step6];
+
+let sequence=Math.random()<.5, backup=null;
+const keyLabels=()=>['出发时','十年后 · 乙','十年后 · 丙'];
+const line=()=>[newHero,...(sequence?[recipient,other]:[other,recipient])];
+function diffs(a,b){return Object.keys(props).filter(k=>a[k]!==b[k])}
+function descr(a,b){return diffs(a,b).map(k=>props[k][0]).join('、')||'无'}
+const idButton=(key,title)=>'<button id="'+key+'">'+title+'</button>';
+function choices(name,cb){all('[data-'+name+']').forEach(b=>b.onclick=()=>cb(Number(b.dataset[name])))}
+function options(){
+ let v=$('#options');
+ v.innerHTML=opt('colour','原色',mode==='color')+(step===2||step===3||step===5?opt('ink','剪影',mode==='ink'):'')+opt('grey','灰度',mode==='grey')+opt('small','缩小',mode==='small');
+ if(step===0)v.innerHTML+=idButton('flash',hidden?'重新看图':'只看三秒');
+ if([2,3,5].includes(step)&&!puzzle)v.innerHTML+=idButton('reset',step===5?'重置当前人物':'重置本节造型');
+ for(let k of ['colour','ink','grey','small'])if($('#'+k))$('#'+k).onclick=()=>{mode=k==='colour'?'color':k;stage()};
+ if($('#reset'))$('#reset').onclick=()=>{if(step===2)group=1;if(step===3){hero={...init};backup=null;$('#why').textContent=''}if(step===5){if(target===0)recipient={...newHero};else other={...newHero}}mode='color';stage()};
+ if($('#flash')&&clock&&!hidden){$('#flash').disabled=true;$('#flash').textContent='观察中…'}
+ if($('#flash'))$('#flash').onclick=()=>{if(hidden){hidden=false;stage();return}clearTimeout(clock);$('#flash').disabled=true;$('#flash').textContent='观察中…';clock=setTimeout(()=>{clock=null;if(step===0){hidden=true;stage()}},3000)};
+}
+function stage(){
+ const board=$('#stage'),f=$('#fields');f.innerHTML='';board.className=mode==='grey'?'grey':mode==='small'?'small':'';
+ $('#caption').textContent=hints[step];
+ if(step===0){
+  board.innerHTML='<div class="paint">'+crop(0,0,1536,1024,'三名全身骑士对照')+'<div class="under"><span>甲 · 离队时</span><span>乙 · 候选一</span><span>丙 · 候选二</span></div></div>'+(hidden?'<div class="cover">闭眼回想，你还记得哪件东西？</div>':'');
+  board.classList.toggle('covered',hidden)
+ }
+ if(step===1){
+  board.innerHTML=photo(scan);f.innerHTML='<div class="row">'+choose(trails,scan)+'</div>';
+  $('#reading').textContent=guide2[scan];$('#eyeline').textContent=first<0?'先试着猜，再看局部。':'你的第一眼判断是“'+['乙','丙','还不能确认'][first]+'”。找一条对这个判断最不利的证据。';
+  choices('look',i=>{scan=i;stage()})
+ }
+ if(step===2){
+  board.innerHTML=strip([0,1,2].map(k=>({...init,head:k,shoulder:group})),['圆拱盔','平顶盔','尖顶盔']);
+  f.innerHTML='<div class="row"><b>统一换肩甲</b>'+choose(sh,group)+'</div>';
+  choices('look',i=>{group=i;stage()})
+ }
+ if(step===3){
+  board.innerHTML=strip([init,hero],['原型','你的改版']);
+  f.innerHTML=controls(['head','shoulder','pin','cloth'],hero);
+  const changes=diffs(init,hero);
+  $('#delta').innerHTML='<div class="panel">已改 '+changes.length+' 处　'+descr(init,hero)+'<br>'+(['先选一个你最想换的部位。','再改一处。试着预测它会抢走哪一条线索。','达到本节限制。谁还有可能被认成原来的人？','超过两处。选一处退回原样，看看谁更重要。','四处都换过了。看一眼头肩关系，再决定是否换回一项。'][changes.length])+'</div>';
+  $('#returnedit').disabled=!backup;
+  $('#exception').onclick=()=>{if(!backup)backup={...hero};hero={head:0,shoulder:0,pin:2,cloth:1,wear:0};mode='color';stage();$('#why').textContent='原型的盔顶与两肩一起向上折。新版三处都转成圆弧。具体的形换了，头肩使用同一类边线的规则还在。这能让人认出相近的设计手法，未必能让人认出同一个人。'};
+  $('#returnedit').onclick=()=>{if(backup){hero={...backup};backup=null;stage();$('#why').textContent='已恢复你的版本。'}};
+  all('[data-prop]').forEach(b=>b.onclick=()=>{hero[b.dataset.prop]=+b.dataset.id;stage()})
+ }
+ if(step===4){
+  const boxes=[[1108,0,331,425],[1032,336,221,268],[1135,623,332,369]];
+  board.innerHTML='<div class="paint"><div style="display:grid;grid-template-columns:43fr 57fr;gap:5px;align-items:center">'+crop(1024,0,512,1024,'归来者全身')+'<figure>'+crop(...boxes[story],'细节观察')+'<figcaption style="text-align:center;margin:4px 0">局部观察</figcaption></figure></div></div>';
+  $('#spot').textContent=storyText[story];f.innerHTML='<div class="row">'+choose(['肩甲与绑带','腕部与剑','靴口与布条'],story)+'</div>';
+  choices('look',i=>{story=i;stage()})
+ }
+ if(step===5){
+  const hero2=target?other:recipient;
+  board.innerHTML=puzzle?strip(line(),keyLabels()):strip([newHero,recipient,other],['出发时','归来者','同伴']);
+  const ds=diffs(newHero,recipient).length,dc=diffs(newHero,other).length,equal=diffs(recipient,other).length===0;
+  $('#feedback').innerHTML=puzzle?'<div class="panel">预览中。请朋友说说乙、丙两人谁最像当年的他。退出后核对。</div>':'<p class="panel">归来者改了 '+ds+' 处，同伴改了 '+dc+' 处。'+(equal?'两个候选人相同，先拉开一点差别。':(!ds||!dc)?'一人完全没变。试着让两个人都经历十年。':(recipient.head===other.head&&recipient.shoulder===other.shoulder&&recipient.wear===other.wear)?'两人外轮廓相同。切成剪影，你还能分开吗？':'保留得多不一定更像。看哪个特征最能左右判断。')+'</p>';
+  $('#share').disabled=equal||!ds||!dc;$('#test').textContent=puzzle?'返回编辑':'预览辨认题';
+  if(!puzzle){
+   f.innerHTML='<div class="row">'+choose(['设计归来者','设计同伴'],target)+'</div>'+controls(Object.keys(props),hero2);
+   choices('look',i=>{target=i;stage()});
+   all('[data-prop]').forEach(b=>b.onclick=()=>{hero2[b.dataset.prop]=+b.dataset.id;stage()});
+  }else f.innerHTML='<p class="note">乙和丙的顺序在本次练习中固定，盲测页沿用这个顺序。</p>';
+ }
+ options()
+}
+function pick(i){
+ const zero=step===0;
+ if(zero)first=i;else comparePick=i;
+ all('[data-pick]').forEach((b,j)=>pos(b,j===i));
+ let feedback=zero?['把你选中的两幅图想成黑白。你还会选同一个人吗？','你看到的是相似的身体、同一套穿戴习惯，还是一件可能被别人拿走的东西？','这种保留有道理。先记下最像和最不像的各一处，再看看补什么信息才够。']:['圆拱连成完整的壳，会让人想到防护。它还能让重甲显得封闭，你未必会觉得他亲切。','平顶的横边和水平眼缝同向。改成弧边肩甲，找找刚才那种站得很稳的感觉还剩多少。','盔顶的斜线汇聚成尖点。配上成对尖肩后，这个方向会被放大，也可能变得太密。','这种读法有依据。肩膀横向占地比盔顶大。三人一起换肩甲，观察你对整组人物的判断会不会动摇。'];
+ $('#response').innerHTML='<div class="panel">'+feedback[i]+'</div>'
+}
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function download(name,body){
+ const data='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title><style>body{margin:30px auto;padding:0 4%;max-width:920px;background:#f6f0e5;color:#2f332a;font:16px/1.8 sans-serif}h1,h2{font-family:serif;line-height:1.5}h1{font-size:26px}h2{font-size:21px}p{white-space:pre-wrap;overflow-wrap:anywhere}.study{display:flex;background:#e4d5bb}.study figure{flex:1;min-width:0;text-align:center;margin:0}.study svg{width:100%;display:block}figcaption{padding-bottom:8px;font-size:14px}details{border-block:1px solid #b9aa92;padding:10px 0}summary{cursor:pointer;color:#893624;font-weight:bold}textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px}button{padding:12px 18px;background:#28352c;color:white;border:0;border-radius:4px;font:inherit;cursor:pointer}</style></head><body>'+body+'</body></html>';
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html;charset=utf-8'}));a.download=name+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function finished(share){
+ const actual=sequence?'乙':'丙',x=line();
+ if(share){
+  download('归队之前-辨认题','<h1>十年后，你还能认出他吗？</h1><p>左边是离开队伍时的骑士。后面两人只有一位是十年后的他。你猜是谁？</p>'+strip(x,keyLabels(),true)+'<p>选乙、丙或无法确定。说出你第一眼看的地方，以及最可能让你认错的一处。</p><textarea aria-label="你的判断" rows="3" placeholder="可以直接口头回答。此处仅供临时记录，关闭前请复制留存。"></textarea><details><summary>选好后，揭开设计者的设定</summary><p>设计者选择的是'+actual+'。如果你的读法不同，告诉设计者哪一处让你改了主意。这就是测试要找的信息。</p></details>');
+  $('#status').textContent='已生成盲测页，不含你的课堂笔记。请先自己留存下面的讨论稿。';return
+ }
+ let s='<h1>归队之前 · 第四课讨论稿</h1><p>原画初判　'+(['乙','丙','无法确认'][first]||'未选')+'</p><p>'+esc(reads[0]||'未记下依据')+'</p><p>看局部之后　'+esc(reads[1]||'待讨论')+'</p><h2>形状语言与换装</h2><p>守卫练习　'+(['圆拱盔','平顶盔','尖顶盔','肩甲更重要'][comparePick]||'未选')+'</p>'+strip([init,hero],['原型','改版'],true)+'<p>变动　'+descr(init,hero)+'</p><p>'+esc(reads[3]||'待讨论')+'</p><h2>只用一个痕迹表现体面</h2><p>'+esc(reads[4]||'待讨论')+'</p><h2>我出的辨认题</h2>'+strip(x,keyLabels(),true)+'<p>归来者为'+actual+'。归来者改了'+descr(newHero,recipient)+'，同伴改了'+descr(newHero,other)+'。</p>';
+ if(diffs(recipient,other).length===0)s+='<p>候选人尚未区分，此处为练习草稿。</p>';
+ s+=prompts.map((q,i)=>'<h2>'+q+'</h2><p>'+esc(last[i]||'待讨论')+'</p>').join('')+'<hr><p>请从画面证据分析我的设计。找出我保住了什么、放弃了什么，给出一个可能的反例和一条可验证的修改。新观点等我们讨论后再收入手册。</p>';
+ download('第四课-我的归队骑士讨论稿',s);$('#status').textContent='讨论稿已生成。请将下载的讨论稿发回对话，或直接告诉我你的取舍。'
+}
+function go(i){
+ if(step===3&&backup){hero={...backup};backup=null}
+ clearTimeout(clock);clock=null;step=i;mode='color';hidden=false;puzzle=false;
+ all('nav button').forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));
+ $('#title').textContent=chapters[i][1];$('#lead').textContent=chapters[i][2];$('#reader').innerHTML=html[i];
+ let t=$('#note'+i);if(t){t.value=reads[i]||'';t.oninput=()=>reads[i]=t.value}
+ if(i===0||i===2){choices('pick',pick);let ans=i===0?first:comparePick;if(ans>=0)pick(ans)}
+ if(i===5){
+  prompts.forEach((q,k)=>{let l=document.createElement('label'),t=document.createElement('textarea');l.textContent=q;t.rows=3;t.value=last[k]||'';t.oninput=()=>last[k]=t.value;l.append(t);$('#reflection').append(l)});
+  $('#test').onclick=()=>{puzzle=!puzzle;stage();if(innerWidth<=900)$('#stage').scrollIntoView()};
+  $('#save').onclick=()=>finished(false);$('#share').onclick=()=>finished(true)
+ }
+ $('#prev').disabled=i===0;$('#next').textContent=i===5?'回到开头':'下一节 →';$('#pos').textContent=(i+1)+' / 6　·　关闭前导出';stage();window.scrollTo(0,0)
+}
+chapters.forEach((s,k)=>{let b=document.createElement('button');b.innerHTML='<i>0'+(k+1)+'</i>'+s[0];b.onclick=()=>go(k);$('nav').append(b)});
+$('#next').onclick=()=>go((step+1)%6);$('#prev').onclick=()=>go(step-1);go(0);
+</script></body></html>
