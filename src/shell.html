@@ -75,7 +75,7 @@ header{min-height:53px;padding:6px 3vw;gap:10px}
 <div class="logo"><svg viewBox="0 0 48 57" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M24 2L44 10V27Q42 42 24 54Q6 42 4 27V10Z"/><path d="M24 9L38 15V26Q38 36 24 46Q10 36 10 26V15Z" opacity=".48"/><path d="M24 10L28 24L39 26L28 29L24 44L20 29L9 26L20 24Z" fill="currentColor" stroke="none"/><circle cx="24" cy="26.5" r="3.5" fill="#1c2c28"/></svg>
 <div><strong>遗物志</strong><small>装备设计课</small></div>
 <button id="close" aria-label="关闭目录"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6"><path d="M4 4L16 16M16 4L4 16"/></svg></button></div>
-<div class="index"><span>课程目录</span><em>08 课　/　48 节</em></div>
+<div class="index"><span>课程目录</span><em>18 课　/　108 节</em></div>
 <nav aria-label="选择课程和小节" id="menu"></nav>
 <div class="bottom"><b>离线学习</b><span id="tip">切课会保留本次练习。关闭或刷新前，请在每课末节导出作业。</span></div>
 </aside>
@@ -91,11 +91,15 @@ header{min-height:53px;padding:6px 3vw;gap:10px}
 <noscript>请使用支持 JavaScript 的浏览器打开本地课程。</noscript>
 <script>
 const data=@@DATA;
+const shared=@@SHARED;
+for(const [i,c] of data.entries())if(i>=4){
+ c.page=shared.replaceAll('@@TITLE',c.title).replace('@@LESSON',String(i+1)).replace('@@CHAPTERS',()=>JSON.stringify(c.chapters).replaceAll('<','\\u003c')).replaceAll('@@REF',c.ref).replaceAll('@@IMAGE','__PIC'+c.pic[0]+'__')
+}
 const art=@@ART;
 const $=s=>document.querySelector(s);
-let current=-1,at=Array(data.length).fill(0),frames=[],last=4;
+let current=-1,at=Array(data.length).fill(0),frames=[],last=0;
 const key='relic-study-position-v1', narrow=matchMedia('(max-width:800px)');
-const num=i=>['一','二','三','四','五','六','七','八'][i],two=n=>String(n).padStart(2,'0');
+const num=i=>['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八'][i],two=n=>String(n).padStart(2,'0');
 try{const x=JSON.parse(localStorage.getItem(key));if(x&&Array.isArray(x.at)&&x.at.length<=data.length&&x.at.every(a=>Number.isInteger(a)&&a>=0&&a<6)&&Number.isInteger(x.current)&&x.current>=0&&x.current<x.at.length){at.splice(0,x.at.length,...x.at);last=x.current}}catch{}
 function mark(){
  try{localStorage.setItem(key,JSON.stringify({current,at}))}catch{}
@@ -114,6 +118,8 @@ narrow.addEventListener('change',()=>toggle(!narrow.matches));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('drawer'))$('#close').click()});
 toggle(!narrow.matches);
 data.forEach((c,i)=>{
+ const band={0:'Ⅰ　基础读图',4:'Ⅱ　视觉关系',8:'Ⅲ　质感与审美',12:'Ⅳ　叙事与风格',16:'Ⅴ　项目实战'}[i];
+ if(band){const a=document.createElement('div');a.textContent=band;a.style.cssText='color:#e6c38c;font-size:13px;padding:14px 10px 3px;border-top:1px solid #ffffff1c;margin-top:7px';$('#menu').append(a)}
  const b=document.createElement('button');b.className='course';b.id='course'+i;b.setAttribute('aria-controls','sub'+i);
  b.innerHTML='<span class="thumb" aria-hidden="true"></span><span><span class="meta">第'+num(i)+'课　·　'+c.time+' 分钟</span><b>'+c.title+'</b></span>';
  const [n,z,x,y]=c.pic;
@@ -187,5 +193,11 @@ function select(i,j){
  }
  if(!narrow.matches)$('#sub'+i+' .section[aria-current=step]').scrollIntoView({block:'nearest'})
 }
-select(last,at[last]);
+function fromLink(){
+ const m=location.hash.match(/^#lesson-(\d+)(?:-(\d+))?$/);
+ if(!m||+m[1]<1||+m[1]>data.length||m[2]&&(+m[2]<1||+m[2]>6))return false;
+ select(+m[1]-1,+(m[2]||1)-1);return true
+}
+window.addEventListener('hashchange',fromLink);
+if(!fromLink())select(last,at[last]);
 </script></body></html>

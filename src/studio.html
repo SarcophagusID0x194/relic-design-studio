@@ -14,7 +14,9 @@
 <footer><button id="prev">← 上一节</button><button id="next" class="primary">下一节 →</button></footer></main>
 <script>
 const L=@@LESSON, chapters=@@CHAPTERS, book='@@TITLE', $=s=>document.querySelector(s);
+@@ADVANCED
 const choices={
+...controlsPlus,
 5:['左肩宽度 小 中 大 极大','火印 熄灭 微亮 明亮 炽亮','剑的方向 垂直 略斜 斜伸 外展','披风 偏左 居中 偏右','上身倾斜 左倾 直立 右倾'],
 6:['角的长度 隐没 初生 伸长 弯钩 巨角','金属箍 无 单箍 双箍','裂纹 无 角根 肩缝 胸前','对侧胸纹 关闭 点亮','圣环 完整 生刺 黯化'],
 7:['锤头 1 2 3 4 5 6','柄长 短 中 长','握柄 细 适中 粗 过粗','举锤角度 近直立 倾斜 平举','站距 窄 常规 宽'],
@@ -26,6 +28,7 @@ const defs='<defs><linearGradient id="steel" x2="95%" y2="25%"><stop stop-color=
 const gold='url(#g)',iron='url(#steel)',ink='#121d20',brass='#cfaa69';
 const path=(d,f=ink,s='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round"/>',line=(d,s=brass,w=1)=>path(d,'none',s,w),circ=(x,y,r,f,s='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>',group=(t,k)=>'<g transform="'+t+'">'+k+'</g>',repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" fill="#f2d5a2" font-size="14" text-anchor="middle">'+t+'</text>';
 function scene(a,opts={}){
+if(L===18&&a.length>4){const last=direction;direction=a.slice(4);const draw=advanced(a,opts);direction=last;return draw}if(L>8)return advanced(a,opts);
 let [b,c,d,e,h,u]=a, bg=path('M0 0H600V454H0Z','url(#air)'),parts='',guides='';
 if(L===8)return chapel(a);
 bg+=circ(275,205,188,'none','#84958a',.6)+circ(275,205,177,'none','#667973',.6)+line('M20 409H580 M20 413H580','#9e9576',.8)+path('M66 410Q253 375 537 410Q391 427 66 410','#101c1d');
@@ -78,25 +81,25 @@ const col=d===0||d===1&&i<2||d===2&&i%2===0?'#ffd993':'#93e5ee';
 t+=group('translate('+x+' 380)',circ(0,-22,23,col+'26')+path('M-12 0L-9 -25L0 -36L9 -25L12 0Z',ink)+path('M-6 -6L-5 -23H5L6 -6Z',col)+line('M0 -6V-23','#6d664d',2))});
 return wrap(t)}
 function render(){
-let el=$('#stage');el.className=Object.keys(flags).filter(k=>flags[k]).join(' ');el.innerHTML=scene(v,flags);
+grid();let el=$('#stage');el.className=Object.keys(flags).filter(k=>flags[k]).join(' ');el.innerHTML=scene(v,flags);
 if(L===7&&flags.wall)$('#wall').innerHTML=repeat(6,i=>'<button data-tier="'+(i+1)+'">'+scene([i+1,...v.slice(1)])+'第 '+(i+1)+' 档</button>');
 }
 function controls(){
-$('#controls').innerHTML=chapters[j][7].split(',').map(Number).map(k=>{
+$('#controls').innerHTML=chapters[j][7].split(',').map(Number).filter(k=>L!==18||k<2||k===2&&v[1]===0||k===3&&v[1]===1).map(k=>{
 const [name,...labels]=choices[k],lo=(L===5||L===7)&&k===0?1:0;
 return '<label>'+name+'<input aria-label="'+name+'" type="range" data-k="'+k+'" min="'+lo+'" max="'+(lo+labels.length-1)+'" value="'+v[k]+'"><output>'+labels[v[k]-lo]+'</output></label>'}).join('');
-$('#controls').querySelectorAll('input').forEach(el=>el.oninput=()=>{let k=+el.dataset.k;v[k]=+el.value;el.nextElementSibling.textContent=choices[k][1+v[k]-Number(el.min)];render()});render()}
+$('#controls').querySelectorAll('input').forEach(el=>el.oninput=()=>{let k=+el.dataset.k;v[k]=+el.value;el.nextElementSibling.textContent=choices[k][1+v[k]-Number(el.min)];if(L===18&&k===1){flags.sil=false;bar();controls()}else render()});render()}
 function bar(){
-const tools={mini:'缩略图',gray:'灰度',flip:'翻转',...(L===8?{}:{sil:'剪影'}),...(L===5?{guide:'中线'}:L===7?{guide:'距离线',wall:'六档并排'}:{}),reset:'还原'};
+const tools={mini:'缩略图',gray:'灰度',flip:'翻转',...([8,16].includes(L)||L===18&&v[1]===3?{}:{sil:'剪影'}),...(hasWall?{wall:'并排看'}:{}),...(L===5?{guide:'中线'}:L===7?{guide:'距离线',wall:'六档并排'}:{}),reset:'还原'};
 $('#bar').innerHTML=Object.entries(tools).map(([k,x])=>'<button data-mode="'+k+'" aria-pressed="'+!!flags[k]+'">'+x+'</button>').join('');
 $('#wall').hidden=!flags.wall;
 }
 $('#bar').onclick=ev=>{let k=ev.target.dataset.mode;if(!k)return;if(k==='reset'){v=states[j]=chapters[j][6].split(',').map(Number);flags={}}else flags[k]=!flags[k];bar();controls()};
-$('#wall').onclick=ev=>{const el=ev.target.closest('button');if(el){v[0]=+el.dataset.tier;controls()}};
+$('#wall').onclick=ev=>{const el=ev.target.closest('button');if(el){v[0]=+(hasWall?el.dataset.version:el.dataset.tier);controls()}};
 function pair(){
 $('.pair').innerHTML=saved.map((a,i)=>'<section class="slot"><b>'+'甲乙'[i]+'</b><div>'+(a?scene(a):'尚未存图')+'</div><button data-store="'+i+'">'+(a?'更新':'存入')+'甲乙'[i]+'</button> <button data-load="'+i+'" '+(a?'':'disabled')+'>调回</button></section>').join('');
 $('#message').textContent=saved.every(Boolean)?(saved[0].join()===saved[1].join()?'两幅图相同。请调整后更新其中一幅。':'两幅图均已存入。修改后请再次更新。'):'存入时保留造型与场景参数，显示辅助线不会随图导出。'}
-$('.pair').onclick=ev=>{const {store,load}=ev.target.dataset;if(store!==undefined){saved[store]=v.slice();pair()}if(load!==undefined){v=states[j]=saved[load].slice();flags={};bar();controls()}};
+$('.pair').onclick=ev=>{const {store,load}=ev.target.dataset;if(store!==undefined){saved[store]=L===18?[...v,...direction]:v.slice();pair()}if(load!==undefined){v=states[j]=saved[load].slice(0,choices.length);if(L===18){direction=saved[load].slice(4);document.querySelectorAll('[data-dir]').forEach((el,i)=>el.selectedIndex=direction[i]);$('#pages').innerHTML=guidelines()+portfolio()}flags={};bar();controls()}};
 $('#note').oninput=ev=>notes[j]=ev.target.value;
 function go(i){
 open[j]=$('#explain').open;j=i;v=states[i];flags={};
@@ -107,15 +110,15 @@ $('#note').value=notes[j];$('#explain').open=open[j];$('#ref').hidden=j!==4;$('#
 $('#next').textContent=j===5?'回到本课开头':'下一节 →';
 $('#action').textContent=j===5?'甲乙对照练习':'动手试一试';
 Array.from($('nav').children).forEach((el,k)=>el.setAttribute('aria-current',k===i?'step':'false'));
-bar();controls();if(j===5)pair();scrollTo(0,0)}
+bar();controls();if(j===5)pair();if(L===18){$('#atlas').open=j===5;$('#action').textContent=j===5?'完成评审后向下导出结业册':'动手试一试 · 图册在下方'}scrollTo(0,0)}
 $('nav').innerHTML=repeat(6,()=>'<button></button>');
 $('#prev').onclick=()=>go(j-1);$('#next').onclick=()=>go((j+1)%6);
 $('#full').onclick=ev=>{ev.preventDefault();const w=window.open('','_blank');if(w){const img=w.document.createElement('img');img.src=$('#ref img').src;img.style.width='100%';img.onclick=()=>img.style.width=img.style.width?'':'100%';w.document.body.append(img)}else $('#ref img').requestFullscreen?.()};
 function esc(s){const el=document.createElement('div');el.textContent=s;return el.innerHTML}
 $('#save').onclick=()=>{
-if(!saved.every(Boolean)||saved[0].join()===saved[1].join()){$('#message').textContent='请先存入两幅不同的图，再导出。';$('#message').scrollIntoView({block:'center'});return}
-const desc=a=>a.map((n,i)=>choices[i][0]+'·'+choices[i][n+1-Number((L===5||L===7)&&i===0)]).join('　');
+if(!saved.every(Boolean)||saved[0].join()===saved[1].join()||L>=9&&scene(saved[0]).replace(/g\d+_/g,'')===scene(saved[1]).replace(/g\d+_/g,'')){$('#message').textContent='请先存入两幅不同的图，再导出。';$('#message').scrollIntoView({block:'center'});return}
+const desc=a=>a.slice(0,choices.length).map((n,i)=>choices[i][0]+'·'+choices[i][n+1-Number((L===5||L===7)&&i===0)]).join('　');
 const html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+book+' · 讨论稿</title><style>body{max-width:960px;margin:auto;padding:4%;background:#f6f1e7;color:#263931;font:16px/1.75 sans-serif}p{white-space:pre-wrap;overflow-wrap:anywhere}section{display:grid;grid-template-columns:1fr 1fr;gap:16px}svg{width:100%}small{color:#833c25}@media(max-width:620px){section{display:block}}</style><h1>第 '+L+' 课 · '+book+'</h1><h2>'+chapters[5][0]+'</h2><p>'+chapters[5][1]+'</p><section>'+saved.map((a,i)=>'<div><h2>'+'甲乙'[i]+'</h2>'+scene(a)+'<small>'+desc(a)+'</small></div>').join('')+'</section>'+chapters.map((c,i)=>'<h3>'+(i+1)+' · '+c[0]+'</h3><b>'+c[5]+'</b><p>'+esc(notes[i]||'待讨论')+'</p>').join('')+'</html>';
 const link=document.createElement('a');link.download='遗物志-第'+L+'课-讨论稿.html';link.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)};
-go(0)
+project();go(0)
 </script></body></html>
