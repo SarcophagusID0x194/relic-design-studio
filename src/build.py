@@ -14,7 +14,25 @@ for i,a in enumerate(data):
  else:a['chapters']=rows[(i-4)*6:(i-3)*6]
 template=read('studio.html').replace('@@ADVANCED',read('advanced.js'))
 shell=read('shell.html').replace('@@DATA',js(data)).replace('@@SHARED',js(template))
-for title,art in [('index.html',[p.relative_to(root).as_posix() for p in pics]),('遗物志-装备设计课合集.html',['data:image/png;base64,'+base64.b64encode(p.read_bytes()).decode() for p in pics])]:
- output=shell.replace('@@ART',js(art))
+for title,art in [('equipment.html',[p.relative_to(root).as_posix() for p in pics]),('遗物志-装备设计课合集.html',['data:image/png;base64,'+base64.b64encode(p.read_bytes()).decode() for p in pics])]:
+ home='<a href="index.html" style="color:inherit">← 课程首页</a>' if title=='equipment.html' else '<span>课程目录</span>'
+ output=shell.replace('@@HOME',home).replace('@@ART',js(art))
  (root/title).write_bytes(output.encode('utf8'))
  print('Built',title,len(output))
+
+# Assemble both Fog Harbor volumes from their four-step lessons.
+fog=[]
+for name in ['pigment.txt','direction.txt']:
+ for line in read(name).splitlines():
+  if not line.strip():continue
+  if line.startswith('#'):
+   header=line[1:].split('|')
+   assert len(header)==3
+   fog.append(header+[[]])
+  else:
+   step=line.split('|')
+   assert len(step)==5
+   fog[-1][-1].append(step)
+assert len(fog)==16 and all(len(c[-1])==4 for c in fog)
+(root/'fog.html').write_bytes(read('fog.html').replace('@@LESSONS',js(fog)).encode('utf-8'))
+print('Built fog.html',len(fog),'lessons')

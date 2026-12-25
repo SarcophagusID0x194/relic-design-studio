@@ -1,0 +1,427 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>遗物志 · 雾港美术课</title><style>
+:root{--ink:#243731;--d:#172c29;--paper:#f7f3e9;--rule:#d9cdb8;--red:#913e27;--dim:#676454;--serif:"Songti SC",STSong,SimSun,serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}button,textarea,select,input{font:inherit;color:inherit}button,select,summary,input[type=range],input[type=color]{cursor:pointer;touch-action:manipulation}button,select{background:#fffcf5;border:1px solid #c9bda8;font-size:14px;line-height:1.55;padding:8px 12px;border-radius:5px}button:hover{border-color:#a75831}button:focus-visible,summary:focus-visible{outline:3px solid #cb743b}button:disabled{opacity:.45;cursor:default}.strong,button[aria-pressed=true]{background:#24463e;color:#fef5de;border-color:#24463e}button.tiny{padding:4px 10px}aside{background:var(--d);color:#faf1dc;width:258px;position:fixed;inset:0 auto 0 0;padding:22px 14px;overflow:auto;z-index:4}main{margin-left:258px}h1,h2,h3,.brand{font-family:var(--serif);line-height:1.42;margin:0}h1{font-size:clamp(24px,2.35vw,37px);margin:5px 0}h2{font-size:21px;margin-bottom:7px}.brand{font-size:24px;letter-spacing:.1em;display:flex;align-items:center;gap:11px;padding-left:7px}.brand svg{width:36px}.brand small{font-family:inherit;letter-spacing:.25em;font-size:13px;color:#edcb93;display:block}.row,header,.split{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.split,header{justify-content:space-between}.switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:22px 0 14px}.switch button{color:#dfd6c2;background:transparent;border-color:#a0997959;padding:9px 2px}.switch button[aria-pressed=true]{color:#243732;background:#f0d3a0}aside p{color:#b7c5b7;font-size:13px;margin:12px 6px}.item,.unit{display:flex;width:100%;background:none;color:inherit;border:0;text-align:left;align-items:center;gap:10px;padding:11px 6px;font-size:15px}.item:hover,.unit:hover{background:#ffffff0e}.item.on{background:#355149;box-shadow:inset 3px 0 #ebbc77;color:#fff5d8}.item i,.unit i{color:#d4b982;font:italic 15px Georgia;padding:0 4px}.unit{font-size:13px;color:#c1cfc2;padding:7px 6px 7px 30px;gap:6px}.unit.on{color:#fbd495}.unit.on:before{content:'◆';font-size:9px}.unit:not(.on):before{content:'·';width:9px}aside hr{border:0;border-top:1px solid #ffffff29;margin:18px 0}aside .row button{background:none;color:#eee6cf;font-size:13px;padding:7px 10px;border-color:#b7b19270}
+header{border-bottom:1px solid var(--rule);background:#eee9db;padding:10px 3vw;font-size:14px}#open,#mask,#close{display:none}#where{color:#75553c}#progress{font-size:13px;color:#716654}.body{max-width:1470px;margin:auto;padding:22px 3vw 62px}.tag{font-size:13px;color:var(--red);letter-spacing:.1em}p{margin:5px 0 14px}.intro{color:var(--dim);margin:4px 0 20px}.workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(325px,1fr);align-items:start;gap:clamp(20px,2.6vw,44px)}.workspace>*{min-width:0}.visual{border:1px solid var(--rule);border-radius:8px;background:#eee8da;overflow:hidden}svg{display:block;width:100%}#stage{background:#1b302f;aspect-ratio:720/444;display:grid;align-items:center;justify-items:center;position:relative}#stage.mini>svg{width:150px}#stage.gray>svg,.gray .pair svg{filter:grayscale(1)}.tools{padding:10px;gap:6px;border-bottom:1px solid var(--rule)}.tools button{font-size:13px;padding:6px 9px}.tools #reset{margin-left:auto}#controls{padding:9px 14px}#controls label{display:grid;grid-template-columns:6em 1fr;align-items:center;gap:9px;font-size:14px;padding:5px 0}#controls select{width:100%;min-width:0;padding:6px}.ranger{display:grid;grid-template-columns:1fr 4em;gap:8px;align-items:center}input[type=range]{min-width:0;width:100%;accent-color:#93452d;margin:0}output{color:var(--red);text-align:right;font-variant-numeric:tabular-nums}.swatches{display:flex;gap:4px;padding:0 11px 11px}.swatches div{flex:1;text-align:center;font:12px/1.7 monospace;min-width:0}.swatches span{display:block;height:21px;border:1px solid #0002;border-radius:3px}.swatches b{font:12px/1.6 sans-serif}.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:9px 12px}.palette div{min-width:0;text-align:center;font-size:13px}.palette input{width:100%;display:block;border:1px solid var(--rule);padding:1px;background:#fffcf3;border-radius:3px}.palette input[type=color]{height:32px}.palette input[type=text]{text-align:center;padding:5px 0;font:12px monospace}.palette input:invalid{border-color:#bc483d}
+.teach{border-left:3px solid var(--red);padding:2px 0 1px 15px}.teach p{margin-bottom:3px}summary{color:var(--red);font-weight:600;padding:11px 0}details{border-top:1px solid var(--rule);margin:10px 0}details h3{font-size:17px;color:#834328}#question{display:block;font-weight:600;margin-top:20px;font-size:15px}textarea{width:100%;resize:vertical;padding:10px 12px;background:#fffdf7;border:1px solid #cbbfa8;border-radius:5px;font-size:15px;margin-top:8px;line-height:1.6}small,.note{font-size:13px;color:var(--dim)}.compare{margin-top:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.slot{border:1px dashed #baac92;padding:7px;text-align:center;background:#f0ebdf;border-radius:5px;min-width:0}.slot p{margin:4px;font-size:13px}.slot button{padding:5px 8px;margin:4px 2px 1px;font-size:13px}.slot svg{max-height:200px}.foot{border-top:1px solid var(--rule);padding-top:13px;margin-top:16px}#toast{position:fixed;z-index:10;bottom:14px;left:50%;transform:translateX(-50%);background:#183930;color:#fff7e3;padding:10px 16px;max-width:96vw;width:max-content;font-size:14px;border-radius:6px}#toast:empty,[hidden]{display:none!important}#extras{padding:0 12px 12px}#extras:empty{display:none}#review p{font-size:14px}
+@media(max-width:1120px){aside{width:230px}main{margin-left:230px}.workspace{grid-template-columns:minmax(0,1.25fr) minmax(305px,1fr);gap:18px}.body{padding:18px 2vw}.item{font-size:14px}.palette input[type=text]{font-size:11px}.swatches div{font-size:10px}}
+@media(max-width:950px){aside{width:min(308px,90vw);display:none}body.drawer aside,#open,#close{display:block}#close{position:absolute;right:16px;top:19px;background:transparent;color:#eee}body.drawer #mask{display:block;position:fixed;inset:0;background:#091815a6;z-index:3}main{margin-left:0}.body{padding-inline:3vw}#progress{display:none}.unit{padding-block:11px}}
+@media(max-width:754px){.workspace{grid-template-columns:1fr}.body{padding:15px 4vw 45px}#where{font-size:13px}header{padding:8px 3vw;gap:5px;flex-wrap:nowrap}header button{padding:7px 9px}.intro{font-size:15px;margin-bottom:12px}#controls label{padding:4px 0}.tools button{padding:6px 8px}.tools{padding:7px;gap:5px}#controls{padding:6px 10px}.palette{padding:7px;gap:3px}.swatches{padding:2px 7px 9px}#stage.mini>svg{width:108px}.teach{margin-top:2px}#prev,#next{font-size:0}#prev:before,#next:before{font-size:18px}#prev:before{content:'←'}#next:before{content:'→'}#stage{min-height:164px}}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center;margin:5px auto 12px}.samples svg{margin-bottom:5px;border-radius:3px}.gray .samples svg{filter:grayscale(1)}#demo small{display:block}.tag{line-height:1.5}@media(max-width:480px){.tag{font-size:12px;letter-spacing:0}.item{font-size:15px}.palette input[type=text]{font-size:10.5px}#controls label{grid-template-columns:6em minmax(0,1fr)}.ranger{grid-template-columns:minmax(0,1fr) 3em}}</style></head>
+<body><div id="mask"></div><aside><div class="brand"><svg viewBox="0 0 40 54"><path fill="none" stroke="#e6c28a" stroke-width="2" d="M20 2L38 16V39L20 52L2 39V16ZM2 16H38M2 39H38M20 2V12"/><path d="M20 19L27 29L20 37L13 29Z" fill="#f7ca7b"/></svg><div>遗物志<small>雾港美术课</small></div></div><button id="close" aria-label="收起目录">×</button>
+<a href="index.html" style="display:inline-block;margin:16px 6px 0;color:#edcb93;font-size:14px">← 课程首页</a><div class="switch" style="margin-top:10px"><button id="color">卷一　色彩</button><button id="style">卷二　游戏风格</button></div><p id="volume"></p><nav></nav><hr><div class="row"><button id="backup">保存学习档</button><button id="load">恢复学习档</button></div><p id="status"></p><input type="file" id="file" accept=".json" hidden></aside>
+<main><header><button id="open">☰ 目录</button><div id="where"></div><div class="row"><span id="progress"></span><button id="prev" aria-label="上一节">← 上一节</button><button id="next" class="strong" aria-label="下一节">下一节 →</button></div></header>
+<div class="body"><div class="tag" id="tag"></div><h1></h1><p class="intro"></p>
+<div class="workspace"><div><div class="visual"><div id="stage"></div><div class="row tools"><button id="gray" aria-pressed="false">灰度</button><button id="mini" aria-pressed="false">缩小</button><button id="special"></button><button id="reset">还原</button></div><div id="controls"></div><div id="chips"></div><div id="extras" class="row"></div></div><div class="compare"><div class="split"><b>甲乙对照</b><small>存图保留本课参数</small></div><div class="pair"></div><div class="row"><button id="export" class="strong">导出本课讨论稿 ↓</button><button id="paletteOut" hidden>导出五色</button></div><small id="feedback"></small></div></div>
+<div><div class="teach"><h2>动手试一试</h2><p id="task"></p></div><label id="question" for="notes"></label><textarea rows="3" id="notes" placeholder="先写第一眼的判断，试完再补证据。"></textarea>
+<details id="explain"><summary>展开讲解与反例</summary><p id="lesson"></p><h3>换个条件再想</h3><p id="limit"></p></details>
+<details id="demo"></details><details id="review"><summary>和装备课一起看</summary><p></p></details>
+<div class="foot split"><small id="count"></small><button class="strong" id="advance">继续 →</button></div>
+</div></div></div></main><div role="status" id="toast"></div><input id="palFile" type="file" hidden accept=".json">
+<script>
+const lessons=@@LESSONS;
+const $=s=>document.querySelector(s),each=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),pad=n=>String(n).padStart(2,'0');
+const range=(name,max,start,min=0)=>({name,max,min,start}),choose=(name,labels,start=0)=>({name,labels:labels.split(' '),start}),Q=choose,R=range;
+const hue=()=>R('主色色相',359,186),surface=()=>Q('画法','纸影 铜版 彩窗'),form=()=>Q('主形','圆弧 斜切 尖顶'),orn=()=>Q('装饰密度','极少 适中 密集',1),cam=()=>Q('镜头','远景 中景 近景',1),flare=()=>Q('爆发粒子','无 少量 密集',1),lineOpt=()=>Q('描边','无 细线 粗线 只强调外缘',1);
+const spec=[
+[Q('周围','深浅 同底 冷暖'),Q('灯芯','琥珀 灰 暗金'),Q('灯框','无 深框 亮框')],
+[R('色相 H',359,25),R('饱和度 S',100,74),R('亮度 L',100,50)],
+[R('天空',90,70,8),R('城墙',86,35,5),R('行人',90,12,4),R('窗光',96,46,5)],
+[hue(),R('色相偏移',180,142,-180),R('辅色饱和度',100,80),R('辅色亮度',92,62,10)],
+[Q('红色面积','局部 半幅 整件',1),R('衣料鲜艳度',100,78),orn()],
+[Q('染料','朱红 松绿 紫罗兰'),Q('主光','中性天光 蓝夜 炉火'),Q('反光','很弱 天空 砖墙'),Q('表面','布 釉面 金属')],
+[R('警报色相',359,10),Q('窗户','常规 同警报色'),Q('形状编码','关闭 开启',1)],
+[Q('信号形状','灯芯 横杠 箭头',2)],
+[surface(),Q('地点','雾港 荒漠'),Q('人物尺度','旅人 卫士 巨像')],
+[R('头部比例',150,100,70),form(),orn(),R('灯的大小',144,100,54)],
+[lineOpt(),Q('明暗','单色 两段 三段 柔和过渡',2),Q('纹理','无 排线 颗粒')],
+[Q('印记','断环 火焰 波纹 隐藏'),Q('接头','整铸 分片',1),Q('钥匙','本地 异乡'),form()],
+[cam(),Q('地面纹样','少 中 多',1),flare(),Q('警示边界','在后 在前')],
+[Q('时机','沉击 快斩 仪式'),R('时间 %',100,65),Q('轨迹','素刃 弧带 碎光',1)],
+[Q('边框','拱顶 切角 尖角'),R('底色深度',100,78,10),orn(),Q('按键状态','可用 选中 冷却 选中且冷却')],
+[surface(),form(),lineOpt(),Q('地面纹样','少 中 多',1),flare(),Q('预警位置','在后 在前',1)]
+];
+const refs=[
+'09 色彩与明度｜想象把火印从深色甲片移到亮披风。先换邻色再换灯芯，比较哪一步更有效。',
+'09 色彩与明度｜用本课的三根轴重新描述红、绿、金。一个词只改一个参数，便于和画师沟通。',
+'08 视觉主次｜试着把主光从祭坛移向来客，和这里压低窗光的办法可以配合使用。',
+'06 冲突与统一｜相隔很远的色相也能靠共同的边缘与材质取得联系。想想肩角和金箍分别负责什么。',
+'03 疏密与节奏、09 色彩与明度｜固定金钉数量，只换间距，再只换颜色，分开判断两种贡献。',
+'10 材质、工艺与结构｜肩甲上的亮带和接缝能互相作证。找一个亮度相同、材质不同的反例。',
+'08 构图与视觉分组｜颜色能让几盏灯成为一组，距离与排列也可以。哪一条对行动最重要？',
+'09 色彩与明度｜原课的节庆和宵禁作业可以用这里的五色重新做。切到游戏风格卷末课，还能沿用色表。',
+'16 世界观、文明与风格｜原课解释为什么这样制造。本卷补充同一件东西可以怎样被画出来。',
+'02 大形与负形、07 比例与夸张｜记住头和武器的相对大小，用小图检查识别代价。',
+'10 材质、工艺与结构｜若线条已经夺走材质信息，试试只保留能说明厚度和接缝的那几根。',
+'14 母题的发展与变奏、16 世界观｜回到断环，想象它从印刷符号变成真正的门洞时，哪里需要加支撑。',
+'08 构图与视觉分组｜原课寻找画面入口，本课继续问第一眼是否足以做出移动决定。',
+'05 视觉重量、07 夸张｜同样大的武器，若轻易挥动，可能暗示超人力量。你想让谁看起来更重？',
+'14 母题的发展与变奏｜界面可以借用场景的弧线，选中和冷却还要有各自清晰的信号。',
+'17 方案评审、18 毕业设计｜像审核雾港引魂人一样，先写不可违反的条件，再选择最值得继续的版本。'
+];
+
+const hex=a=>'#'+a.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('').toUpperCase(),rgb=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),mix=(x,y,t)=>hex(rgb(x).map((c,i)=>c*(1-t)+rgb(y)[i]*t));
+function hsl(h,s,l){h=(h+360)%360;l/=100;const a=s*Math.min(l,1-l)/100;return hex([0,8,4].map(n=>{let k=(n+h/30)%12;return 255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))}))}
+const D='#101F24',I='#F6E4B9',G='#E0AD64',presets=[['#9DB6AC','#345A60','#7F3D30','#BC985E','#FFD375'],['#68434B','#332634','#192E3C','#95876B','#FF654F'],['#D9BC8B','#655042','#2A5156','#9C6945','#FAEDD1']];
+const path=(d,f='none',c='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>', rect=(x,y,w,h,f,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>',circle=(x,y,r,f,c='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>',line=(x,y,a,b,c,w=1)=>path('M'+x+' '+y+'L'+a+' '+b,'none',c,w),g=(x,y,k,s=1,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+k+'</g>',op=(a,k)=>'<g opacity="'+a+'">'+k+'</g>',txt=(x,y,k,f=I,s=17)=>'<text x="'+x+'" y="'+y+'" fill="'+f+'" font-size="'+s+'" text-anchor="middle" font-family="Microsoft YaHei,sans-serif">'+k+'</text>',dia=(x,y,r,f)=>g(x,y,path('M0 -12L9 0L0 12L-9 0Z',f),r/10);
+function grad(id,a,b){return '<linearGradient id="'+id+'" x2="0%" y2="100%"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'}
+let serial=0;
+function wrap(body,P){
+let defs='<defs>'+grad('sky',mix(P[0],D,.48),P[0])+grad('water',mix(P[1],D,.15),D)+grad('steel','#F7D999','#544337')+'<radialGradient id="shine"><stop stop-color="'+P[4]+'" stop-opacity=".86"/><stop offset="1" stop-color="'+P[4]+'" stop-opacity="0"/></radialGradient><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><path d="M0 0V7" stroke="'+D+'" stroke-width="2"/></pattern><pattern id="grain" width="17" height="19" patternUnits="userSpaceOnUse"><circle cx="5" cy="3" r="1.5" fill="'+I+'"/><circle cx="13" cy="10" r="1.3" fill="'+D+'"/><circle cx="1" cy="15" r="1" fill="'+D+'"/></pattern></defs>';
+let id='s'+(++serial)+'_';
+return ('<svg role="img" aria-label="雾港互动图解" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444">'+defs+body+'</svg>').replace(/(id="|url\(#)(sky|water|steel|shine|hatch|grain)/g,'$1'+id+'$2')
+}
+function peak(shape,w,h){return ['Q0 '+(-h*1.74)+' '+w+' 0','L'+(-w*.46)+' '+(-h)+'H'+w*.46+'L'+w+' 0','L0 '+(-h)+'L'+w+' 0'][shape]}
+function lamp(shape,c,w=3){
+return circle(0,-38,9,'none',D,4)+path('M-24 0'+peak(shape,24,26)+'L15 30H-15Z',D)+path('M-17 0L-10 -7H10L17 0L11 23H-11Z',c,D,w)+path('M-22 -2H22M-16 27H16M-9 -6L-6 25M9 -6L6 25','none',D,w)+dia(0,8,7,I)+dia(0,36,5,c)+line(0,-31,0,-19,D,4)}
+function hero(P,shape=0,head=100,detail=1,ls=100,style=0,red=2,light=null,outline=1){
+ let [a,b,c,d,e]=P,w=[0,2.5,6,4.5][outline],inner=outline===3?0:w;
+ const l=light||[mix(c,I,.19),c,mix(c,D,.46)],robe='M-31 -76Q-86 -48 -74 22L-137 135L-66 123L-27 154L44 135L84 142L51 30L54 -48Z';
+ let t=path('M-38 63L-12 69L-17 161L-57 161L-34 146ZM18 62H44L48 149L67 161H24Z',D)+path(robe,red===2?l[1]:b,D,w)+path('M-25 -60L-120 127L-71 106L-42 26L-53 134L-7 111L7 9L39 122L74 135L38 -19Z',red===2?l[2]:mix(b,D,.45))+path('M-32 -69L-68 12L-38 -6L-50 89L-1 -28L-25 32L30 -42Z',l[0]);
+ if(red===1)t+=path('M-44 -41L-118 123L-61 110L-1 -31Z',c);
+ t+=path('M-32 -79L-78 -52L-94 -12L-33 -25L1 -6L63 -32L46 -64Z',l[1],D,w)+g(-42,-28,path('M-44 0'+peak(shape,44,39)+'L-24 24L-55 12Z',l[0],D,inner));
+ t+=path('M-51 21L36 9L38 23L-51 35Z',D)+dia(-14,22,11,d)+dia(-14,22,5,b)+path('M24 -31L70 -12L104 -42L119 -27L79 17L35 8Z',l[2],D,w)+path('M92 -32L114 -15L105 -5L82 -20Z',d,D,inner)+circle(112,-33,11,D)
+ t+=g(-5,-81,path('M-38 0'+peak(shape,38,56)+'L45 29L0 52L-54 24Z',l[1],D,w)+path('M-24 0L4 -28L26 -6L29 19L5 34L-21 18Z',D)+path('M-13 4L1 9L22 2L3 14Z',e)+path('M-33 -2L-3 -39L-8 -21L-31 12Z',l[0])+path('M-43 18L1 38L41 21L4 48Z',d),head/100);
+ t+=path('M-13 -39L-53 -16L-81 59L-36 -9L4 -31Z',c,D,inner);
+ if(detail)t+=path('M-124 123L-72 113L-27 144L40 126L73 133M-82 -3L-40 -15M16 30L31 105','none',d,3)+each(detail*4,i=>dia(-56+i*12,42+i%2*10,4,d));
+ if(detail===2)t+=each(10,i=>dia(-87+i*15,101+i%3*6,6,d))+each(6,i=>line(-46+i*11,-17,-49+i*11,-6,d,3));
+ if(style===1)t+=path(robe,'url(#hatch)',D,2);
+ if(style===2)t+=path('M-131 131L-34 28L-26 151L15 25L42 129L49 32L79 137M-47 77L61 81','none',D,5);
+ t+=path('M100 83L118 -73Q121 -107 154 -97L169 -78H144V-58','none',D,7)+path('M117 -67L124 -90L145 -94','none',d,3);
+ return t+line(144,-77,144,-21-38*ls/100,D,3)+g(144,-21,circle(0,-4,67,'url(#shine)')+lamp(shape,e),ls/100)
+}
+function hall(P,shape,win,style,x,y,scale,desert=false){
+ let [a,b,c,d,e]=P,edge=style===2?D:mix(b,D,.35),w=style===2?5:2;
+ let t=path('M-94 0V-151H94V0ZM-118 -143L-74 -204H74L118 -143Z',b,edge,w);
+ if(desert)t+=path('M-97 -151L-64 -219H64L97 -151Z',b,edge,w)+each(7,i=>rect(-63+i*19,-231,11,17,b))
+ else t+=path('M-116 -152L-29 -212L0 -281L27 -212L116 -152Z',mix(b,edge,.6),edge,w)+line(0,-248,0,-312,edge,4)+path('M0 -312L66 -300L0 -282Z',c)
+ t+=path('M-94 -147H94M-82 -135H82M-90 -17H90','none',edge,5);
+ for(let j of [-1,1])t+=g(j*84,0,rect(-15,-185,30,185,b)+path('M-24 -178L0 -232L24 -178Z',edge)+line(-18,-170,18,-170,d,2)+each(3,i=>rect(-4,-152+i*38,8,18,win)));
+ t+=g(0,-75,path('M-47 0'+peak(shape,47,53)+'V75H-47Z',edge,d,4)+path('M-34 0'+peak(shape,34,40)+'V75H-34Z',mix(b,D,.76)))+each(6,i=>rect(-62+i*22,-171,9,15,win))+circle(0,-202,19,b,d,3)+dia(0,-202,11,d)
+ if(style===1)t+=rect(-94,-139,188,139,'url(#hatch)')
+ return g(x,y,t,scale)
+}
+function town(P,shape=2,style=0,winc=null,desert=false){
+ let [a,b,c,d,e]=P,win=winc||mix(e,b,.58),t=rect(0,0,720,444,'url(#sky)')+circle(466,112,70,mix(a,I,.79))+circle(466,112,83,'none',I,1);
+ if(style===2)t+=each(16,i=>g(466,112,line(0,-83,0,-660,D,3),1,i*22.5));
+ t+=op(.4,each(13,i=>rect((i*197)%784-100,39+i*12,(i*117)%190+64,i%3+1,a)));
+ for(let j=0;j<3;j++){
+ let d='M-42 280';for(let i=0;i<24;i++)d+='L'+(i*38-42)+' '+(169+35*j+Math.floor(28*Math.sin(i*1.94+j)+32*Math.cos(i*.7+j*5)));
+ t+=path(d+'V400H-42Z',mix(a,b,.24+j*.22),style===2?D:'none',3)}
+ if(!desert)t+=each(4,i=>g(232+i*33,89-18*Math.sin(i),path('M-12 0Q-4 -3 0 4Q4 -3 12 0Q3 -1 0 8Z',b),.7+i*.17))
+ t+=each(13,i=>g(i*64,296,rect(-34,0,68,65,b)+path('M-40 3L-13 -32H22L42 3Z',mix(b,D,.27))+each(4,j=>rect(-26+j*15,10,5,12,win))));
+ t+=hall(P,shape,win,style,43,327,.65,desert)+hall(P,shape,win,style,335,310,.62,desert)+hall(P,shape,win,style,555,342,1.05,desert)
+ t+=rect(0,337,720,107,desert?mix(b,a,.38):'url(#water)')+op(.59,each(42,i=>rect(i*117%757-27,342+i*13%115,i*43%107+12,i%3+1,i%5?b:d)))
+ if(!desert)t+=path('M0 326H372L391 340H0ZM0 371H326L392 417H466L496 444H0Z',D)+each(8,i=>rect(30+i*46,336,10,39,D))+path('M5 335L102 310L343 330M60 328V270M352 332V284','none',D,4)
+ else t+=path('M0 316Q144 269 394 374T720 408V444H0Z',mix(b,D,.3))
+ if(style===1)t+=op(.43,rect(0,0,720,444,'url(#hatch)'));
+ return t
+}
+
+function wheel(h,k,c2){
+ const pt=(r,n)=>[r*Math.cos(n*Math.PI/180),r*Math.sin(n*Math.PI/180)]
+ let t=each(72,i=>line(...pt(94,i*5),...pt(119,i*5),hsl(i*5,71,54),11));
+ for(let j of [h,k])t+=line(0,0,...pt(104,j),I,2.3)+circle(...pt(106,j),7,hsl(j,85,50),I,2);
+ return g(162,210,t+circle(0,0,52,c2,D,4)+dia(0,0,20,I))
+}
+function symbol(x,y,k,col,s=1){
+ return g(x,y,circle(0,0,45,D,col,4)+[dia(0,0,19,col),rect(-26,-6,52,12,col),path('M-29 -5H3V-19L29 0L3 19V6H-29Z',col)][k],s)
+}
+function colors(i,a){
+ const [x,y,z,v]=a;
+ switch(i){
+ case 0:return [['#243942','#D9C9A4'],['#676964','#676964'],['#32658B','#CA733F']][x].concat(['#E8A950','#9B9B9B','#715335'][y])
+ case 1:return [hsl(x,y,z),hsl((x+180)%360,y,z)]
+ case 2:return [hsl(189,18,x),hsl(204,17,y),hsl(10,32,z),'#A48457',hsl(42,80,v)]
+ case 3:return [hsl(x,24,69),hsl(x,35,24),hsl(x,62,34),hsl(x+y,z,44),hsl(x+y,z,v)]
+ case 4:return ['#839B8B',hsl(158,y,24),hsl(353,y,39),'#DFAF4A','#FFDC69']
+ case 5:return [['#B44533','#25806B','#805499'][x],['#EEDFC6','#779ADD','#FF9247'][y],['#131B24','#82B8DD','#D77F64'][z]]
+ case 6:return ['#6ADED0',hsl(x,90,61),'#F4D070']
+ case 7:case 15:return a.slice(-5)
+ default:return presets[0]
+ }}
+function colorStudy(i,a){
+ const [x,y,z,v]=a,C=colors(i,a),P=C.length===5?C:presets[0];let t='';
+ if(i===0){
+ t=each(2,k=>g(k*360,0,rect(0,0,360,444,C[k])+op(.17,each(6,j=>path('M'+(12+j*10)+' 444V192Q'+(12+j*10)+' 107 180 '+(18+j*10)+'Q'+(348-j*10)+' 107 '+(348-j*10)+' 192V444','none',I,1.6)))+op(.26,each(12,j=>dia(21+j*29,388,3,I)))+line(180,0,180,101,D,3)+circle(180,119,16,'none',D,5)+path('M95 160L180 125L265 160ZM109 320L180 363L251 320Z',D)+path('M110 165H250L235 313H125Z',C[2],['none',D,I][z],z?11:0)+dia(180,355,9,G)+txt(180,413,k?'右':'左',k&&x===0?D:I)))
+ }else if(i===1){
+ t=rect(0,0,720,444,D)+wheel(x,(x+180)%360,C[0])+each(2,j=>g(426+j*165,205,rect(-72,-145,144,290,'#25383D',72)+circle(0,-8,62,C[j],I,2)+path('M-37 -7L0 -49L37 -7L0 36Z','none',D,3)+dia(0,0,12,I)+txt(0,91,((x+j*180)%360)+'°')+txt(0,119,C[j],I,14)))+txt(162,380,'色相环 · 相隔 180°')
+ }else if(i===2){
+ const m=P.slice();m[4]='#FAD275';t=town(m,2,0,C[4])+g(216,250,hero(m,2,100,1),1.04)
+ }else if(i===3||i===4){
+ t=rect(0,0,720,444,D)+circle(489,213,188,P[1],P[3],2)+circle(489,213,172,'none',P[3],1)
+ t+=i===3?wheel(x,(x+y)%360,P[2])+txt(160,381,'色相偏移 '+y+'°'):g(146,77,each(3,j=>rect(-68,j*102,137,86,[P[2],P[1],P[3]][j],2)+txt(0,j*102+51,['衣料','衬底','饰边'][j],j===2?D:I,19)))
+ t+=g(475,226,hero(P,0,100,i===4?z:1,96,0,i===4?x:2),1.16)
+ }else if(i===5){
+ let base=C[0],shadow=mix(mix(base,D,.68),C[2],z?.3:.08),mid=mix(base,C[1],.23),bright=mix(base,C[1],.54);
+ let dye=[bright,mid,shadow],Q=[C[1],mix(C[1],D,.65),mid,mix(C[1],G,.6),I]
+ t=rect(0,0,720,444,mix(D,C[1],.24))+circle(203,202,166,'none',C[1],1)+g(186,229,hero(Q,0,95,1,75,0,2,dye),1.11);
+ t+=g(532,214,circle(0,0,128,shadow,D,5)+path('M-120 -32Q-85 -160 45 -110Q99 -90 117 -19L9 91L-80 75Z',mid)+path('M-122 -17Q-71 -159 55 -103L-41 -62L-89 13Z',bright)+[op(.32,circle(0,0,125,'url(#hatch)')),path('M-91 -39Q-64 -109 8 -92L-3 -75Q-49 -79 -80 -22Z',I)+circle(-90,-9,8,I),path('M-115 40L-90 -39L-18 -111L-72 43L14 -71L-30 93Z',C[1])+path('M-57 83L51 -68L110 -36L-30 93Z',shadow)+line(3,85,99,-6,I,9)][v]+circle(0,0,127,'none',bright,4))+txt(531,388,'局部 · 同一块材料')
+ }else if(i===6){
+ t=rect(0,0,720,444,D)+each(3,j=>{
+ let Q=presets[j],win=y?C[1]:mix(Q[1],Q[0],.23)
+ return g(8+j*238,16,rect(0,0,227,349,Q[0])+circle(143,84,49,mix(Q[0],I,.74))+hall(Q,2,win,0,111,346,.91)+symbol(112,261,z?j===1?1:2:0,C[j],.9)+txt(113,388,['Ⅰ　抵港','Ⅱ　封锁','Ⅲ　放行'][j],I,19))})
+ }else if(i===7)t=town(P,2)+g(187,247,hero(P,1,100,1),1.06)+symbol(553,263,x,P[4],.82)
+ return wrap(t,P)
+}
+
+function lantern(a){
+ let [x,y,z]=a,W=[0,4,11,9][x],w=x===3?0:W,F='#A76736',S='#694329',H='#EAB967',t=rect(0,0,720,444,D)+circle(360,222,191,'none','#60746B',1)+circle(360,228,206,'url(#shine)');
+ let metal=y===3?'url(#steel)':F,border='#0C151A';
+ function panel(d){return path(d,metal,border,W)+(z?path(d,'url(#'+(z===1?'hatch':'grain')+')'):'')}
+ let body=path('M-110 -45H110L78 114H-78Z','#F7BE51',border,W)+path('M-55 -52H55L33 120H-33Z','#FFE49A',border,w)+dia(0,30,28,'#FFFAE4');
+ let cover=panel('M-151 -51L-79 -109L-46 -126H46L79 -109L151 -51Z')+(y===1||y===2?path('M46 -121L142 -56H57Z',S):'')+(y===2?path('M-133 -57L-51 -118H-17L-60 -57Z',H):'');
+ t+=g(360,215,circle(0,-145,43,'none',border,19)+circle(0,-145,43,'none',metal,11)+body+cover+panel('M-112 107H112L91 135L27 152H-27L-91 135Z')+panel('M-130 -54H-95L-60 116H-91Z')+panel('M130 -54H95L60 116H91Z')+path('M-147 -48H147M-107 108H107','none',border,w)+each(5,i=>circle(-87+i*43,122,6,H,border,w*.5))+dia(0,170,20,G));
+ return t
+}
+function mark(x,y,m,c){
+ return g(x,y,[path('M23 -29A36 36 0 1 0 36 0','none',c,9)+dia(33,-21,6,c),path('M-26 27Q-53 -13 -12 -31L-9 -6L10 -47Q56 5 20 26L3 7L-4 33Z',c),each(3,i=>path('M-37 '+(-18+i*17)+'q18 -19 37 0t37 0','none',c,7)),''][m])}
+function kit([m,j,k,s],P){
+ let [a,b,c,d,e]=P,x=rect(0,0,720,444,D);
+ for(let i=0;i<3;i++){
+ let local=i===2&&k?1-j:j,shape=i===2&&k?(s+1)%3:s,edge=local?d:'#75837C';
+ let item=i===0?path('M-86 0'+peak(shape,86,112)+'V176H-86Z',b,edge,12)+path('M-49 57V18Q0 -35 49 18V176H-49Z',D,edge,4):i===1?path('M-95 0'+peak(shape,95,64)+'L78 110L0 171L-78 110Z',c,edge,12)+path('M-84 7L0 139L84 7L64 100L0 150L-64 100Z',b):path('M-55 0'+peak(shape,55,67)+'L28 55L9 63V122H56V149H30V166H9V185H-9V61L-27 55Z',b,edge,9)
+ let width=[85,88,44][i];
+ if(local)item+=each(2,v=>g(v?-width:width,0,each(i===2?2:4,n=>line(-13,6+29*n,13,12+29*n,D,6)+circle(0,0+29*n,3,I)),1,i===0?0:v?-10:10))
+ item+=mark(0,[0,41,0][i],m,e)
+ x+=g(124+i*236,164,item)+txt(124+i*236,401,['门','盾','钥匙'][i],I,20)
+ }
+ return x
+}
+function ground(level,P){
+ let t=path('M0 320H720V444H0Z',mix(P[1],D,.55));
+ return t+each(level*9,i=>g(24+i*77%710,343+i*37%100,path('M-34 0L0 -12L34 0L0 12Z','none',mix(P[1],P[3],level*.32),1+level),1.4))
+}
+function burst(level,P,x=367,y=280){
+ return each(level*34,i=>g(x,y,g(0,-32-(i*77%117),dia(0,0,6+(i%9),i%3?P[4]:I),1,i*76),1,i*139))+op(.4*level,circle(x,y,170,'url(#shine)'))
+}
+function warning(P,x,y){
+ return g(x,y,'<g transform="scale(1 .43)">'+path('M-102 -108A150 150 0 1 1 -150 0','none',D,18)+path('M-102 -108A150 150 0 1 1 -150 0','none',P[4],9)+path('M-150 0L-148 22M-102 -108L-82 -125','none',P[4],14)+'</g>')
+}
+function fight([cam,n,light,priority],P){
+ let t=town(P)+ground(n,P),alert=warning(P,380,329),m=[1,1.29,1.98][cam];
+ t+=path('M0 186H720V444H0Z','#0A182385')+each(3,i=>g([135,654,556][i],[273,285,205][i],path('M-31 42L-24 -8L-38 -64L-4 -39L18 -65L30 -8L45 49Z',P[2],D,5)+path('M-16 -27H17L-3 -6Z',P[4])+line(30,-87,43,51,D,8)))
+ t+=g(277,278,hero(P,0,100,0),.51)+(priority?'':alert)+burst(light,P,392,308)+(priority?alert:'')
+ return g(360-360*m,316-316*m,t,m)
+}
+function hud(frame,power,amount,state,P){
+ const [a,b,c,d,e]=P;let t=rect(-62,-66,124,132,D,12)+path('M-52 -23'+peak(frame,52,36)+'V43L0 59L-52 43Z',b,d,4)+g(0,4,lamp(frame,e),1.04);
+ if(state>1)t+=path('M-52 -23L-52 43L0 59L52 43V-23L0 -55V0Z','#0A2228CB')+txt(0,18,'3.2',I,29)
+ if(state%2)t+=path('M-68 -70H-43M43 -70H68V-45M68 45V70H43M-43 70H-68V45M-68 -45V-70','none',e,7)
+ let ui=g(106,341,t)+rect(189,294,484,98,mix(P[0],D,power/100),frame===0?28:3)+line(208,305,652,305,d,2)+line(208,381,652,381,d,2)
+ ui+=each(amount*9,i=>dia(216+i*26,332+i%2*20,amount*4,d))
+ return ui+txt(337,343,'渡 灯　·　'+['可用','选中','冷却','选中且冷却'][state],I,22)+txt(342,367,'为前方的旅人照亮归途',I,15)+g(575,344,(frame===0?rect(-67,-20,134,40,state>1?b:e,20):path(frame===1?'M-67 -9L-56 -20H56L67 -9V9L56 20H-56L-67 9Z':'M-67 -13H-16L0 -26L16 -13H67V20H-67Z',state>1?b:e))+txt(0,7,state>1?'等待恢复':'点亮',state>1?I:D,18))
+}
+const timings=[[51,68],[17,39],[62,91]]
+function strike(type,pct,effect){
+ const [ready,hit]=timings[type],u=pct<ready?0:pct<hit?(pct-ready)/(hit-ready):1,r=pct<=hit?0:(pct-hit)/(100-hit);
+ const angle=pct<ready?-25-48*pct/ready:-73+185*u-72*r,body=-10+u*28-r*19;
+ let t=path('M-38 54L-66 138H-104L-94 125L-79 122L-51 19L30 20L58 122L90 139H34L3 60Z','#5A827A',D,6);
+ let core=path('M-35 -68L-105 92L-19 61L44 76L32 -42Z','#933F2E',D,5)+path('M-41 -67H24L29 17L-47 35Z','#518781',D,5)+path('M-39 -95L-32 -132L3 -138L28 -112L17 -71L-2 -56Z',G,D,6)+path('M-1 -114L27 -108L22 -92L-12 -97Z',D)+line(0,-47,50,-48,G,23);
+ let blade=path('M-8 47V-15L-15 -105L0 -144L15 -105L8 -15V47Z',I,D,3)+line(-23,-8,23,-8,G,8)
+ if(effect&&u>0&&r<.85)core+=op(.7*(1-r),each(22,i=>g(50,-48,effect===1?line(0,-144,0,-109,G,22):dia(0,-112-i*9%42,i%6+4,G),1,-73+185*u*i/21)))
+ core+=g(50,-48,blade,1,angle)+circle(50,-48,13,D,G,4)
+ return t+g(0,0,core,1,body)
+}
+function motion(a,triptych){
+ let [type,time,effect]=a,[ready,hit]=timings[type],t=rect(0,0,720,444,D);
+ if(triptych)t+=each(3,j=>g(103+j*231,210,strike(type,[ready,hit,100][j],effect),.64)+txt(110+j*231,346,['预备','命中','收势'][j],I,20))
+ else t+=circle(351,203,166,'none','#516359',1)+g(324,223,strike(type,time,effect),1.01)+txt(591,70,time<=ready?'预备':time<hit?'挥向目标':time===hit?'命中':'收势',G,20)
+ return t+rect(40,393,640,6,'#4C6765')+rect(40+6.4*ready,393,6.4*(hit-ready),6,G)+dia(40+6.4*time,396,10,I)+txt(345,431,'预备至 '+ready+'%　·　命中于 '+hit+'%　·　全程 1 秒',I,16)
+}
+function study(i,a,tri=false){
+ if(i<8)return colorStudy(i,a);
+ const [x,y,z,k,l,priority]=a,P=colors(i,a);
+ let t;
+ if(i===8){
+ const m=[.36,.7,1.12][z];
+ t=town(P,2,x,null,y)+g(208,414-161*m,hero(P,2,100,1,100,x),m)
+ }else if(i===9)t=rect(0,0,720,444,D)+circle(350,217,192,P[1],G,2)+each(6,i=>line(77,65+i*61,634,65+i*61,'#F2E4B039'))+g(312,230,hero(P,y,x,z,k),1.16)
+ else if(i===10)t=lantern(a)
+ else if(i===11)t=kit(a,P)
+ else if(i===12)t=fight(a,P)
+ else if(i===13)t=motion(a,tri)
+ else if(i===14)t=town(P,x)+g(195,187,hero(P,x,100,1),.58)+hud(x,y,z,k,P)
+ else {
+ let w=warning(P,475,302)
+ t=town(P,y,x)+ground(k,P)+g(240,237,hero(P,y,100,1,94,x,2,null,z),.79)+symbol(557,249,2,P[4],.6)+(priority?'':w)+burst(l,P,452,279)+(priority?w:'')+g(0,179,hud(y,92,0,1,P),.61)
+ }
+ return wrap(t,P)
+}
+
+
+const names=['天空','建筑','衣料','边饰','信号'],sw=[['左底','右底','灯芯'],['主色','对面色'],['天空','城墙','行人','装饰','窗光'],names,['环境','绿衣','红衣','金饰','灯光'],['原染料','主光','反光参考'],['抵港','封锁','放行']],vol=['色彩设计','游戏美术风格'];
+const key='relics-fog-1',init=k=>spec[k].map(t=>t.start).concat(k%8===7?presets[0]:[]),fresh=()=>({version:key,at:[0,0],last:[[0,0],[8,0]],data:lessons.map((_,k)=>({a:init(k),notes:['','','',''],saved:[null,null]}))});
+let db=fresh(),i=0,j=0,tri=false,show=false,playing=0,timer,local=true;
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),validHex=c=>typeof c==='string'&&/^#[\da-fA-F]{6}$/.test(c),arr=(v,n)=>Array.isArray(v)&&v.length===n,idx=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
+function valid(d){
+ const pos=a=>arr(a,2)&&idx(a[0],16)&&idx(a[1],4);
+ return d&&d.version===key&&pos(d.at)&&arr(d.last,2)&&d.last.every((a,k)=>pos(a)&&Math.floor(a[0]/8)===k)&&arr(d.data,16)&&d.data.every((t,k)=>{
+ function ok(a){return arr(a,init(k).length)&&a.every((v,p)=>{const s=spec[k][p];return !s?validHex(v):s.labels?idx(v,s.labels.length):Number.isInteger(v)&&v<=s.max&&v>=s.min})}
+ return t&&ok(t.a)&&arr(t.notes,4)&&t.notes.every(v=>typeof v==='string')&&arr(t.saved,2)&&t.saved.every(v=>v===null||ok(v))})
+}
+try{const old=JSON.parse(localStorage.getItem(key));if(valid(old))db=old}catch(e){local=false}
+const cur=()=>db.data[i],set=(q,t)=>$(q).textContent=t,press=(q,v)=>$(q).setAttribute('aria-pressed',String(v)),msg=t=>{set('#toast',t);clearTimeout(timer);timer=setTimeout(()=>set('#toast',''),3200)},name=k=>vol[k>>3]+' · '+pad(k%8+1)+' '+lessons[k][0];
+function storeData(){
+ try{localStorage.setItem(key,JSON.stringify(db));local=true}catch(e){local=false}
+ set('#status',(local?'已记在此浏览器。':'此处无法自动保存。')+'换设备前请保存学习档，另存到新设备后用「恢复学习档」载入。')
+ const n=cur().notes.filter(x=>x.trim()).length;
+ set('#count','本课笔记 '+n+' / 4')
+ set('#progress','本卷已写 '+db.data.slice(i&8,(i&8)+8).flatMap(t=>t.notes).filter(x=>x.trim()).length+' / 32')
+}
+function stop(){cancelAnimationFrame(playing);playing=0;if($('#play'))set('#play','播放 1 秒')}
+function closeNav(){document.body.classList.remove('drawer')}
+function navigate(k,p=0){
+ stop();closeNav();i=k;j=p;db.at=[i,j];db.last[i>>3]=[i,j];
+ try{history.replaceState(null,'',i>=8?'#style':'#color')}catch{}tri=false;show=false
+ const [title,sub,lead,steps]=lessons[i],step=steps[j],part=i>>3;
+ press('#style',!!part);press('#color',!part)
+ set('#volume',part?'从一笔轮廓到整款游戏':'从一盏灯到一整夜的颜色')
+ $('nav').innerHTML=each(8,n=>{
+ const h=n+part*8;
+ return '<button class="item '+(h===i?'on':'')+'" data-page="'+h+'"><i>'+pad(n+1)+'</i>'+lessons[h][0]+'</button>'+(i===h?each(4,u=>'<button class="unit '+(u===j?'on':'')+'" data-page="'+h+'" data-step="'+u+'">'+steps[u][0]+'</button>'):'')})
+ set('#where',vol[part]+'　'+pad(i%8+1)+' / 08')
+ set('#tag',title+'　／　'+sub+'　·　'+(j+1)+' / 4')
+ set('h1',step[0]);set('.intro',lead)
+ ;['#task','#lesson','#limit','#question'].forEach((q,n)=>set(q,step[n+1]))
+ set('#review p',refs[i]);
+ const jump=document.createElement('a');jump.href='equipment.html#lesson-'+parseInt(refs[i],10);jump.style.color='inherit';jump.textContent='打开对应装备课 ↗';jump.target='_blank';jump.rel='noopener';
+ $('#review p').append(document.createElement('br'),jump);$('#explain').open=$('#review').open=false
+ $('#notes').value=cur().notes[j]
+ $('#prev').disabled=i===0&&j===0;$('#next').disabled=i===15&&j===3
+ set('#advance',i===15&&j===3?'导出指南 ↓':j===3?i===7?'进入风格卷 →':'进入下一课 →':'继续 →')
+ set('#export',i===15?'导出美术指南 ↓':i===7?'导出配色方案 ↓':'导出本课讨论稿 ↓')
+ $('#paletteOut').hidden=i%8!==7
+ for(let b of ['gray','mini']){press('#'+b,false);$('#stage').classList.remove(b)}
+ $('.body').classList.remove('gray')
+ $('#special').hidden=![0,1,13].includes(i);set('#special',i===0?'验色':i===1?'同档黄蓝':'三帧');press('#special',false)
+ controls();pair();demo();storeData();window.scrollTo(0,0)
+ if($('aside').offsetWidth&&$('.unit.on').getBoundingClientRect().bottom>innerHeight)$('aside').scrollTop=$('.item.on').offsetTop-80
+}
+$('nav').onclick=e=>{let b=e.target.closest('[data-page]');if(b)navigate(+b.dataset.page,+(b.dataset.step||0))}
+$('#style').onclick=()=>navigate(...db.last[1]);$('#color').onclick=()=>navigate(...db.last[0])
+$('#open').onclick=()=>{document.body.classList.add('drawer');$('.unit.on').scrollIntoView({block:'nearest'})}
+$('#mask').onclick=$('#close').onclick=closeNav;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()})
+$('#notes').oninput=e=>{cur().notes[j]=e.target.value;storeData()}
+$('#prev').onclick=()=>navigate(i-(j===0), (j+3)%4)
+$('#next').onclick=$('#advance').onclick=()=>{if(i===15&&j===3)report();else navigate(i+(j===3),(j+1)%4)}
+function paint(){
+ const a=cur().a;$('#stage').innerHTML=study(i,a,tri)
+ if(i%8!==7)$('#chips').innerHTML=(i>=8||i===0&&!show)?'':'<div class="swatches">'+colors(i,a).map((c,p)=>'<div><b>'+sw[i][p]+'</b><span style="background:'+c+'"></span>'+c+'</div>').join('')+'</div>'
+}
+function changePalette(P){cur().a.splice(-5,5,...P);controls();storeData()}
+function controls(){
+ const a=cur().a;
+ $('#controls').innerHTML=spec[i].map((s,n)=>'<label>'+s.name+(s.labels?'<select data-id="'+n+'">'+s.labels.map((v,k)=>'<option value="'+k+'" '+(a[n]===k?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<span class="ranger"><input data-id="'+n+'" type="range" min="'+s.min+'" max="'+s.max+'" value="'+a[n]+'"><output>'+a[n]+'</output></span>')+'</label>').join('')
+ $('#extras').innerHTML='';$('#chips').innerHTML=''
+ if(i%8===7){
+ $('#chips').innerHTML='<div class="palette">'+colors(i,a).map((c,n)=>'<div>'+names[n]+'<input aria-label="'+names[n]+'" data-n="'+n+'" type="color" value="'+c+'"><input aria-label="'+names[n]+'色值" data-n="'+n+'" type="text" maxlength="7" pattern="#[a-fA-F0-9]{6}" value="'+c+'"></div>').join('')+'</div>'
+ $('#extras').innerHTML=['海雾','余烬','砂金'].map((v,n)=>'<button class="tiny" data-preset="'+n+'">'+v+'</button>').join('')+'<button id="paletteIn" class="tiny">导入五色</button>'+(i===15?'<button id="carry" class="tiny">用色彩卷当前五色</button>':'')
+ $('#paletteIn').onclick=()=>$('#palFile').click()
+ if(i===15)$('#carry').onclick=()=>changePalette(colors(7,db.data[7].a))
+ }else if(i===13){$('#extras').innerHTML='<button id="play">播放 1 秒</button><small>时间条的金色区间为挥击阶段</small>';$('#play').onclick=play}
+ paint()
+}
+$('#extras').addEventListener('click',e=>{const n=e.target.dataset.preset;if(n!==undefined)changePalette(presets[+n])})
+$('#controls').oninput=e=>{
+ const t=e.target,n=+t.dataset.id;if(!Number.isInteger(n))return
+ stop();cur().a[n]=+t.value;
+ if(t.type==='range'){t.nextElementSibling.value=t.value;if(i===13){tri=false;press('#special',false)}}
+ paint();storeData()
+}
+$('#chips').oninput=e=>{
+ const t=e.target,c=t.value.toUpperCase();if(!validHex(c))return
+ cur().a[spec[i].length+(+t.dataset.n)]=c;
+ t.parentElement.querySelector(t.type==='text'?'input[type=color]':'input[type=text]').value=c
+ paint();storeData()
+}
+$('#chips').onfocusout=e=>{const t=e.target;if(t.type==='text'&&!validHex(t.value)){t.value=colors(i,cur().a)[t.dataset.n];msg('请输入 # 和六位十六进制数，已沿用原色。')}}
+function play(){
+ if(playing){stop();storeData();return}
+ set('#play','暂停');tri=false;press('#special',false)
+ let start=performance.now(),t=$('#controls input')
+ function frame(now){const n=Math.max(0,Math.min(100,Math.round((now-start)/10)));t.value=t.nextElementSibling.value=cur().a[1]=n;paint();if(n<100)playing=requestAnimationFrame(frame);else{stop();storeData()}}
+ playing=requestAnimationFrame(frame)
+}
+for(const b of ['gray','mini'])$('#'+b).onclick=()=>{const z=$('#stage').classList.toggle(b);press('#'+b,z);if(b==='gray')$('.body').classList.toggle('gray',z)}
+$('#special').onclick=()=>{stop();if(i===0)press('#special',show=!show);if(i===1){cur().a=[60,100,50];controls();storeData()}if(i===13)press('#special',tri=!tri);paint()}
+$('#reset').onclick=()=>{stop();cur().a=init(i);tri=show=false;press('#special',false);controls();storeData()}
+function pair(){
+ const s=cur().saved
+ $('.pair').innerHTML=s.map((a,n)=>'<div class="slot">'+(a?study(i,a):'<p>还没存图</p>')+'<button data-save="'+n+'">'+(a?'更新':'存为')+'甲乙'[n]+'</button>'+(a?'<button data-use="'+n+'">调回'+'甲乙'[n]+'</button>':'')+'</div>').join('')
+ set('#feedback',s.every(Boolean)?JSON.stringify(s[0])===JSON.stringify(s[1])?'两版参数相同。试着只改一项再存。':'导出会使用甲乙存图和四节笔记。':'先存甲，改一个条件，再存乙。未存的栏位会在稿中注明。')
+}
+$('.pair').onclick=e=>{
+ const {save,use}=e.target.dataset;if(save===undefined&&use===undefined)return
+ stop()
+ if(save!==undefined){cur().saved[+save]=cur().a.slice();pair();msg(i===13?'已存当前时间点的单帧。':'已保存方案'+'甲乙'[+save])}
+ else{cur().a=cur().saved[+use].slice();tri=false;press('#special',false);show=false;controls()}
+ storeData()
+}
+
+
+function download(filename,data,type='application/json'){
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));link.download=filename;
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+function report(){
+ stop();const t=cur(),head=name(i),type=i===15?'美术指南':i===7?'配色方案':'讨论稿'
+ function card(label,a){
+ const list=spec[i].map((s,n)=>s.name+' '+(s.labels?s.labels[a[n]]:a[n]))
+ const chips=i<8||i===15?colors(i,a).map((c,q)=>'<span><i style="background:'+c+'"></i>'+(sw[i]||names)[q]+' '+c+'</span>').join(''):''
+ return '<section><h3>'+label+'</h3>'+study(i,a)+'<small>'+list.join('　·　')+'</small><div>'+chips+'</div></section>'
+ }
+ const saved=t.saved.map((a,n)=>a?card('方案'+'甲乙'[n],a):'').join('')
+ let page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+head+'</title><style>body{color:#223c37;background:#fcf9f1;max-width:1050px;margin:auto;padding:3%;font:16px/1.7 sans-serif}h1{font-size:26px}h3{color:#893820;margin-bottom:6px}article{display:flex;gap:18px}section{flex:1;min-width:0}svg{display:block;width:100%}p{white-space:pre-wrap;overflow-wrap:anywhere}span{font-size:12px;display:inline-block;margin-right:7px}i{display:inline-block;width:19px;height:14px;vertical-align:middle;margin-right:3px}small{color:#625c51}main{border-top:1px solid #bdb7ad;margin-top:16px;break-inside:avoid}@media(max-width:660px){article{display:block}}@media print{body{font-size:11pt;padding:0}h3,p{margin:4px 0}article{display:flex}svg{max-height:58mm}}</style><body><small>遗物志　／　雾港美术课　／　'+type+'</small><h1>'+head+'</h1>'+lessons[i][2]
+ page+='<article>'+saved+(t.saved.every(Boolean)?'':card('当前草稿（尚未存齐甲乙）',t.a))+'</article>'
+ page+=lessons[i][3].map((s,n)=>'<main><h3>'+pad(n+1)+'　'+s[0]+'</h3><small>'+s[4]+'</small><p>'+esc(t.notes[n]||'（待补）')+'</p></main>').join('')+'</body></html>'
+ download('遗物志-'+head+'-'+type+'.html',page,'text/html')
+}
+$('#export').onclick=report
+$('#backup').onclick=()=>download('雾港美术课-学习档.json',JSON.stringify(db))
+$('#paletteOut').onclick=()=>download('雾港-'+vol[i>>3]+'-五色.json',JSON.stringify({names,colors:colors(i,cur().a)},null,2))
+$('#load').onclick=()=>$('#file').click()
+for(const id of ['file','palFile'])$('#'+id).onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return
+ try{
+ const data=JSON.parse(await f.text())
+ if(id==='file'){
+ if(!valid(data))throw Error()
+ if(!confirm('恢复会覆盖这个浏览器内的两卷笔记、参数和存图。确认恢复吗？'))return
+ db=data;navigate(...db.at);msg('已恢复两卷学习档')
+ }else{
+ if(!arr(data.colors,5)||!data.colors.every(validHex)||i%8!==7)throw Error()
+ changePalette(data.colors);msg('已载入五色方案')
+ }
+ }catch{msg(id==='file'?'请选择本课程导出的学习档 JSON。':'请选择导出的五色 JSON。')}
+}
+
+const examples=[
+[[0,0,0],[0,0,1],'看右灯。第一版的灯芯挨着浅墙，第二版插入深框。我要做能从雾里认出的航标，会选后者。若是让远处的灯融进晨光，我会留下第一版。'],
+[[25,82,53],[25,31,53],'色相和 L 都锁定，橙色从像鲜果变得像旧皮。要做一枚旧铜章，我从第二版起笔，再在最常被摸到的凸边留一点鲜橙。两版的明亮感仍有可能不同。'],
+[[69,29,18,85],[69,29,18,31],'我先改窗户。第一版里一排亮窗几乎把视线牵成横线。压暗以后，提灯在那一排暗窗前会比较突出。若任务是找到仍有人居住的屋子，我会恢复一扇亮窗。'],
+[[220,-41,77,63],[220,164,77,63],'同一件蓝斗篷。第一版的青边像海雾染出来的，第二版的橙边让我相信他带着另一种力量。我会把任务灯留成橙色，缩减同色衣边，避免把人物读成一整块信号。'],
+[[2,92,2],[0,92,0],'庆典服靠红色面积和一串亮点吸引人。夜巡时我保留兜帽的红，把下摆留给暗绿。缩小后若依然先看红帽，就再试一次只降鲜艳度。'],
+[[0,0,0,1],[0,1,1,1],'我用同一块红色釉样对照天光和蓝夜。去看高光周围的中间色，它还留着红。若整件道具一进蓝夜就被看成蓝釉，我会先给中间色留更大的面积。'],
+[[170,1,0],[170,1,1],'我故意保留相近的青色，第二版只换符号。即使分不清青绿，横杠仍然能把封锁那一帧挑出来。若是正式版，我还会收暗窗光，给横杠留出干净背景。'],
+[[2,...presets[0]],[1,'#63788B','#345A60','#7F3D30','#BC985E','#FF775F'],'接应夜保留一片亮天和向右的金箭头。禁航夜压暗天色，把金箭头换成朱红横杠。建筑、衣料和边饰都没有换。再遮住两边的文字，看看谁能猜出哪一晚可以靠岸。'],
+[[0,0,1],[2,0,1],'第一版我会拿去讲一场安静的告别。第二版里月轮、山、衣摆都被深线切开，适合把这件事讲成一幅神殿壁画。代价是天上的线也会和人物争视线。'],
+[[95,1,2,75],[110,1,0,140],'近看保留衣摆和扣件，远看删去细边、放大灯。两版保留斜切顶，让人换了镜头还能认出他。若灯挤到肩膀上，就要先把悬臂伸出去。'],
+[[2,2,1],[3,2,0],'我会把第二版用作小图标。主轮廓够稳，内线少，灯芯有空间。第一版的排线适合放进可放大查看的工坊图鉴。下一轮可以把排线单独开关，检验它值不值得留。'],
+[[3,1,0,1],[3,1,1,1],'我把徽记都藏了。第二版钥匙的外形和接头都变了，它像从城外带来的东西。若这把钥匙揭露叛徒，我会给它恢复本地印记，让玩家后来才发现工艺对不上。'],
+[[0,2,2,0],[0,2,2,1],'我只把预警线放到特效前面。看圆弧左上方，缺口是要留给玩家的出口。即使线条重新连贯，粒子仍可能堵住这个口子。下一步会把爆发中心往右移。'],
+[[0,39,1],[1,39,1],'我让两名守卫都停在第 390 毫秒。沉击还在蓄力，快斩已经命中。要做一只让新手第一次就有机会躲开的怪物，我会先试沉击，再看玩家有没有认出预备姿势。'],
+[[1,84,0,0],[1,84,0,3],'技能本身留在原处，选中靠四角，冷却靠遮面和倒数。试着遮住右侧按钮，看看图标能否独立说明状态。若数字压着灯芯看不清，我会在数字下方另铺一小块暗底。'],
+[[2,2,2,2,2,0,...presets[1]],[2,2,2,0,1,1,...presets[1]],'这款游戏让玩家在雨夜带人撤离。我留住尖顶和彩窗深边，让城和人物像同一则传说。战斗区撤掉地砖亮线，预警压在火星前。允许出口打断装饰边框。验收时让第一次玩的朋友指出入口和安全方向。']
+];
+function demo(){
+ const [a,b,why]=examples[i]
+ $('#demo').innerHTML='<summary>看老师的两版取舍</summary><div class="samples">'+[a,b].map((v,n)=>'<div>'+study(i,v)+'<button class="tiny" data-sample="'+n+'">试用示范'+(n+1)+'</button></div>').join('')+'</div><p>'+why+'</p><small>试用会替换当前调节值。想保留原稿，请先存入甲或乙。存图和笔记会保留。</small>'
+ $('#demo').open=false
+}
+$('#demo').onclick=e=>{const n=e.target.dataset.sample;if(n===undefined)return;stop();tri=show=false;press('#special',false);cur().a=examples[i][+n].slice();controls();storeData();$('#stage').scrollIntoView({block:'nearest'});msg('已调入示范 '+(+n+1))}
+
+
+const startHash=location.hash.match(/^#(color|style)-([1-8])$/)
+if(startHash)navigate((startHash[1]==='style'?8:0)+Number(startHash[2])-1)
+else if(location.hash==='#style'||location.hash==='#color')navigate(...db.last[location.hash==='#style'?1:0])
+else navigate(...db.at)
+</script></body></html>

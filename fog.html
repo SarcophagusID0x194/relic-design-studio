@@ -1,0 +1,427 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>遗物志 · 雾港美术课</title><style>
+:root{--ink:#243731;--d:#172c29;--paper:#f7f3e9;--rule:#d9cdb8;--red:#913e27;--dim:#676454;--serif:"Songti SC",STSong,SimSun,serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}button,textarea,select,input{font:inherit;color:inherit}button,select,summary,input[type=range],input[type=color]{cursor:pointer;touch-action:manipulation}button,select{background:#fffcf5;border:1px solid #c9bda8;font-size:14px;line-height:1.55;padding:8px 12px;border-radius:5px}button:hover{border-color:#a75831}button:focus-visible,summary:focus-visible{outline:3px solid #cb743b}button:disabled{opacity:.45;cursor:default}.strong,button[aria-pressed=true]{background:#24463e;color:#fef5de;border-color:#24463e}button.tiny{padding:4px 10px}aside{background:var(--d);color:#faf1dc;width:258px;position:fixed;inset:0 auto 0 0;padding:22px 14px;overflow:auto;z-index:4}main{margin-left:258px}h1,h2,h3,.brand{font-family:var(--serif);line-height:1.42;margin:0}h1{font-size:clamp(24px,2.35vw,37px);margin:5px 0}h2{font-size:21px;margin-bottom:7px}.brand{font-size:24px;letter-spacing:.1em;display:flex;align-items:center;gap:11px;padding-left:7px}.brand svg{width:36px}.brand small{font-family:inherit;letter-spacing:.25em;font-size:13px;color:#edcb93;display:block}.row,header,.split{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.split,header{justify-content:space-between}.switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:22px 0 14px}.switch button{color:#dfd6c2;background:transparent;border-color:#a0997959;padding:9px 2px}.switch button[aria-pressed=true]{color:#243732;background:#f0d3a0}aside p{color:#b7c5b7;font-size:13px;margin:12px 6px}.item,.unit{display:flex;width:100%;background:none;color:inherit;border:0;text-align:left;align-items:center;gap:10px;padding:11px 6px;font-size:15px}.item:hover,.unit:hover{background:#ffffff0e}.item.on{background:#355149;box-shadow:inset 3px 0 #ebbc77;color:#fff5d8}.item i,.unit i{color:#d4b982;font:italic 15px Georgia;padding:0 4px}.unit{font-size:13px;color:#c1cfc2;padding:7px 6px 7px 30px;gap:6px}.unit.on{color:#fbd495}.unit.on:before{content:'◆';font-size:9px}.unit:not(.on):before{content:'·';width:9px}aside hr{border:0;border-top:1px solid #ffffff29;margin:18px 0}aside .row button{background:none;color:#eee6cf;font-size:13px;padding:7px 10px;border-color:#b7b19270}
+header{border-bottom:1px solid var(--rule);background:#eee9db;padding:10px 3vw;font-size:14px}#open,#mask,#close{display:none}#where{color:#75553c}#progress{font-size:13px;color:#716654}.body{max-width:1470px;margin:auto;padding:22px 3vw 62px}.tag{font-size:13px;color:var(--red);letter-spacing:.1em}p{margin:5px 0 14px}.intro{color:var(--dim);margin:4px 0 20px}.workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(325px,1fr);align-items:start;gap:clamp(20px,2.6vw,44px)}.workspace>*{min-width:0}.visual{border:1px solid var(--rule);border-radius:8px;background:#eee8da;overflow:hidden}svg{display:block;width:100%}#stage{background:#1b302f;aspect-ratio:720/444;display:grid;align-items:center;justify-items:center;position:relative}#stage.mini>svg{width:150px}#stage.gray>svg,.gray .pair svg{filter:grayscale(1)}.tools{padding:10px;gap:6px;border-bottom:1px solid var(--rule)}.tools button{font-size:13px;padding:6px 9px}.tools #reset{margin-left:auto}#controls{padding:9px 14px}#controls label{display:grid;grid-template-columns:6em 1fr;align-items:center;gap:9px;font-size:14px;padding:5px 0}#controls select{width:100%;min-width:0;padding:6px}.ranger{display:grid;grid-template-columns:1fr 4em;gap:8px;align-items:center}input[type=range]{min-width:0;width:100%;accent-color:#93452d;margin:0}output{color:var(--red);text-align:right;font-variant-numeric:tabular-nums}.swatches{display:flex;gap:4px;padding:0 11px 11px}.swatches div{flex:1;text-align:center;font:12px/1.7 monospace;min-width:0}.swatches span{display:block;height:21px;border:1px solid #0002;border-radius:3px}.swatches b{font:12px/1.6 sans-serif}.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:9px 12px}.palette div{min-width:0;text-align:center;font-size:13px}.palette input{width:100%;display:block;border:1px solid var(--rule);padding:1px;background:#fffcf3;border-radius:3px}.palette input[type=color]{height:32px}.palette input[type=text]{text-align:center;padding:5px 0;font:12px monospace}.palette input:invalid{border-color:#bc483d}
+.teach{border-left:3px solid var(--red);padding:2px 0 1px 15px}.teach p{margin-bottom:3px}summary{color:var(--red);font-weight:600;padding:11px 0}details{border-top:1px solid var(--rule);margin:10px 0}details h3{font-size:17px;color:#834328}#question{display:block;font-weight:600;margin-top:20px;font-size:15px}textarea{width:100%;resize:vertical;padding:10px 12px;background:#fffdf7;border:1px solid #cbbfa8;border-radius:5px;font-size:15px;margin-top:8px;line-height:1.6}small,.note{font-size:13px;color:var(--dim)}.compare{margin-top:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.slot{border:1px dashed #baac92;padding:7px;text-align:center;background:#f0ebdf;border-radius:5px;min-width:0}.slot p{margin:4px;font-size:13px}.slot button{padding:5px 8px;margin:4px 2px 1px;font-size:13px}.slot svg{max-height:200px}.foot{border-top:1px solid var(--rule);padding-top:13px;margin-top:16px}#toast{position:fixed;z-index:10;bottom:14px;left:50%;transform:translateX(-50%);background:#183930;color:#fff7e3;padding:10px 16px;max-width:96vw;width:max-content;font-size:14px;border-radius:6px}#toast:empty,[hidden]{display:none!important}#extras{padding:0 12px 12px}#extras:empty{display:none}#review p{font-size:14px}
+@media(max-width:1120px){aside{width:230px}main{margin-left:230px}.workspace{grid-template-columns:minmax(0,1.25fr) minmax(305px,1fr);gap:18px}.body{padding:18px 2vw}.item{font-size:14px}.palette input[type=text]{font-size:11px}.swatches div{font-size:10px}}
+@media(max-width:950px){aside{width:min(308px,90vw);display:none}body.drawer aside,#open,#close{display:block}#close{position:absolute;right:16px;top:19px;background:transparent;color:#eee}body.drawer #mask{display:block;position:fixed;inset:0;background:#091815a6;z-index:3}main{margin-left:0}.body{padding-inline:3vw}#progress{display:none}.unit{padding-block:11px}}
+@media(max-width:754px){.workspace{grid-template-columns:1fr}.body{padding:15px 4vw 45px}#where{font-size:13px}header{padding:8px 3vw;gap:5px;flex-wrap:nowrap}header button{padding:7px 9px}.intro{font-size:15px;margin-bottom:12px}#controls label{padding:4px 0}.tools button{padding:6px 8px}.tools{padding:7px;gap:5px}#controls{padding:6px 10px}.palette{padding:7px;gap:3px}.swatches{padding:2px 7px 9px}#stage.mini>svg{width:108px}.teach{margin-top:2px}#prev,#next{font-size:0}#prev:before,#next:before{font-size:18px}#prev:before{content:'←'}#next:before{content:'→'}#stage{min-height:164px}}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center;margin:5px auto 12px}.samples svg{margin-bottom:5px;border-radius:3px}.gray .samples svg{filter:grayscale(1)}#demo small{display:block}.tag{line-height:1.5}@media(max-width:480px){.tag{font-size:12px;letter-spacing:0}.item{font-size:15px}.palette input[type=text]{font-size:10.5px}#controls label{grid-template-columns:6em minmax(0,1fr)}.ranger{grid-template-columns:minmax(0,1fr) 3em}}</style></head>
+<body><div id="mask"></div><aside><div class="brand"><svg viewBox="0 0 40 54"><path fill="none" stroke="#e6c28a" stroke-width="2" d="M20 2L38 16V39L20 52L2 39V16ZM2 16H38M2 39H38M20 2V12"/><path d="M20 19L27 29L20 37L13 29Z" fill="#f7ca7b"/></svg><div>遗物志<small>雾港美术课</small></div></div><button id="close" aria-label="收起目录">×</button>
+<a href="index.html" style="display:inline-block;margin:16px 6px 0;color:#edcb93;font-size:14px">← 课程首页</a><div class="switch" style="margin-top:10px"><button id="color">卷一　色彩</button><button id="style">卷二　游戏风格</button></div><p id="volume"></p><nav></nav><hr><div class="row"><button id="backup">保存学习档</button><button id="load">恢复学习档</button></div><p id="status"></p><input type="file" id="file" accept=".json" hidden></aside>
+<main><header><button id="open">☰ 目录</button><div id="where"></div><div class="row"><span id="progress"></span><button id="prev" aria-label="上一节">← 上一节</button><button id="next" class="strong" aria-label="下一节">下一节 →</button></div></header>
+<div class="body"><div class="tag" id="tag"></div><h1></h1><p class="intro"></p>
+<div class="workspace"><div><div class="visual"><div id="stage"></div><div class="row tools"><button id="gray" aria-pressed="false">灰度</button><button id="mini" aria-pressed="false">缩小</button><button id="special"></button><button id="reset">还原</button></div><div id="controls"></div><div id="chips"></div><div id="extras" class="row"></div></div><div class="compare"><div class="split"><b>甲乙对照</b><small>存图保留本课参数</small></div><div class="pair"></div><div class="row"><button id="export" class="strong">导出本课讨论稿 ↓</button><button id="paletteOut" hidden>导出五色</button></div><small id="feedback"></small></div></div>
+<div><div class="teach"><h2>动手试一试</h2><p id="task"></p></div><label id="question" for="notes"></label><textarea rows="3" id="notes" placeholder="先写第一眼的判断，试完再补证据。"></textarea>
+<details id="explain"><summary>展开讲解与反例</summary><p id="lesson"></p><h3>换个条件再想</h3><p id="limit"></p></details>
+<details id="demo"></details><details id="review"><summary>和装备课一起看</summary><p></p></details>
+<div class="foot split"><small id="count"></small><button class="strong" id="advance">继续 →</button></div>
+</div></div></div></main><div role="status" id="toast"></div><input id="palFile" type="file" hidden accept=".json">
+<script>
+const lessons=[["眼睛看的是关系","港口的两盏灯","先从一件容易看错的事开始。两盏灯都要送上船，你会挑哪一盏照明？",[["两盏灯，哪一盏更亮？","先看两侧灯芯，凭直觉选一边。再把「周围」切到「同底」，别动灯芯。","两块灯芯用的是同一个颜色。邻近的大片暗色让中间那块更显眼，换成浅底，亮的感觉就可能减弱。美术里说的同时对比，可以从这种邻接关系开始理解。","如果你两次都觉得一样亮，也很有用。把灯芯调暗，试试哪一档差异最明显。主观感受无需和示范一致。","先选哪盏？换底之后你的判断变了吗？"],["同一块灰，为什么像两种颜色？","把周围切到「冷暖」，灯芯换成「灰」。盯着灯芯内部，再换同底。","与蓝色相邻的灰可能略带暖意，与橙色相邻的灰则可能显冷。眼睛会借周围的颜色解释中间的颜色。画面里一块「很蓝的阴影」取出来也许只是偏冷的灰。","拿白纸遮住周围再看。若仍分不出来，试着把灯框去掉。边框能改变两块色的邻接关系。","两块灰里，哪一块更接近你想要的烛光？"],["给亮处找一个邻居","保持灯芯不变。在「深浅」下切换深框、亮框和无框，观察灯芯的边界。","当浅底快把亮芯吞掉时，一圈深边能重新划开界线。把亮处继续提亮也可能有效，但会牺牲灯内层次。设计一个焦点时，把目标和直接挨着它的那圈颜色一起选。","粗边会把小物件压得像图标。想画雾里的远灯，边缘自然消失一点反而合理。","如果灯芯已经接近白色，还能改哪里？"],["交一对不换灯芯的方案","甲要让灯和墙几乎融在一起，乙要让它很容易被发现。两版使用同一档灯芯，存入甲乙。","比较时说清你观察的是左灯还是右灯。若切换到同底、同框后差异消失，说明你靠环境完成了任务。","设计按钮、技能提示和装备宝石时都能用这条思路。最后仍须在实际画面中检查，色卡旁没有那些杂物。","指定一盏灯，写下保留项、改动项和一处可能失效的背景。"]]],["色相、饱和度与明度","调色器的三根轴","拿一枚引航纹章来练手。你需要能把「脏一点、亮一点」翻译成可以重做的动作。",[["转一圈，你究竟换了什么？","固定后两项，只转动色相。先找到你认为像铜、像海水、像紫花的三个位置。","色相描述偏向哪一类颜色。这里用 HSL 调色器，色相 H 绕圆一周，0° 和 360° 都回到红。色轮只表示相邻和相对的方向，图上相隔同样的角度，人的感觉未必等距。","把饱和度降到零再转。调色器还记得方向，画面却只剩灰。","哪两个角度最容易被你叫成同一个颜色？"],["鲜艳与明亮能分开吗？","选好红色，把亮度放在中间，只降低饱和度。再把饱和度拉满，只提高亮度。","HSL 的 S 控制相对鲜灰。降低 S 让颜色趋向同档灰，提高 L 会逐渐走向白。浅粉和灰红都可能显得温柔，放到暗底上的跳出程度却不同。","在纯白或纯黑处，调 H 和 S 几乎不会有可见变化。先回中间找色，再把它送到需要的深浅。","你想让一件旧披风褪色，会先动哪根轴？为什么？"],["为什么两个 50 也不一样亮？","点「同档黄蓝」。两个样本的 S 和 L 相同。先猜灰度后哪块更浅，再按灰度验证。","HSL 的 L 来自 RGB 三个通道中最大值与最小值的平均。黄和蓝都能取 50%，但视觉上的明亮程度不同。灰度按钮是浏览器的去色预览，只适合比较画面关系。","写给画师的要求可以是「去色后印记仍比外框亮一档」。只给两个相同的 L 数字并不能保证它们看起来一样亮。","两个样本去色后，哪一块还能从底上跳出来？"],["交一枚两用纹章","甲做庆典纹章，乙做夜航纹章。尽量保持色相接近，只用另外两根轴区分。","记录色带下面的十六进制色值，例如 #D69B55。它是可复用的数字配方。要重现观看效果，还要记下用在何处、面积和背景。","如果夜航版因为太暗而丢了边缘，就给它保留一小块高亮，再降低其他部分的鲜艳度。","写下你选的两个颜色值，说明它们分别该用在哪里。"]]],["先搭明暗，再上色","雾港的三层空间","把夜港压成天、建筑、行人几个大块。先让人找得到路，再考虑哪种蓝更迷人。",[["剪影为什么会断？","切到灰度和缩小。把「城墙」调到接近行人的深浅，找出斗篷最先消失的那一段。","明度是我们感到的相对深浅。辨认形状依赖边界两侧的差。角色全身平均很亮，脚与地面仍可能同样暗。查局部相邻的两块比看整图平均值更直接。","不需要每条边都清晰。引路人只露亮灯和兜帽也可能足够，先决定观众必须看懂哪一处。","哪条边最先丢？它对认人重要吗？"],["把空间分成三层","保持灰度，先排出天空亮、城墙居中、行人暗。然后反过来，让人亮过墙。","把天空、城墙、角色先当成三张剪纸。大块分开后，视线更容易把它们读成前后层次。远处低对比常能提示空气感，逆光、夜雾和局部照明都能改变这个次序。","若三层平均间隔显得生硬，让次要的两层接近，把最大反差留给目标。","你为哪两层留了最大的明暗差？为什么？"],["一座港口需要几盏亮灯？","升高「窗光」，观察你注意到引路灯之前，视线会不会先在城墙停留。","一串亮点容易合成一条新的形。窗户一齐亮，整座城就成了竞争者。希望画面安静时，压低同类灯光的反差比把主灯推成纯白更好控制。","改成「灾后第一次全城复灯」的委托，原先的干扰就可以变成主角。","如果要讲全城复苏，你会牺牲谁的优先级？"],["交一幅有去处的夜景","甲让观众先看行人，乙让观众先看城。调完灰度再恢复彩色。","在缩略图里写出仍看得清的三块东西。值域指你分配给一组物体的明暗范围。压缩远处值域，可以给近处的动作留空间。","站在画面前一分钟与路过一秒钟是不同测试。请别人短看一眼再描述，比你反复盯着更有用。","写下两版预期的第一落点，以及恢复色彩后有无变化。"]]],["配色关系与冷暖","为一个角色选第二种颜色","从一块你真想用的主色出发，寻找搭档。每个颜色都要说清楚在画面里做什么。",[["从一块主色长出一组颜色","转动主色，先让「色相偏移」为 0。看一组同色系能否分出兜帽、披风和灯。","同一色相可以分成深底、中间面、亮边。先定一块面积最大的颜色，再靠明暗与鲜灰分工。颜色数量很少也可以有丰富层次。","若所有物件像同一种塑料，先检查硬边、反光和纹理是否都一样，再决定要不要多加色相。","只用一种色相，靠什么让三个部件分开？"],["邻近色和互补色","把「色相偏移」从 30° 推到 180°，比较色轮上两根线，再看灯与披风的关系。","邻近色在这张色轮上挨得近，容易形成一片共同的气氛。相差 180° 的色相在这套模型里互补，常能形成明确分离。它们还需要不同的面积或明暗来安排主次。","互补色若等亮、同样鲜艳又紧密交错，边缘可能显得跳动。把一边压灰，观察轮廓是否安静下来。","哪一档能把灯分出来，又不让整件衣服争光？"],["冷暖是一段关系","把主色调到 220° 左右。把「色相偏移」调到 −40°，再试 +40°。观察辅色怎样从青变紫。比较你对同一块蓝的感受。","常说橙暖蓝冷，是一个方便的起点。具体作品中，人还会比较同一色系谁更偏黄、谁更偏蓝。说「比旁边的石墙暖一点」通常比单说「暖」更可执行。","同样的火光可以是归途的安慰，也可以是追兵的信号。颜色和情绪之间还有情境这一层。","把「更冷」改写成相对哪一块、往哪个方向改。"],["交一对同源配色","固定主色。甲靠邻近色表现同行，乙靠较大的色相偏移强调陌生信号。","给颜色命名时带上职务，例如夜海底色、湿布中间面、引路灯。这样换另一套颜色时还能保留观看顺序。","若两图一变灰就完全相同，想清楚这次分离是否只靠色相。关键玩法信息值得再配形状。","写下色相偏移、辅色的职责，以及必须保留的明暗关系。"]]],["面积、纯度与焦点","谁有资格最鲜艳","回到红、绿、金三色的老问题。把颜色看成有使用权限的资源。",[["一枚亮扣能压过整片披风吗？","先只改变红色在衣服上的覆盖范围。记录你第一次忽略灯的档位。","面积大更容易构成整体印象。面积小却拥有局部最强对比，也可能首先被看到。先区分主导气氛的颜色与第一眼的落点。","同一小点出现在脸附近和地面角落，作用会不同。面积没有固定的万能比例。","主导气氛的颜色和第一眼的颜色分别是什么？"],["把最鲜的颜色留给谁？","保持红色面积，单独降低衣料鲜艳度。再反向试一次，保留鲜衣，把金饰收少。","鲜艳度的稀缺会强化一个目标。金饰若在每个关节同样闪亮，眼睛容易反复跳转。先选一个应该独占注意力的部位，再让其他位置退一步。","仪仗队要形成远处整齐的色带时，重复的高亮可能正是目标。","你优先减少面积、数量还是鲜艳度？"],["为什么鲜艳也能显得讲究？","把衣料重新调鲜。只调整金边密度，比较在接缝收口与每处都贴金的区别。","颜色能帮助交代结构。沿衣摆、扣件、受力边出现的装饰，给人一条能解释其位置的规则。昂贵感、喜好和对任务的帮助仍须分开描述。","有意的华丽允许高密度。检验方式是删掉一排，看它是否承担了队伍标记或引导方向。","选一个金色位置，说明它为什么值得保留。"],["交作业 · 同一套制服","甲为节庆巡游，乙负责宵禁夜巡。保留三种色相，改变分量和鲜灰。","用缩略图检查第一眼，再看全图的金边是否沿着结构。最后写出一个能实际执行的限制，例如只有灯芯和胸扣内侧可以用最亮金色。","这组颜色带有你自己的文化联想。让别人先说场景，再问是否喜欢，分开记录答案。","两套衣服共用哪条规则？哪一条为任务破例？"]]],["光源、材料与环境色","一块布的三次变色","一件衣服从清晨走进火炉旁，怎样既像同一件东西，又像真的换了环境？",[["找一块不容易变的参照","保持染料不动，在中性天光、蓝夜和炉火间切换。比较亮边、衣料和底部的原色样。","把材料在约定中性照明下的色当作固有色。光源与周围反射会改变画面颜色。下方的色样保留输入值，让你能分清改的是物体，还是它接受的光。","这里用分区混色演示偏色，没有模拟真实光谱和曝光。不要从图中反求真实染料配方。","哪块表面让你最容易意识到灯光变了？"],["阴影为什么还有颜色？","固定主光，改变暗部接受的反光。只盯背光侧的褶皱。","阴影表示某个光源被遮挡。它仍可能见到天空、地面或旁边的火。先问暗面能看见什么，再选择偏色。把暗面统一涂黑会删去环境线索。","暖光与冷影是一种常见组合。若房间四周都是红布，暗部也可能偏暖。","描述一处暗面及你设想的反光来源。"],["高光在讲材料还是讲颜色？","看右侧材料样本，先切布、釉面和金属，再换光源。看亮带的宽窄、边缘和落点。","粗糙表面的亮部常分布得更宽，光滑表面容易留下清晰的反射形状。金属还会反映周围环境。这里故意夸大亮带差别，帮助你先认出处理方法。","釉面也能很亮。只凭一条高光很难定材质，还要看折痕、厚度和连接。","除了亮度，哪一处能区分布料与硬表面？"],["交一对换光测试","甲选中性光，乙换一个环境。保留同一染料和材料，用反光找回必要的轮廓。","若在两版里都能认出同一件衣服，但立刻感觉场所改变，说明保留和变化各有分工。记录哪个识别点对换光最敏感。","换光后关键信号若融入背景，可以在它外侧留深边，或改用独特形状，避免让整套衣服跟着变色。","哪些颜色要按材料固定？哪些可以随光走？"]]],["色彩脚本与玩法信号","灯光从邀请变成警报","把三个时刻排在一起。设计玩家从安心到危险、再到解除危险时看见的变化。",[["三帧也能讲一段故事","按顺序看抵港、封锁、放行。调整第二帧警报色，观察它和首尾两帧的距离。","色彩脚本是把关键时刻的颜色和明暗排在一起，提前计划情绪变化。先用很小的画面比较节奏，再决定每帧细节。","如果开场已经把最亮最鲜的颜色用尽，高潮可能只能靠突然沉暗来区别。","哪一帧变化最大？观众会预期接下来发生什么？"],["漂亮的灯和有用的灯","让城里普通窗户也使用警报色。缩小看哪一盏灯要求你停止前进。","装饰色负责世界气氛，信号色承担可学习的操作意义。指定哪些位置可以使用警报色，哪些只用暗一档的近似色，能减少误判。","敌方阵营即使以红色为制服，也可以把即将攻击的信息交给外圈、闪动时机或尖角。","你会禁止哪种装饰使用全强度的信号色？"],["只靠红绿会怎样？","去色，先关闭形状编码，再开启。比较三帧能否分清停止与放行。","同时利用符号和颜色表达同一操作，让玩家在色相不可靠时还有第二条路。这里用横杠表示停，用箭头表示行。关键提示也要有足够的尺寸和与背景的差异。","灰度只能帮你发现依赖颜色的地方，不能代替色觉差异测试、真实设备和玩家反馈。","去掉色相后，你最信赖的线索是哪一个？"],["交一份三帧脚本","甲制作可能误读的灯号，乙保留世界色调，只改一个最关键的提示。","遮住下方的文字，分别问新观众「现在该做什么」与「哪一帧最紧张」。两个问题的答案不同，下一轮修改的位置也不同。","静态三帧检验不了闪动频率、提示时长或动态遮挡。请列出一项应该进游戏再测的条件。","哪一个颜色承担玩法？哪一个颜色承担情绪？"]]],["毕业配色 · 雾港双夜","从空白到五色方案","委托是给同一座港口设计两夜。第一夜接应归人，第二夜禁止靠岸。你负责决定哪些变化可以交给颜色。",[["先写用途，再开色盘","在笔记里先写「玩家应先看见……，然后……」。从预设中选一个起点，再点色块修改颜色或输入色值。","五个位置分别代表天、城、衣料、边饰和信号。先选面积最大的天与城，再选人物的中间面，最后给边饰和信号分配最亮或最鲜的机会。","五色限制用于减少变量。实际画面还会从这些输入派生阴影和高光。","第一眼、第二眼和禁止抢眼的部分分别是谁？"],["给颜色规定使用范围","把边饰和信号暂时设为同色，看看你从哪里开始分不清它们。然后只改边饰。","一套可交接的配色包含色值和用途。比如「灯芯用亮金，织物只取暗金，窗户不许使用完整信号亮度」。这比单独发五个色块更能保持层级。","金色未必总比蓝色醒目。将相同配方放回不同的城墙背景，重新检查相邻反差。","写出一条必须、一条禁用和一个允许破例的场合。"],["把第一夜变成第二夜","存甲，调回甲作为起点。只改两个颜色和信号形状，存乙。用并排、灰度、小图各检查一次。","让观众认出同一座城需要稳定的关系，例如屋顶比天空暗，衣料与城墙保持一冷一暖。两夜的差别应优先落在与任务有关的位置。","若你只换天空就能讲好情绪，也要确认玩家是否知道此刻应该停船。","哪些信息只靠颜色？备用的形状是什么？"],["交付调色方案","补齐甲乙和本课四条笔记，下载讨论稿。里面包含两张场景、实际色值和你的使用规则。","自查三项。去色看清主要轮廓，缩小找到信号，两夜仍属于同一地点。挑最弱的一项写下下一轮只改的变量，再把图连同预测交给别人。","色值忠实记录输入。屏幕、周围照明和显示设置仍会改变感受。最后在你的主要设备上看一次。","哪一条检验没有通过？写出准备采取的动作和退回的条件。"]]],["把风格拆成决定","同一座城，三种画法","原课从文明和资源推导造型。这次固定故事，单独研究玩家在屏幕上会看到怎样的世界。",[["题材相同，风格可以差多远？","场景留在雾港，切换纸影、铜版、彩窗。先不要给它们打分，各挑一处最能说明差别的边。","题材回答画了什么，视觉风格描述反复采用哪些表现规则。这里的三种做法是练习预设。纸影用大片剪形，铜版借排线组织灰阶，彩窗让深色分隔条围住色面。","三个名字描述的是借用的视觉特征。示意图省略了真实手工材料、印刷和玻璃透光过程。","如果遮住颜色，你靠什么判断画法有变化？"],["换题材，哪些东西仍然像一家人？","固定画法，切换港口与荒漠。然后固定地点再换画法，比较两次变化。","轮廓、用色、边缘、材质简化和镜头可以分别观察。荒漠和港口若仍共享相同的切面和边线，你可能认出同一项目的两个地区。","同一个暗黑奇幻题材可以做成很多画法。仅凭骷髅、旧甲、阴天，尚不足以指导另一个画师。","哪些属于地点？哪些能跟着项目走？"],["把「史诗感」变成画师能执行的要求","切换人物尺度。保持门的尺寸不变，看它什么时候像一座纪念碑。","情绪词能确定方向，制作时还要把它落到可调的选择。比如让人只占门高的一小部分，保留大块安静天空，把最密的边留给入口。","如果关卡要求玩家看清手上的道具，过小的人会损害操作。可以在进场远景和战斗镜头之间分工。","挑一个你喜欢的形容词，改写成两条可检查的要求。"],["交一份风格拆解","同一地点、同一人物尺度，交两种画法。挑出重复的规则和付出的代价。","拆解参考时做三栏观察。先记可见特征，再写它可能解决的问题，最后写可以迁移到自己题材的规则。独创性来自你怎样组合和改变这些选择。","一张漂亮的宣传图可能没出现战斗、字幕与操作反馈。把尚未见过的部分标为待验证。","用不含题材名称的话，描述甲乙各自的风格。"]]],["形状、比例与抽象","把同一个人画得更远","他必须带灯、穿雨披、认得出是引路人。你决定哪些身体信息值得留下。",[["为什么大头不一定可爱？","先把头部放大，其他设置不动。再把圆顶改成尖顶，看感受是否相同。","头身关系会改变年龄、重量与亲近感的联想。大头同时给表情和标志更多像素。尖锐的负形、封闭的面孔和低照度可以把这种比例引向不安。","圆形也能表示沉重的铁球。形状语言要结合同一世界的对照角色和动作来判断。","哪一档更像值得跟随的向导？请说出两条线索。"],["让形状在三个位置说同一种话","切换圆、斜、尖。依次看帽顶、肩缘和灯罩。找出你第一眼没发现的那处呼应。","一套形状规则可以决定转折的角度和曲率。主形在大处建立家族感，小处只要呼应一次就够。保留不同部件各自承担的功能。","所有零件都变尖，可能让布料像铁。请给一处软材料留下圆弧作为例外。","哪一个部件最不适合严格遵循主形？"],["删到哪一步还认得出工作？","把细节降到最低，打开缩小。依次调灯的大小和头的大小，先预测哪项更有帮助。","抽象是选择保留什么。简化并不必然幼稚。若玩家靠灯与身体间的空隙认人，给这处空隙留位置比画清手指更有价值。","如果改成对话头像，职业识别可能让位给表情。相同的删减未必合适。","缩小后，哪一处特征仍能独立说明职业？"],["交两种使用距离","甲给近距离角色页，乙给战斗中的小人。要求保留同一种主形。","远版可以主动夸大重要物件、拉开轮廓，近版可以补缝线和材料。两版一起看，找出不能改的识别特征。","这只是平面缩放预演，俯视时会出现新的遮挡。列一张必须补测的镜头。","什么值得夸张，什么可以删？如何确认还是同一个人？"]]],["边线、分面与表面","一盏灯的四种制作预算","把灯放大。先设计它的边，再决定光影要分几层，最后才加纹理。",[["轮廓线到底属于谁？","把线宽从无切到粗，再试一次只强调外缘。看提手与灯芯哪一处先挤在一起。","外缘把物件从背景里分出来，内线把零件分开。给每条边同样的粗度容易让很小的接缝拥有和主形一样的权重。","图标尺寸很小时，均匀粗线可能正好保持简洁。请用缩小验证。","哪条边需要最重，哪条可以直接消失？"],["从一个面到连续渐变","先关纹理，依次尝试单色、两段、三段和柔和过渡。检查灯罩是否依然像硬材料。","分面指把受光关系概括成几块平面。变化的位置提示转折，变化的软硬会影响光滑或折叠的联想。层数少也可以交代表面朝向。","用渐变并不会自动获得真实材质。若正反两面都用同一个方向的亮带，体积反而容易出错。","你会给灯笼外壳和灯芯分配相同的明暗层数吗？"],["纹理是叙事还是干扰？","轮换无纹、排线与颗粒。分别在原尺寸、小图下看灯架。","大块明暗交代体积，细密纹理可以说明制作方式或磨损。规则排线会带出方向，零散颗粒更容易表现粗糙。缩小后它们也可能合成脏灰。","如果纹理本身就是项目的辨识点，可以扩大纹理尺度，减少重复数量。直接删光会失去媒介特征。","哪一种纹理在缩小后仍有方向？"],["交一张表面规范","甲做背包小图标，乙做剧情特写。共用外轮廓，改变内部的处理成本。","把规范写到另一位画师不用猜你喜欢什么的程度。例如「外缘深线，内部只留承重接头，灯罩最多三档明暗，正中不铺颗粒」。","光影、边线和纹理分别有成本。为需要量产的一百件小物指定一条优先删减原则。","当工期减半，你先放弃哪层，为什么？"]]],["从世界到整套物件","同一道缺口，三种尺度","回看装备课第 14、16 课。现在让一件随身物和一座大门接受同一套制造限制。",[["门、盾、钥匙属于同一座城吗？","保持结构，轮换环、焰、潮三种印记。再隐藏印记，重新判断。","把标志贴在每件物品上是最直接的关联。更深一层的关联来自相似的轮廓转折、连接方式、材料分配和留白。","一次性任务物件可能需要非常明显的图案。先问玩家是要欣赏工艺，还是立刻知道哪把钥匙开哪扇门。","盖住所有印记，还剩哪两条亲缘证据？"],["让资源限制变成形状","切换整铸和分片，沿门框找接头，再查盾的包边和钥匙的柄。","如果工坊只有短料，就会出现分段、绑点和重复的接缝。把它变成可见规律，能同时解释装备和场景。资源给出可能性，社会选择决定哪一种被保留。","富人可以进口大料。把例外限定为贵族或永久建筑，会让变化具有语境。","写出资源、工艺、可见痕迹三步推导。"],["故意放进去一件异乡物","开启「异乡钥匙」。先判断它是风格失误还是剧情伏笔，再调印记与工艺。","风格建立了预期，破例才会有意义。一把异乡钥匙若只换工艺但保留本地纹章，可以暗示外包、迁徙或伪造。","观众必须先见到足够多的本地物。没有常态，异乡特征就缺乏参照。","哪一项保留本地身份？哪一项暗示异乡来源？"],["交一条能迁移的规则","甲做本地套装，乙只让一件破例。尝试不用三件物品的名称写出共有规则。","拿这句话去指导第四件没出现的东西，例如酒杯。若仍能判断杯沿是否分段，规则就有了迁移能力。","写出破例的权限。把所有东西都设计成例外，观众很难再记住共同点。","请用一句话交代这座城的杯子长什么样，再解释原因。"]]],["镜头与战斗可读性","漂亮的原画进了战场","引路人要穿过一片敌阵，地上即将出现危险区域。玩家必须同时读到自己、出口和下一次攻击。",[["镜头先决定哪些细节值得画","只改镜头远近。先看整个人，再尝试同时指出两侧敌人与地上的警示范围。","近镜头让动作、脸和材料有空间。远镜头提供绕行与预判信息。要先按实际屏幕上的大小安排设计层级，再决定立绘能承载多少细节。","实验是同一平面上的镜头缩放，没有计算真实俯角和透视。近景裁掉侧翼正是要观察的代价。","你需要看到多远才敢决定下一步？"],["地面应该退到哪里？","固定远景，逐档增加地砖纹样。比较地砖亮边与警示边界的争夺。","背景可以很复杂，但要控制它与交互层重叠处的局部反差和尺度。反复出现的小亮边，容易把一条本该连续的攻击范围切碎。","探索时地砖可能是解谜信息。可以让探索与战斗使用不同的明暗优先级，切换时别让路标忽然失效。","你愿意压暗地面的哪一种信息？哪一种必须保留？"],["特效会不会遮住下一次危险？","增加爆发粒子，然后切换警示边界绘制在前或在后。观察地上的安全缺口。","如果所有法术都盖在预警线之上，最精彩的一帧可能最难操作。可以安排层次、留出透明区域，或限制中心最高亮的持续时间。","永远把警示放在最前也有代价，可能压住角色脚下的精确位置。至少要补测多人重叠的一帧。","哪一条边最不该被遮住？你会牺牲什么？"],["交一张战斗检查图","甲优先展示场面，乙优先让人看清安全空隙。用同一镜头对照细节和特效。","请一位没看过说明的人指出自己在哪里、该往哪边走。把回答和美观偏好分开。游戏风格需要支撑这些重复发生的选择。","静帧只能验证空间关系。最终要检查连续攻击、屏幕边缘、不同显示尺寸和真实反应时间。","记录一次可能的误判，并写明需要怎样的实机测试。"]]],["动作和特效也有风格","同一击，三种时间感","从人物造型走到时间。把一次挥击拆成预备、命中、收势，比较它们各占多长。",[["先读三张关键姿势","按「三帧」观察，再拖动时间到预备的最后一刻。看武器、身体与空隙是否已经说明攻击方向。","预备动作让观众有机会预测。命中帧交代接触，收势表现惯性和恢复。关键帧能决定一招的性格，即使使用同一套装备。","这里是平面姿态和节奏示意，未做完整骨骼、脚底接触和碰撞。判断动势，不用它估算真实力量。","遮住轨迹，你能预判挥向哪边吗？"],["同样一秒，怎样变沉？","切换沉击、快斩与仪式，点播放。保持总时长不变，看哪种分配像要先克服阻力。","把更多时间分给蓄力，随后迅速跨过较长距离，常能加强重量感。快斩缩短准备，仪式则可以用持续停留强调慎重。这里比较相对比例。","攻击如果必须提前被看懂，过短的准备时间会牺牲公平性。动作好看与时机合理需要分别测试。","哪一种你觉得最有力量？请指明是哪段速度变化。"],["轨迹是画笔还是路标？","在同一个时间点切换素刃、弧带和碎光。比较轨迹长度、形状与刀尖位置。","残影把一段时间压进一张图。连续弧带便于读方向，离散碎光强调触感。若亮带远远超出实际刃口，玩家可能误判攻击距离。","夸张效果可以超出伤害范围，前提是项目有稳定的有效边界提示。把范围与装饰分两层设计。","哪一块只负责气氛，哪一条在告诉玩家危险距离？"],["交两张动作提案","甲做笨重守卫，乙做敏捷游侠。保持同一张人物图，只改时机与轨迹，停在最能说明差别的帧再存图。","导出会保存当前帧和节奏参数。请另写哪段该快、哪段必须停。下一位动画师才能分清你追求姿态还是时间差。","在关闭轨迹后再播一次。如果两者仍容易辨认，你的时间设计已经独立承担了一部分风格。","写下预备、命中、收势各自想让玩家读到的意思。"]]],["从场景延伸到界面","菜单打开，世界还在吗？","一张门票、一段血条、一枚技能图标。界面既要属于这个世界，也得让人立刻看懂能做什么。",[["把同一种边缘用到界面","切换三种边框。比较门拱、技能图标和提示框之间的联系。","把世界中的切角、弧度、线宽迁移到控件上，玩家离开场景进入菜单仍能感到相同来源。界面可以比场景少一层纹理，换取清晰。","世界里有大量破边，文字框却需要稳定边距。选择一两项迁移就足够。","你会从场景带走哪两条规则？哪一条明确不带？"],["装饰和文字谁优先？","逐步加深文字区域，再增加装饰。注意最小的那行信息能否从背景分离。","按钮标签要和直接相邻的底区分开。纹样可以放到四角，内容区留连续底色。还要给更长的文字和不同屏幕留下伸缩空间。","缩略图检查层级时，小字本来就可能读不清。正式验收要回到目标设备和实际字号。","你最先删哪一圈装饰？字数翻倍时哪里会挤？"],["选中、冷却、可用","切换按键状态，打开灰度。先看轮廓，再看文字与进度提示。","颜色、边框、数字和图形可以共同承担状态。可用时留出明亮的操作入口，冷却时让剩余时间有独立位置，选中时强化边界。","多种状态可能同时出现。选中又冷却，需要让选中框和冷却信息同时存在。","不用色相，玩家还靠什么区分这两件事？"],["交一组界面状态","甲为可用，乙为选中且冷却。两版沿用同一种画法，让反馈优先于装饰。","把常驻的风格特征和会变化的交互反馈分开列。若每次冷却就换一套形状，用户可能以为换了技能。","这张图是视觉样机。它没有绑定真实游戏逻辑，仍需验证焦点移动、文字缩放与操作响应。","一条不能随状态改变的规则，一条必须改变的反馈。"]]],["毕业美术指导 · 雾港","让别人也能画出你的世界","给一款港口探索游戏定美术方向。玩家在雨夜抢救一座撤离中的港口。你要同时交代人物、环境、信号和界面。",[["先定玩家反复做的事","先写一句玩法与情绪，再选择一套预设。比如「顶着风寻找信号，紧张，但始终知道路在哪里」。","美术方向要服务反复出现的行为。先选玩家最常做的决定，再写影响它的镜头、形状、明暗和运动规则。预设可以拆，改动要有目的。","如果你已经完成色彩卷，可以在下方导入五色方案，继续检验同一套颜色能否兼容界面和特效。","项目名、一个反复动作、两种情绪、最重要的识别任务。"],["给四种对象约定同一种语言","分别检查门、角色、灯和按键。改变轮廓规则与描边方式，找出它们如何彼此呼应。","共用规则可以形如「重要轮廓有一层深边，暗处只保留一条亮边。装备以尖顶结束，任务按钮重复尖顶的折角」。写明作用位置比只写暗黑有用。","若效果像把同一枚图案贴满画面，改为统一转角比例或留白。至少允许一种对象为了易读而例外。","给角色、场景、界面各写一条规则，给动作写一条时间要求。"],["做一次压力测试","甲先存下你喜欢的方案。把地面和粒子推密，缩小、去色，尝试在乙里保护一个重要目标。","压力测试把平时被忽略的冲突放大。先判断哪里需要减少噪点，再决定是削弱背景、改变描边还是调整警示层次。尽量保留你最想让人记住的视觉特征。","若反复精修后仍然失败，允许推翻原来的风格约束。硬条件来自玩法，工整一致可以为它让路。","写一个禁止项、一个例外、一个过不了就退回的条件。"],["交付一页美术指南","存好两版，写完最后的决定。用「导出美术指南」保存图文稿，带着它请别人为这座城设计一艘没出现过的小船。","合格的指南能帮助别人做出新决定。核对四项。画面能认出项目，信号不误导，规则能迁移，例外有条件。再说明哪些问题需要进游戏验证。","现有装备课第 18 课可以做迁移练习。用这一页指导三地中的一套装备，检查换了职业还像不像同一款游戏。","你最终选甲还是乙？写出一个牺牲、一项仍需验证的风险，以及给画师的第一条修改意见。"]]]];
+const $=s=>document.querySelector(s),each=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),pad=n=>String(n).padStart(2,'0');
+const range=(name,max,start,min=0)=>({name,max,min,start}),choose=(name,labels,start=0)=>({name,labels:labels.split(' '),start}),Q=choose,R=range;
+const hue=()=>R('主色色相',359,186),surface=()=>Q('画法','纸影 铜版 彩窗'),form=()=>Q('主形','圆弧 斜切 尖顶'),orn=()=>Q('装饰密度','极少 适中 密集',1),cam=()=>Q('镜头','远景 中景 近景',1),flare=()=>Q('爆发粒子','无 少量 密集',1),lineOpt=()=>Q('描边','无 细线 粗线 只强调外缘',1);
+const spec=[
+[Q('周围','深浅 同底 冷暖'),Q('灯芯','琥珀 灰 暗金'),Q('灯框','无 深框 亮框')],
+[R('色相 H',359,25),R('饱和度 S',100,74),R('亮度 L',100,50)],
+[R('天空',90,70,8),R('城墙',86,35,5),R('行人',90,12,4),R('窗光',96,46,5)],
+[hue(),R('色相偏移',180,142,-180),R('辅色饱和度',100,80),R('辅色亮度',92,62,10)],
+[Q('红色面积','局部 半幅 整件',1),R('衣料鲜艳度',100,78),orn()],
+[Q('染料','朱红 松绿 紫罗兰'),Q('主光','中性天光 蓝夜 炉火'),Q('反光','很弱 天空 砖墙'),Q('表面','布 釉面 金属')],
+[R('警报色相',359,10),Q('窗户','常规 同警报色'),Q('形状编码','关闭 开启',1)],
+[Q('信号形状','灯芯 横杠 箭头',2)],
+[surface(),Q('地点','雾港 荒漠'),Q('人物尺度','旅人 卫士 巨像')],
+[R('头部比例',150,100,70),form(),orn(),R('灯的大小',144,100,54)],
+[lineOpt(),Q('明暗','单色 两段 三段 柔和过渡',2),Q('纹理','无 排线 颗粒')],
+[Q('印记','断环 火焰 波纹 隐藏'),Q('接头','整铸 分片',1),Q('钥匙','本地 异乡'),form()],
+[cam(),Q('地面纹样','少 中 多',1),flare(),Q('警示边界','在后 在前')],
+[Q('时机','沉击 快斩 仪式'),R('时间 %',100,65),Q('轨迹','素刃 弧带 碎光',1)],
+[Q('边框','拱顶 切角 尖角'),R('底色深度',100,78,10),orn(),Q('按键状态','可用 选中 冷却 选中且冷却')],
+[surface(),form(),lineOpt(),Q('地面纹样','少 中 多',1),flare(),Q('预警位置','在后 在前',1)]
+];
+const refs=[
+'09 色彩与明度｜想象把火印从深色甲片移到亮披风。先换邻色再换灯芯，比较哪一步更有效。',
+'09 色彩与明度｜用本课的三根轴重新描述红、绿、金。一个词只改一个参数，便于和画师沟通。',
+'08 视觉主次｜试着把主光从祭坛移向来客，和这里压低窗光的办法可以配合使用。',
+'06 冲突与统一｜相隔很远的色相也能靠共同的边缘与材质取得联系。想想肩角和金箍分别负责什么。',
+'03 疏密与节奏、09 色彩与明度｜固定金钉数量，只换间距，再只换颜色，分开判断两种贡献。',
+'10 材质、工艺与结构｜肩甲上的亮带和接缝能互相作证。找一个亮度相同、材质不同的反例。',
+'08 构图与视觉分组｜颜色能让几盏灯成为一组，距离与排列也可以。哪一条对行动最重要？',
+'09 色彩与明度｜原课的节庆和宵禁作业可以用这里的五色重新做。切到游戏风格卷末课，还能沿用色表。',
+'16 世界观、文明与风格｜原课解释为什么这样制造。本卷补充同一件东西可以怎样被画出来。',
+'02 大形与负形、07 比例与夸张｜记住头和武器的相对大小，用小图检查识别代价。',
+'10 材质、工艺与结构｜若线条已经夺走材质信息，试试只保留能说明厚度和接缝的那几根。',
+'14 母题的发展与变奏、16 世界观｜回到断环，想象它从印刷符号变成真正的门洞时，哪里需要加支撑。',
+'08 构图与视觉分组｜原课寻找画面入口，本课继续问第一眼是否足以做出移动决定。',
+'05 视觉重量、07 夸张｜同样大的武器，若轻易挥动，可能暗示超人力量。你想让谁看起来更重？',
+'14 母题的发展与变奏｜界面可以借用场景的弧线，选中和冷却还要有各自清晰的信号。',
+'17 方案评审、18 毕业设计｜像审核雾港引魂人一样，先写不可违反的条件，再选择最值得继续的版本。'
+];
+
+const hex=a=>'#'+a.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('').toUpperCase(),rgb=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),mix=(x,y,t)=>hex(rgb(x).map((c,i)=>c*(1-t)+rgb(y)[i]*t));
+function hsl(h,s,l){h=(h+360)%360;l/=100;const a=s*Math.min(l,1-l)/100;return hex([0,8,4].map(n=>{let k=(n+h/30)%12;return 255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))}))}
+const D='#101F24',I='#F6E4B9',G='#E0AD64',presets=[['#9DB6AC','#345A60','#7F3D30','#BC985E','#FFD375'],['#68434B','#332634','#192E3C','#95876B','#FF654F'],['#D9BC8B','#655042','#2A5156','#9C6945','#FAEDD1']];
+const path=(d,f='none',c='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>', rect=(x,y,w,h,f,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>',circle=(x,y,r,f,c='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>',line=(x,y,a,b,c,w=1)=>path('M'+x+' '+y+'L'+a+' '+b,'none',c,w),g=(x,y,k,s=1,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+k+'</g>',op=(a,k)=>'<g opacity="'+a+'">'+k+'</g>',txt=(x,y,k,f=I,s=17)=>'<text x="'+x+'" y="'+y+'" fill="'+f+'" font-size="'+s+'" text-anchor="middle" font-family="Microsoft YaHei,sans-serif">'+k+'</text>',dia=(x,y,r,f)=>g(x,y,path('M0 -12L9 0L0 12L-9 0Z',f),r/10);
+function grad(id,a,b){return '<linearGradient id="'+id+'" x2="0%" y2="100%"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'}
+let serial=0;
+function wrap(body,P){
+let defs='<defs>'+grad('sky',mix(P[0],D,.48),P[0])+grad('water',mix(P[1],D,.15),D)+grad('steel','#F7D999','#544337')+'<radialGradient id="shine"><stop stop-color="'+P[4]+'" stop-opacity=".86"/><stop offset="1" stop-color="'+P[4]+'" stop-opacity="0"/></radialGradient><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><path d="M0 0V7" stroke="'+D+'" stroke-width="2"/></pattern><pattern id="grain" width="17" height="19" patternUnits="userSpaceOnUse"><circle cx="5" cy="3" r="1.5" fill="'+I+'"/><circle cx="13" cy="10" r="1.3" fill="'+D+'"/><circle cx="1" cy="15" r="1" fill="'+D+'"/></pattern></defs>';
+let id='s'+(++serial)+'_';
+return ('<svg role="img" aria-label="雾港互动图解" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444">'+defs+body+'</svg>').replace(/(id="|url\(#)(sky|water|steel|shine|hatch|grain)/g,'$1'+id+'$2')
+}
+function peak(shape,w,h){return ['Q0 '+(-h*1.74)+' '+w+' 0','L'+(-w*.46)+' '+(-h)+'H'+w*.46+'L'+w+' 0','L0 '+(-h)+'L'+w+' 0'][shape]}
+function lamp(shape,c,w=3){
+return circle(0,-38,9,'none',D,4)+path('M-24 0'+peak(shape,24,26)+'L15 30H-15Z',D)+path('M-17 0L-10 -7H10L17 0L11 23H-11Z',c,D,w)+path('M-22 -2H22M-16 27H16M-9 -6L-6 25M9 -6L6 25','none',D,w)+dia(0,8,7,I)+dia(0,36,5,c)+line(0,-31,0,-19,D,4)}
+function hero(P,shape=0,head=100,detail=1,ls=100,style=0,red=2,light=null,outline=1){
+ let [a,b,c,d,e]=P,w=[0,2.5,6,4.5][outline],inner=outline===3?0:w;
+ const l=light||[mix(c,I,.19),c,mix(c,D,.46)],robe='M-31 -76Q-86 -48 -74 22L-137 135L-66 123L-27 154L44 135L84 142L51 30L54 -48Z';
+ let t=path('M-38 63L-12 69L-17 161L-57 161L-34 146ZM18 62H44L48 149L67 161H24Z',D)+path(robe,red===2?l[1]:b,D,w)+path('M-25 -60L-120 127L-71 106L-42 26L-53 134L-7 111L7 9L39 122L74 135L38 -19Z',red===2?l[2]:mix(b,D,.45))+path('M-32 -69L-68 12L-38 -6L-50 89L-1 -28L-25 32L30 -42Z',l[0]);
+ if(red===1)t+=path('M-44 -41L-118 123L-61 110L-1 -31Z',c);
+ t+=path('M-32 -79L-78 -52L-94 -12L-33 -25L1 -6L63 -32L46 -64Z',l[1],D,w)+g(-42,-28,path('M-44 0'+peak(shape,44,39)+'L-24 24L-55 12Z',l[0],D,inner));
+ t+=path('M-51 21L36 9L38 23L-51 35Z',D)+dia(-14,22,11,d)+dia(-14,22,5,b)+path('M24 -31L70 -12L104 -42L119 -27L79 17L35 8Z',l[2],D,w)+path('M92 -32L114 -15L105 -5L82 -20Z',d,D,inner)+circle(112,-33,11,D)
+ t+=g(-5,-81,path('M-38 0'+peak(shape,38,56)+'L45 29L0 52L-54 24Z',l[1],D,w)+path('M-24 0L4 -28L26 -6L29 19L5 34L-21 18Z',D)+path('M-13 4L1 9L22 2L3 14Z',e)+path('M-33 -2L-3 -39L-8 -21L-31 12Z',l[0])+path('M-43 18L1 38L41 21L4 48Z',d),head/100);
+ t+=path('M-13 -39L-53 -16L-81 59L-36 -9L4 -31Z',c,D,inner);
+ if(detail)t+=path('M-124 123L-72 113L-27 144L40 126L73 133M-82 -3L-40 -15M16 30L31 105','none',d,3)+each(detail*4,i=>dia(-56+i*12,42+i%2*10,4,d));
+ if(detail===2)t+=each(10,i=>dia(-87+i*15,101+i%3*6,6,d))+each(6,i=>line(-46+i*11,-17,-49+i*11,-6,d,3));
+ if(style===1)t+=path(robe,'url(#hatch)',D,2);
+ if(style===2)t+=path('M-131 131L-34 28L-26 151L15 25L42 129L49 32L79 137M-47 77L61 81','none',D,5);
+ t+=path('M100 83L118 -73Q121 -107 154 -97L169 -78H144V-58','none',D,7)+path('M117 -67L124 -90L145 -94','none',d,3);
+ return t+line(144,-77,144,-21-38*ls/100,D,3)+g(144,-21,circle(0,-4,67,'url(#shine)')+lamp(shape,e),ls/100)
+}
+function hall(P,shape,win,style,x,y,scale,desert=false){
+ let [a,b,c,d,e]=P,edge=style===2?D:mix(b,D,.35),w=style===2?5:2;
+ let t=path('M-94 0V-151H94V0ZM-118 -143L-74 -204H74L118 -143Z',b,edge,w);
+ if(desert)t+=path('M-97 -151L-64 -219H64L97 -151Z',b,edge,w)+each(7,i=>rect(-63+i*19,-231,11,17,b))
+ else t+=path('M-116 -152L-29 -212L0 -281L27 -212L116 -152Z',mix(b,edge,.6),edge,w)+line(0,-248,0,-312,edge,4)+path('M0 -312L66 -300L0 -282Z',c)
+ t+=path('M-94 -147H94M-82 -135H82M-90 -17H90','none',edge,5);
+ for(let j of [-1,1])t+=g(j*84,0,rect(-15,-185,30,185,b)+path('M-24 -178L0 -232L24 -178Z',edge)+line(-18,-170,18,-170,d,2)+each(3,i=>rect(-4,-152+i*38,8,18,win)));
+ t+=g(0,-75,path('M-47 0'+peak(shape,47,53)+'V75H-47Z',edge,d,4)+path('M-34 0'+peak(shape,34,40)+'V75H-34Z',mix(b,D,.76)))+each(6,i=>rect(-62+i*22,-171,9,15,win))+circle(0,-202,19,b,d,3)+dia(0,-202,11,d)
+ if(style===1)t+=rect(-94,-139,188,139,'url(#hatch)')
+ return g(x,y,t,scale)
+}
+function town(P,shape=2,style=0,winc=null,desert=false){
+ let [a,b,c,d,e]=P,win=winc||mix(e,b,.58),t=rect(0,0,720,444,'url(#sky)')+circle(466,112,70,mix(a,I,.79))+circle(466,112,83,'none',I,1);
+ if(style===2)t+=each(16,i=>g(466,112,line(0,-83,0,-660,D,3),1,i*22.5));
+ t+=op(.4,each(13,i=>rect((i*197)%784-100,39+i*12,(i*117)%190+64,i%3+1,a)));
+ for(let j=0;j<3;j++){
+ let d='M-42 280';for(let i=0;i<24;i++)d+='L'+(i*38-42)+' '+(169+35*j+Math.floor(28*Math.sin(i*1.94+j)+32*Math.cos(i*.7+j*5)));
+ t+=path(d+'V400H-42Z',mix(a,b,.24+j*.22),style===2?D:'none',3)}
+ if(!desert)t+=each(4,i=>g(232+i*33,89-18*Math.sin(i),path('M-12 0Q-4 -3 0 4Q4 -3 12 0Q3 -1 0 8Z',b),.7+i*.17))
+ t+=each(13,i=>g(i*64,296,rect(-34,0,68,65,b)+path('M-40 3L-13 -32H22L42 3Z',mix(b,D,.27))+each(4,j=>rect(-26+j*15,10,5,12,win))));
+ t+=hall(P,shape,win,style,43,327,.65,desert)+hall(P,shape,win,style,335,310,.62,desert)+hall(P,shape,win,style,555,342,1.05,desert)
+ t+=rect(0,337,720,107,desert?mix(b,a,.38):'url(#water)')+op(.59,each(42,i=>rect(i*117%757-27,342+i*13%115,i*43%107+12,i%3+1,i%5?b:d)))
+ if(!desert)t+=path('M0 326H372L391 340H0ZM0 371H326L392 417H466L496 444H0Z',D)+each(8,i=>rect(30+i*46,336,10,39,D))+path('M5 335L102 310L343 330M60 328V270M352 332V284','none',D,4)
+ else t+=path('M0 316Q144 269 394 374T720 408V444H0Z',mix(b,D,.3))
+ if(style===1)t+=op(.43,rect(0,0,720,444,'url(#hatch)'));
+ return t
+}
+
+function wheel(h,k,c2){
+ const pt=(r,n)=>[r*Math.cos(n*Math.PI/180),r*Math.sin(n*Math.PI/180)]
+ let t=each(72,i=>line(...pt(94,i*5),...pt(119,i*5),hsl(i*5,71,54),11));
+ for(let j of [h,k])t+=line(0,0,...pt(104,j),I,2.3)+circle(...pt(106,j),7,hsl(j,85,50),I,2);
+ return g(162,210,t+circle(0,0,52,c2,D,4)+dia(0,0,20,I))
+}
+function symbol(x,y,k,col,s=1){
+ return g(x,y,circle(0,0,45,D,col,4)+[dia(0,0,19,col),rect(-26,-6,52,12,col),path('M-29 -5H3V-19L29 0L3 19V6H-29Z',col)][k],s)
+}
+function colors(i,a){
+ const [x,y,z,v]=a;
+ switch(i){
+ case 0:return [['#243942','#D9C9A4'],['#676964','#676964'],['#32658B','#CA733F']][x].concat(['#E8A950','#9B9B9B','#715335'][y])
+ case 1:return [hsl(x,y,z),hsl((x+180)%360,y,z)]
+ case 2:return [hsl(189,18,x),hsl(204,17,y),hsl(10,32,z),'#A48457',hsl(42,80,v)]
+ case 3:return [hsl(x,24,69),hsl(x,35,24),hsl(x,62,34),hsl(x+y,z,44),hsl(x+y,z,v)]
+ case 4:return ['#839B8B',hsl(158,y,24),hsl(353,y,39),'#DFAF4A','#FFDC69']
+ case 5:return [['#B44533','#25806B','#805499'][x],['#EEDFC6','#779ADD','#FF9247'][y],['#131B24','#82B8DD','#D77F64'][z]]
+ case 6:return ['#6ADED0',hsl(x,90,61),'#F4D070']
+ case 7:case 15:return a.slice(-5)
+ default:return presets[0]
+ }}
+function colorStudy(i,a){
+ const [x,y,z,v]=a,C=colors(i,a),P=C.length===5?C:presets[0];let t='';
+ if(i===0){
+ t=each(2,k=>g(k*360,0,rect(0,0,360,444,C[k])+op(.17,each(6,j=>path('M'+(12+j*10)+' 444V192Q'+(12+j*10)+' 107 180 '+(18+j*10)+'Q'+(348-j*10)+' 107 '+(348-j*10)+' 192V444','none',I,1.6)))+op(.26,each(12,j=>dia(21+j*29,388,3,I)))+line(180,0,180,101,D,3)+circle(180,119,16,'none',D,5)+path('M95 160L180 125L265 160ZM109 320L180 363L251 320Z',D)+path('M110 165H250L235 313H125Z',C[2],['none',D,I][z],z?11:0)+dia(180,355,9,G)+txt(180,413,k?'右':'左',k&&x===0?D:I)))
+ }else if(i===1){
+ t=rect(0,0,720,444,D)+wheel(x,(x+180)%360,C[0])+each(2,j=>g(426+j*165,205,rect(-72,-145,144,290,'#25383D',72)+circle(0,-8,62,C[j],I,2)+path('M-37 -7L0 -49L37 -7L0 36Z','none',D,3)+dia(0,0,12,I)+txt(0,91,((x+j*180)%360)+'°')+txt(0,119,C[j],I,14)))+txt(162,380,'色相环 · 相隔 180°')
+ }else if(i===2){
+ const m=P.slice();m[4]='#FAD275';t=town(m,2,0,C[4])+g(216,250,hero(m,2,100,1),1.04)
+ }else if(i===3||i===4){
+ t=rect(0,0,720,444,D)+circle(489,213,188,P[1],P[3],2)+circle(489,213,172,'none',P[3],1)
+ t+=i===3?wheel(x,(x+y)%360,P[2])+txt(160,381,'色相偏移 '+y+'°'):g(146,77,each(3,j=>rect(-68,j*102,137,86,[P[2],P[1],P[3]][j],2)+txt(0,j*102+51,['衣料','衬底','饰边'][j],j===2?D:I,19)))
+ t+=g(475,226,hero(P,0,100,i===4?z:1,96,0,i===4?x:2),1.16)
+ }else if(i===5){
+ let base=C[0],shadow=mix(mix(base,D,.68),C[2],z?.3:.08),mid=mix(base,C[1],.23),bright=mix(base,C[1],.54);
+ let dye=[bright,mid,shadow],Q=[C[1],mix(C[1],D,.65),mid,mix(C[1],G,.6),I]
+ t=rect(0,0,720,444,mix(D,C[1],.24))+circle(203,202,166,'none',C[1],1)+g(186,229,hero(Q,0,95,1,75,0,2,dye),1.11);
+ t+=g(532,214,circle(0,0,128,shadow,D,5)+path('M-120 -32Q-85 -160 45 -110Q99 -90 117 -19L9 91L-80 75Z',mid)+path('M-122 -17Q-71 -159 55 -103L-41 -62L-89 13Z',bright)+[op(.32,circle(0,0,125,'url(#hatch)')),path('M-91 -39Q-64 -109 8 -92L-3 -75Q-49 -79 -80 -22Z',I)+circle(-90,-9,8,I),path('M-115 40L-90 -39L-18 -111L-72 43L14 -71L-30 93Z',C[1])+path('M-57 83L51 -68L110 -36L-30 93Z',shadow)+line(3,85,99,-6,I,9)][v]+circle(0,0,127,'none',bright,4))+txt(531,388,'局部 · 同一块材料')
+ }else if(i===6){
+ t=rect(0,0,720,444,D)+each(3,j=>{
+ let Q=presets[j],win=y?C[1]:mix(Q[1],Q[0],.23)
+ return g(8+j*238,16,rect(0,0,227,349,Q[0])+circle(143,84,49,mix(Q[0],I,.74))+hall(Q,2,win,0,111,346,.91)+symbol(112,261,z?j===1?1:2:0,C[j],.9)+txt(113,388,['Ⅰ　抵港','Ⅱ　封锁','Ⅲ　放行'][j],I,19))})
+ }else if(i===7)t=town(P,2)+g(187,247,hero(P,1,100,1),1.06)+symbol(553,263,x,P[4],.82)
+ return wrap(t,P)
+}
+
+function lantern(a){
+ let [x,y,z]=a,W=[0,4,11,9][x],w=x===3?0:W,F='#A76736',S='#694329',H='#EAB967',t=rect(0,0,720,444,D)+circle(360,222,191,'none','#60746B',1)+circle(360,228,206,'url(#shine)');
+ let metal=y===3?'url(#steel)':F,border='#0C151A';
+ function panel(d){return path(d,metal,border,W)+(z?path(d,'url(#'+(z===1?'hatch':'grain')+')'):'')}
+ let body=path('M-110 -45H110L78 114H-78Z','#F7BE51',border,W)+path('M-55 -52H55L33 120H-33Z','#FFE49A',border,w)+dia(0,30,28,'#FFFAE4');
+ let cover=panel('M-151 -51L-79 -109L-46 -126H46L79 -109L151 -51Z')+(y===1||y===2?path('M46 -121L142 -56H57Z',S):'')+(y===2?path('M-133 -57L-51 -118H-17L-60 -57Z',H):'');
+ t+=g(360,215,circle(0,-145,43,'none',border,19)+circle(0,-145,43,'none',metal,11)+body+cover+panel('M-112 107H112L91 135L27 152H-27L-91 135Z')+panel('M-130 -54H-95L-60 116H-91Z')+panel('M130 -54H95L60 116H91Z')+path('M-147 -48H147M-107 108H107','none',border,w)+each(5,i=>circle(-87+i*43,122,6,H,border,w*.5))+dia(0,170,20,G));
+ return t
+}
+function mark(x,y,m,c){
+ return g(x,y,[path('M23 -29A36 36 0 1 0 36 0','none',c,9)+dia(33,-21,6,c),path('M-26 27Q-53 -13 -12 -31L-9 -6L10 -47Q56 5 20 26L3 7L-4 33Z',c),each(3,i=>path('M-37 '+(-18+i*17)+'q18 -19 37 0t37 0','none',c,7)),''][m])}
+function kit([m,j,k,s],P){
+ let [a,b,c,d,e]=P,x=rect(0,0,720,444,D);
+ for(let i=0;i<3;i++){
+ let local=i===2&&k?1-j:j,shape=i===2&&k?(s+1)%3:s,edge=local?d:'#75837C';
+ let item=i===0?path('M-86 0'+peak(shape,86,112)+'V176H-86Z',b,edge,12)+path('M-49 57V18Q0 -35 49 18V176H-49Z',D,edge,4):i===1?path('M-95 0'+peak(shape,95,64)+'L78 110L0 171L-78 110Z',c,edge,12)+path('M-84 7L0 139L84 7L64 100L0 150L-64 100Z',b):path('M-55 0'+peak(shape,55,67)+'L28 55L9 63V122H56V149H30V166H9V185H-9V61L-27 55Z',b,edge,9)
+ let width=[85,88,44][i];
+ if(local)item+=each(2,v=>g(v?-width:width,0,each(i===2?2:4,n=>line(-13,6+29*n,13,12+29*n,D,6)+circle(0,0+29*n,3,I)),1,i===0?0:v?-10:10))
+ item+=mark(0,[0,41,0][i],m,e)
+ x+=g(124+i*236,164,item)+txt(124+i*236,401,['门','盾','钥匙'][i],I,20)
+ }
+ return x
+}
+function ground(level,P){
+ let t=path('M0 320H720V444H0Z',mix(P[1],D,.55));
+ return t+each(level*9,i=>g(24+i*77%710,343+i*37%100,path('M-34 0L0 -12L34 0L0 12Z','none',mix(P[1],P[3],level*.32),1+level),1.4))
+}
+function burst(level,P,x=367,y=280){
+ return each(level*34,i=>g(x,y,g(0,-32-(i*77%117),dia(0,0,6+(i%9),i%3?P[4]:I),1,i*76),1,i*139))+op(.4*level,circle(x,y,170,'url(#shine)'))
+}
+function warning(P,x,y){
+ return g(x,y,'<g transform="scale(1 .43)">'+path('M-102 -108A150 150 0 1 1 -150 0','none',D,18)+path('M-102 -108A150 150 0 1 1 -150 0','none',P[4],9)+path('M-150 0L-148 22M-102 -108L-82 -125','none',P[4],14)+'</g>')
+}
+function fight([cam,n,light,priority],P){
+ let t=town(P)+ground(n,P),alert=warning(P,380,329),m=[1,1.29,1.98][cam];
+ t+=path('M0 186H720V444H0Z','#0A182385')+each(3,i=>g([135,654,556][i],[273,285,205][i],path('M-31 42L-24 -8L-38 -64L-4 -39L18 -65L30 -8L45 49Z',P[2],D,5)+path('M-16 -27H17L-3 -6Z',P[4])+line(30,-87,43,51,D,8)))
+ t+=g(277,278,hero(P,0,100,0),.51)+(priority?'':alert)+burst(light,P,392,308)+(priority?alert:'')
+ return g(360-360*m,316-316*m,t,m)
+}
+function hud(frame,power,amount,state,P){
+ const [a,b,c,d,e]=P;let t=rect(-62,-66,124,132,D,12)+path('M-52 -23'+peak(frame,52,36)+'V43L0 59L-52 43Z',b,d,4)+g(0,4,lamp(frame,e),1.04);
+ if(state>1)t+=path('M-52 -23L-52 43L0 59L52 43V-23L0 -55V0Z','#0A2228CB')+txt(0,18,'3.2',I,29)
+ if(state%2)t+=path('M-68 -70H-43M43 -70H68V-45M68 45V70H43M-43 70H-68V45M-68 -45V-70','none',e,7)
+ let ui=g(106,341,t)+rect(189,294,484,98,mix(P[0],D,power/100),frame===0?28:3)+line(208,305,652,305,d,2)+line(208,381,652,381,d,2)
+ ui+=each(amount*9,i=>dia(216+i*26,332+i%2*20,amount*4,d))
+ return ui+txt(337,343,'渡 灯　·　'+['可用','选中','冷却','选中且冷却'][state],I,22)+txt(342,367,'为前方的旅人照亮归途',I,15)+g(575,344,(frame===0?rect(-67,-20,134,40,state>1?b:e,20):path(frame===1?'M-67 -9L-56 -20H56L67 -9V9L56 20H-56L-67 9Z':'M-67 -13H-16L0 -26L16 -13H67V20H-67Z',state>1?b:e))+txt(0,7,state>1?'等待恢复':'点亮',state>1?I:D,18))
+}
+const timings=[[51,68],[17,39],[62,91]]
+function strike(type,pct,effect){
+ const [ready,hit]=timings[type],u=pct<ready?0:pct<hit?(pct-ready)/(hit-ready):1,r=pct<=hit?0:(pct-hit)/(100-hit);
+ const angle=pct<ready?-25-48*pct/ready:-73+185*u-72*r,body=-10+u*28-r*19;
+ let t=path('M-38 54L-66 138H-104L-94 125L-79 122L-51 19L30 20L58 122L90 139H34L3 60Z','#5A827A',D,6);
+ let core=path('M-35 -68L-105 92L-19 61L44 76L32 -42Z','#933F2E',D,5)+path('M-41 -67H24L29 17L-47 35Z','#518781',D,5)+path('M-39 -95L-32 -132L3 -138L28 -112L17 -71L-2 -56Z',G,D,6)+path('M-1 -114L27 -108L22 -92L-12 -97Z',D)+line(0,-47,50,-48,G,23);
+ let blade=path('M-8 47V-15L-15 -105L0 -144L15 -105L8 -15V47Z',I,D,3)+line(-23,-8,23,-8,G,8)
+ if(effect&&u>0&&r<.85)core+=op(.7*(1-r),each(22,i=>g(50,-48,effect===1?line(0,-144,0,-109,G,22):dia(0,-112-i*9%42,i%6+4,G),1,-73+185*u*i/21)))
+ core+=g(50,-48,blade,1,angle)+circle(50,-48,13,D,G,4)
+ return t+g(0,0,core,1,body)
+}
+function motion(a,triptych){
+ let [type,time,effect]=a,[ready,hit]=timings[type],t=rect(0,0,720,444,D);
+ if(triptych)t+=each(3,j=>g(103+j*231,210,strike(type,[ready,hit,100][j],effect),.64)+txt(110+j*231,346,['预备','命中','收势'][j],I,20))
+ else t+=circle(351,203,166,'none','#516359',1)+g(324,223,strike(type,time,effect),1.01)+txt(591,70,time<=ready?'预备':time<hit?'挥向目标':time===hit?'命中':'收势',G,20)
+ return t+rect(40,393,640,6,'#4C6765')+rect(40+6.4*ready,393,6.4*(hit-ready),6,G)+dia(40+6.4*time,396,10,I)+txt(345,431,'预备至 '+ready+'%　·　命中于 '+hit+'%　·　全程 1 秒',I,16)
+}
+function study(i,a,tri=false){
+ if(i<8)return colorStudy(i,a);
+ const [x,y,z,k,l,priority]=a,P=colors(i,a);
+ let t;
+ if(i===8){
+ const m=[.36,.7,1.12][z];
+ t=town(P,2,x,null,y)+g(208,414-161*m,hero(P,2,100,1,100,x),m)
+ }else if(i===9)t=rect(0,0,720,444,D)+circle(350,217,192,P[1],G,2)+each(6,i=>line(77,65+i*61,634,65+i*61,'#F2E4B039'))+g(312,230,hero(P,y,x,z,k),1.16)
+ else if(i===10)t=lantern(a)
+ else if(i===11)t=kit(a,P)
+ else if(i===12)t=fight(a,P)
+ else if(i===13)t=motion(a,tri)
+ else if(i===14)t=town(P,x)+g(195,187,hero(P,x,100,1),.58)+hud(x,y,z,k,P)
+ else {
+ let w=warning(P,475,302)
+ t=town(P,y,x)+ground(k,P)+g(240,237,hero(P,y,100,1,94,x,2,null,z),.79)+symbol(557,249,2,P[4],.6)+(priority?'':w)+burst(l,P,452,279)+(priority?w:'')+g(0,179,hud(y,92,0,1,P),.61)
+ }
+ return wrap(t,P)
+}
+
+
+const names=['天空','建筑','衣料','边饰','信号'],sw=[['左底','右底','灯芯'],['主色','对面色'],['天空','城墙','行人','装饰','窗光'],names,['环境','绿衣','红衣','金饰','灯光'],['原染料','主光','反光参考'],['抵港','封锁','放行']],vol=['色彩设计','游戏美术风格'];
+const key='relics-fog-1',init=k=>spec[k].map(t=>t.start).concat(k%8===7?presets[0]:[]),fresh=()=>({version:key,at:[0,0],last:[[0,0],[8,0]],data:lessons.map((_,k)=>({a:init(k),notes:['','','',''],saved:[null,null]}))});
+let db=fresh(),i=0,j=0,tri=false,show=false,playing=0,timer,local=true;
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),validHex=c=>typeof c==='string'&&/^#[\da-fA-F]{6}$/.test(c),arr=(v,n)=>Array.isArray(v)&&v.length===n,idx=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
+function valid(d){
+ const pos=a=>arr(a,2)&&idx(a[0],16)&&idx(a[1],4);
+ return d&&d.version===key&&pos(d.at)&&arr(d.last,2)&&d.last.every((a,k)=>pos(a)&&Math.floor(a[0]/8)===k)&&arr(d.data,16)&&d.data.every((t,k)=>{
+ function ok(a){return arr(a,init(k).length)&&a.every((v,p)=>{const s=spec[k][p];return !s?validHex(v):s.labels?idx(v,s.labels.length):Number.isInteger(v)&&v<=s.max&&v>=s.min})}
+ return t&&ok(t.a)&&arr(t.notes,4)&&t.notes.every(v=>typeof v==='string')&&arr(t.saved,2)&&t.saved.every(v=>v===null||ok(v))})
+}
+try{const old=JSON.parse(localStorage.getItem(key));if(valid(old))db=old}catch(e){local=false}
+const cur=()=>db.data[i],set=(q,t)=>$(q).textContent=t,press=(q,v)=>$(q).setAttribute('aria-pressed',String(v)),msg=t=>{set('#toast',t);clearTimeout(timer);timer=setTimeout(()=>set('#toast',''),3200)},name=k=>vol[k>>3]+' · '+pad(k%8+1)+' '+lessons[k][0];
+function storeData(){
+ try{localStorage.setItem(key,JSON.stringify(db));local=true}catch(e){local=false}
+ set('#status',(local?'已记在此浏览器。':'此处无法自动保存。')+'换设备前请保存学习档，另存到新设备后用「恢复学习档」载入。')
+ const n=cur().notes.filter(x=>x.trim()).length;
+ set('#count','本课笔记 '+n+' / 4')
+ set('#progress','本卷已写 '+db.data.slice(i&8,(i&8)+8).flatMap(t=>t.notes).filter(x=>x.trim()).length+' / 32')
+}
+function stop(){cancelAnimationFrame(playing);playing=0;if($('#play'))set('#play','播放 1 秒')}
+function closeNav(){document.body.classList.remove('drawer')}
+function navigate(k,p=0){
+ stop();closeNav();i=k;j=p;db.at=[i,j];db.last[i>>3]=[i,j];
+ try{history.replaceState(null,'',i>=8?'#style':'#color')}catch{}tri=false;show=false
+ const [title,sub,lead,steps]=lessons[i],step=steps[j],part=i>>3;
+ press('#style',!!part);press('#color',!part)
+ set('#volume',part?'从一笔轮廓到整款游戏':'从一盏灯到一整夜的颜色')
+ $('nav').innerHTML=each(8,n=>{
+ const h=n+part*8;
+ return '<button class="item '+(h===i?'on':'')+'" data-page="'+h+'"><i>'+pad(n+1)+'</i>'+lessons[h][0]+'</button>'+(i===h?each(4,u=>'<button class="unit '+(u===j?'on':'')+'" data-page="'+h+'" data-step="'+u+'">'+steps[u][0]+'</button>'):'')})
+ set('#where',vol[part]+'　'+pad(i%8+1)+' / 08')
+ set('#tag',title+'　／　'+sub+'　·　'+(j+1)+' / 4')
+ set('h1',step[0]);set('.intro',lead)
+ ;['#task','#lesson','#limit','#question'].forEach((q,n)=>set(q,step[n+1]))
+ set('#review p',refs[i]);
+ const jump=document.createElement('a');jump.href='equipment.html#lesson-'+parseInt(refs[i],10);jump.style.color='inherit';jump.textContent='打开对应装备课 ↗';jump.target='_blank';jump.rel='noopener';
+ $('#review p').append(document.createElement('br'),jump);$('#explain').open=$('#review').open=false
+ $('#notes').value=cur().notes[j]
+ $('#prev').disabled=i===0&&j===0;$('#next').disabled=i===15&&j===3
+ set('#advance',i===15&&j===3?'导出指南 ↓':j===3?i===7?'进入风格卷 →':'进入下一课 →':'继续 →')
+ set('#export',i===15?'导出美术指南 ↓':i===7?'导出配色方案 ↓':'导出本课讨论稿 ↓')
+ $('#paletteOut').hidden=i%8!==7
+ for(let b of ['gray','mini']){press('#'+b,false);$('#stage').classList.remove(b)}
+ $('.body').classList.remove('gray')
+ $('#special').hidden=![0,1,13].includes(i);set('#special',i===0?'验色':i===1?'同档黄蓝':'三帧');press('#special',false)
+ controls();pair();demo();storeData();window.scrollTo(0,0)
+ if($('aside').offsetWidth&&$('.unit.on').getBoundingClientRect().bottom>innerHeight)$('aside').scrollTop=$('.item.on').offsetTop-80
+}
+$('nav').onclick=e=>{let b=e.target.closest('[data-page]');if(b)navigate(+b.dataset.page,+(b.dataset.step||0))}
+$('#style').onclick=()=>navigate(...db.last[1]);$('#color').onclick=()=>navigate(...db.last[0])
+$('#open').onclick=()=>{document.body.classList.add('drawer');$('.unit.on').scrollIntoView({block:'nearest'})}
+$('#mask').onclick=$('#close').onclick=closeNav;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()})
+$('#notes').oninput=e=>{cur().notes[j]=e.target.value;storeData()}
+$('#prev').onclick=()=>navigate(i-(j===0), (j+3)%4)
+$('#next').onclick=$('#advance').onclick=()=>{if(i===15&&j===3)report();else navigate(i+(j===3),(j+1)%4)}
+function paint(){
+ const a=cur().a;$('#stage').innerHTML=study(i,a,tri)
+ if(i%8!==7)$('#chips').innerHTML=(i>=8||i===0&&!show)?'':'<div class="swatches">'+colors(i,a).map((c,p)=>'<div><b>'+sw[i][p]+'</b><span style="background:'+c+'"></span>'+c+'</div>').join('')+'</div>'
+}
+function changePalette(P){cur().a.splice(-5,5,...P);controls();storeData()}
+function controls(){
+ const a=cur().a;
+ $('#controls').innerHTML=spec[i].map((s,n)=>'<label>'+s.name+(s.labels?'<select data-id="'+n+'">'+s.labels.map((v,k)=>'<option value="'+k+'" '+(a[n]===k?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<span class="ranger"><input data-id="'+n+'" type="range" min="'+s.min+'" max="'+s.max+'" value="'+a[n]+'"><output>'+a[n]+'</output></span>')+'</label>').join('')
+ $('#extras').innerHTML='';$('#chips').innerHTML=''
+ if(i%8===7){
+ $('#chips').innerHTML='<div class="palette">'+colors(i,a).map((c,n)=>'<div>'+names[n]+'<input aria-label="'+names[n]+'" data-n="'+n+'" type="color" value="'+c+'"><input aria-label="'+names[n]+'色值" data-n="'+n+'" type="text" maxlength="7" pattern="#[a-fA-F0-9]{6}" value="'+c+'"></div>').join('')+'</div>'
+ $('#extras').innerHTML=['海雾','余烬','砂金'].map((v,n)=>'<button class="tiny" data-preset="'+n+'">'+v+'</button>').join('')+'<button id="paletteIn" class="tiny">导入五色</button>'+(i===15?'<button id="carry" class="tiny">用色彩卷当前五色</button>':'')
+ $('#paletteIn').onclick=()=>$('#palFile').click()
+ if(i===15)$('#carry').onclick=()=>changePalette(colors(7,db.data[7].a))
+ }else if(i===13){$('#extras').innerHTML='<button id="play">播放 1 秒</button><small>时间条的金色区间为挥击阶段</small>';$('#play').onclick=play}
+ paint()
+}
+$('#extras').addEventListener('click',e=>{const n=e.target.dataset.preset;if(n!==undefined)changePalette(presets[+n])})
+$('#controls').oninput=e=>{
+ const t=e.target,n=+t.dataset.id;if(!Number.isInteger(n))return
+ stop();cur().a[n]=+t.value;
+ if(t.type==='range'){t.nextElementSibling.value=t.value;if(i===13){tri=false;press('#special',false)}}
+ paint();storeData()
+}
+$('#chips').oninput=e=>{
+ const t=e.target,c=t.value.toUpperCase();if(!validHex(c))return
+ cur().a[spec[i].length+(+t.dataset.n)]=c;
+ t.parentElement.querySelector(t.type==='text'?'input[type=color]':'input[type=text]').value=c
+ paint();storeData()
+}
+$('#chips').onfocusout=e=>{const t=e.target;if(t.type==='text'&&!validHex(t.value)){t.value=colors(i,cur().a)[t.dataset.n];msg('请输入 # 和六位十六进制数，已沿用原色。')}}
+function play(){
+ if(playing){stop();storeData();return}
+ set('#play','暂停');tri=false;press('#special',false)
+ let start=performance.now(),t=$('#controls input')
+ function frame(now){const n=Math.max(0,Math.min(100,Math.round((now-start)/10)));t.value=t.nextElementSibling.value=cur().a[1]=n;paint();if(n<100)playing=requestAnimationFrame(frame);else{stop();storeData()}}
+ playing=requestAnimationFrame(frame)
+}
+for(const b of ['gray','mini'])$('#'+b).onclick=()=>{const z=$('#stage').classList.toggle(b);press('#'+b,z);if(b==='gray')$('.body').classList.toggle('gray',z)}
+$('#special').onclick=()=>{stop();if(i===0)press('#special',show=!show);if(i===1){cur().a=[60,100,50];controls();storeData()}if(i===13)press('#special',tri=!tri);paint()}
+$('#reset').onclick=()=>{stop();cur().a=init(i);tri=show=false;press('#special',false);controls();storeData()}
+function pair(){
+ const s=cur().saved
+ $('.pair').innerHTML=s.map((a,n)=>'<div class="slot">'+(a?study(i,a):'<p>还没存图</p>')+'<button data-save="'+n+'">'+(a?'更新':'存为')+'甲乙'[n]+'</button>'+(a?'<button data-use="'+n+'">调回'+'甲乙'[n]+'</button>':'')+'</div>').join('')
+ set('#feedback',s.every(Boolean)?JSON.stringify(s[0])===JSON.stringify(s[1])?'两版参数相同。试着只改一项再存。':'导出会使用甲乙存图和四节笔记。':'先存甲，改一个条件，再存乙。未存的栏位会在稿中注明。')
+}
+$('.pair').onclick=e=>{
+ const {save,use}=e.target.dataset;if(save===undefined&&use===undefined)return
+ stop()
+ if(save!==undefined){cur().saved[+save]=cur().a.slice();pair();msg(i===13?'已存当前时间点的单帧。':'已保存方案'+'甲乙'[+save])}
+ else{cur().a=cur().saved[+use].slice();tri=false;press('#special',false);show=false;controls()}
+ storeData()
+}
+
+
+function download(filename,data,type='application/json'){
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));link.download=filename;
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+function report(){
+ stop();const t=cur(),head=name(i),type=i===15?'美术指南':i===7?'配色方案':'讨论稿'
+ function card(label,a){
+ const list=spec[i].map((s,n)=>s.name+' '+(s.labels?s.labels[a[n]]:a[n]))
+ const chips=i<8||i===15?colors(i,a).map((c,q)=>'<span><i style="background:'+c+'"></i>'+(sw[i]||names)[q]+' '+c+'</span>').join(''):''
+ return '<section><h3>'+label+'</h3>'+study(i,a)+'<small>'+list.join('　·　')+'</small><div>'+chips+'</div></section>'
+ }
+ const saved=t.saved.map((a,n)=>a?card('方案'+'甲乙'[n],a):'').join('')
+ let page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+head+'</title><style>body{color:#223c37;background:#fcf9f1;max-width:1050px;margin:auto;padding:3%;font:16px/1.7 sans-serif}h1{font-size:26px}h3{color:#893820;margin-bottom:6px}article{display:flex;gap:18px}section{flex:1;min-width:0}svg{display:block;width:100%}p{white-space:pre-wrap;overflow-wrap:anywhere}span{font-size:12px;display:inline-block;margin-right:7px}i{display:inline-block;width:19px;height:14px;vertical-align:middle;margin-right:3px}small{color:#625c51}main{border-top:1px solid #bdb7ad;margin-top:16px;break-inside:avoid}@media(max-width:660px){article{display:block}}@media print{body{font-size:11pt;padding:0}h3,p{margin:4px 0}article{display:flex}svg{max-height:58mm}}</style><body><small>遗物志　／　雾港美术课　／　'+type+'</small><h1>'+head+'</h1>'+lessons[i][2]
+ page+='<article>'+saved+(t.saved.every(Boolean)?'':card('当前草稿（尚未存齐甲乙）',t.a))+'</article>'
+ page+=lessons[i][3].map((s,n)=>'<main><h3>'+pad(n+1)+'　'+s[0]+'</h3><small>'+s[4]+'</small><p>'+esc(t.notes[n]||'（待补）')+'</p></main>').join('')+'</body></html>'
+ download('遗物志-'+head+'-'+type+'.html',page,'text/html')
+}
+$('#export').onclick=report
+$('#backup').onclick=()=>download('雾港美术课-学习档.json',JSON.stringify(db))
+$('#paletteOut').onclick=()=>download('雾港-'+vol[i>>3]+'-五色.json',JSON.stringify({names,colors:colors(i,cur().a)},null,2))
+$('#load').onclick=()=>$('#file').click()
+for(const id of ['file','palFile'])$('#'+id).onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return
+ try{
+ const data=JSON.parse(await f.text())
+ if(id==='file'){
+ if(!valid(data))throw Error()
+ if(!confirm('恢复会覆盖这个浏览器内的两卷笔记、参数和存图。确认恢复吗？'))return
+ db=data;navigate(...db.at);msg('已恢复两卷学习档')
+ }else{
+ if(!arr(data.colors,5)||!data.colors.every(validHex)||i%8!==7)throw Error()
+ changePalette(data.colors);msg('已载入五色方案')
+ }
+ }catch{msg(id==='file'?'请选择本课程导出的学习档 JSON。':'请选择导出的五色 JSON。')}
+}
+
+const examples=[
+[[0,0,0],[0,0,1],'看右灯。第一版的灯芯挨着浅墙，第二版插入深框。我要做能从雾里认出的航标，会选后者。若是让远处的灯融进晨光，我会留下第一版。'],
+[[25,82,53],[25,31,53],'色相和 L 都锁定，橙色从像鲜果变得像旧皮。要做一枚旧铜章，我从第二版起笔，再在最常被摸到的凸边留一点鲜橙。两版的明亮感仍有可能不同。'],
+[[69,29,18,85],[69,29,18,31],'我先改窗户。第一版里一排亮窗几乎把视线牵成横线。压暗以后，提灯在那一排暗窗前会比较突出。若任务是找到仍有人居住的屋子，我会恢复一扇亮窗。'],
+[[220,-41,77,63],[220,164,77,63],'同一件蓝斗篷。第一版的青边像海雾染出来的，第二版的橙边让我相信他带着另一种力量。我会把任务灯留成橙色，缩减同色衣边，避免把人物读成一整块信号。'],
+[[2,92,2],[0,92,0],'庆典服靠红色面积和一串亮点吸引人。夜巡时我保留兜帽的红，把下摆留给暗绿。缩小后若依然先看红帽，就再试一次只降鲜艳度。'],
+[[0,0,0,1],[0,1,1,1],'我用同一块红色釉样对照天光和蓝夜。去看高光周围的中间色，它还留着红。若整件道具一进蓝夜就被看成蓝釉，我会先给中间色留更大的面积。'],
+[[170,1,0],[170,1,1],'我故意保留相近的青色，第二版只换符号。即使分不清青绿，横杠仍然能把封锁那一帧挑出来。若是正式版，我还会收暗窗光，给横杠留出干净背景。'],
+[[2,...presets[0]],[1,'#63788B','#345A60','#7F3D30','#BC985E','#FF775F'],'接应夜保留一片亮天和向右的金箭头。禁航夜压暗天色，把金箭头换成朱红横杠。建筑、衣料和边饰都没有换。再遮住两边的文字，看看谁能猜出哪一晚可以靠岸。'],
+[[0,0,1],[2,0,1],'第一版我会拿去讲一场安静的告别。第二版里月轮、山、衣摆都被深线切开，适合把这件事讲成一幅神殿壁画。代价是天上的线也会和人物争视线。'],
+[[95,1,2,75],[110,1,0,140],'近看保留衣摆和扣件，远看删去细边、放大灯。两版保留斜切顶，让人换了镜头还能认出他。若灯挤到肩膀上，就要先把悬臂伸出去。'],
+[[2,2,1],[3,2,0],'我会把第二版用作小图标。主轮廓够稳，内线少，灯芯有空间。第一版的排线适合放进可放大查看的工坊图鉴。下一轮可以把排线单独开关，检验它值不值得留。'],
+[[3,1,0,1],[3,1,1,1],'我把徽记都藏了。第二版钥匙的外形和接头都变了，它像从城外带来的东西。若这把钥匙揭露叛徒，我会给它恢复本地印记，让玩家后来才发现工艺对不上。'],
+[[0,2,2,0],[0,2,2,1],'我只把预警线放到特效前面。看圆弧左上方，缺口是要留给玩家的出口。即使线条重新连贯，粒子仍可能堵住这个口子。下一步会把爆发中心往右移。'],
+[[0,39,1],[1,39,1],'我让两名守卫都停在第 390 毫秒。沉击还在蓄力，快斩已经命中。要做一只让新手第一次就有机会躲开的怪物，我会先试沉击，再看玩家有没有认出预备姿势。'],
+[[1,84,0,0],[1,84,0,3],'技能本身留在原处，选中靠四角，冷却靠遮面和倒数。试着遮住右侧按钮，看看图标能否独立说明状态。若数字压着灯芯看不清，我会在数字下方另铺一小块暗底。'],
+[[2,2,2,2,2,0,...presets[1]],[2,2,2,0,1,1,...presets[1]],'这款游戏让玩家在雨夜带人撤离。我留住尖顶和彩窗深边，让城和人物像同一则传说。战斗区撤掉地砖亮线，预警压在火星前。允许出口打断装饰边框。验收时让第一次玩的朋友指出入口和安全方向。']
+];
+function demo(){
+ const [a,b,why]=examples[i]
+ $('#demo').innerHTML='<summary>看老师的两版取舍</summary><div class="samples">'+[a,b].map((v,n)=>'<div>'+study(i,v)+'<button class="tiny" data-sample="'+n+'">试用示范'+(n+1)+'</button></div>').join('')+'</div><p>'+why+'</p><small>试用会替换当前调节值。想保留原稿，请先存入甲或乙。存图和笔记会保留。</small>'
+ $('#demo').open=false
+}
+$('#demo').onclick=e=>{const n=e.target.dataset.sample;if(n===undefined)return;stop();tri=show=false;press('#special',false);cur().a=examples[i][+n].slice();controls();storeData();$('#stage').scrollIntoView({block:'nearest'});msg('已调入示范 '+(+n+1))}
+
+
+const startHash=location.hash.match(/^#(color|style)-([1-8])$/)
+if(startHash)navigate((startHash[1]==='style'?8:0)+Number(startHash[2])-1)
+else if(location.hash==='#style'||location.hash==='#color')navigate(...db.last[location.hash==='#style'?1:0])
+else navigate(...db.at)
+</script></body></html>
