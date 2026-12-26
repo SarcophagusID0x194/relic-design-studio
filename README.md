@@ -10,6 +10,10 @@
 | [色彩设计](https://sarcophagusid0x194.github.io/relic-design-studio/fog.html#color) | 8 课 · 32 节 | 同一座港口的接应夜与禁航夜 |
 | [游戏美术风格](https://sarcophagusid0x194.github.io/relic-design-studio/fog.html#style) | 8 课 · 32 节 | 用战斗画面验证一页美术指南 |
 
+## 专题研读
+
+[四款 ARPG 美术对读](https://sarcophagusid0x194.github.io/relic-design-studio/compare.html) 收录 6 组对照与 47 张原站配图。支持平板横竖屏、大字、图片放大和笔记导出。图片需要联网，位置与笔记保存在当前浏览器。
+
 ## 使用和换设备
 
 手机和电脑都可以从在线首页进入。需要离线时，下载 ZIP 并完整解压，保留目录结构，使用浏览器打开根目录的 **index.html**。
